@@ -25,7 +25,7 @@ You need Docker 28 or newer, on this computer or on a server that you can reach 
 ./page.sh
 ```
 
-That opens a page in your browser with all chapters and your progress. Each case has a complaint, then a few tasks, one at a time, with hints if you are stuck. The page checks your work, explains what happened, and opens the next case. You type the commands in the Terminal, next to it. The page needs Python 3, listens only on this computer, and stops by itself after 8 hours without use. To stop it earlier, type `./page.sh stop`.
+That opens a page in your browser with all chapters and your progress. Each case has a complaint, then a few tasks, one at a time, with hints if you are stuck. The page checks your work, explains what happened, and opens the next case. You type the commands in the Terminal, next to it. On a Mac, the button **Open the Terminal** opens it on the right machine. The page needs Python 3, listens only on this computer, and stops by itself after 8 hours without use. To stop it earlier, type `./page.sh stop`.
 
 Your progress is in a small file called `.progress` in each lab. Git leaves it out, and `remove` keeps it. To start a lab from zero, delete that file.
 
