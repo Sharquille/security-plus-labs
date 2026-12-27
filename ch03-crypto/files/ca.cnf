@@ -1,0 +1,20 @@
+# Used as: openssl ca -config ca.cnf -in shop.csr -out issued/shop.crt
+[ca]
+default_ca = lab
+[lab]
+dir = /root
+new_certs_dir = /root/issued
+database = /root/index.txt
+serial = /root/serial
+crlnumber = /root/crlnumber
+certificate = /root/ca.crt
+private_key = /root/ca.key
+default_md = sha256
+default_days = 365
+default_crl_days = 1
+policy = any
+copy_extensions = copy
+unique_subject = no
+[any]
+organizationName = optional
+commonName = supplied

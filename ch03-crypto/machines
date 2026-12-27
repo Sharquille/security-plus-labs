@@ -1,0 +1,4 @@
+# machine  image   MB  cable=address
+client     client  64  lan=10.3.0.10
+shop       shop    64  lan=10.3.0.20
+ca         ca      64  lan=10.3.0.30

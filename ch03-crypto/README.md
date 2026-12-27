@@ -1,0 +1,36 @@
+# Chapter 3: locks, keys and certificates
+
+After this lab you can show what encryption hides and what it doesn't, tell a damaged file from one that was changed on purpose, replace a bad certificate, and deal with a stolen key.
+
+## Start
+
+```bash
+~/development/security-plus-labs/ch03-crypto/lab.sh
+```
+
+That lists the cases and the few commands there are. Add `case 1` to start the first one. Each case takes 10 to 25 minutes.
+
+| Case | You practise | Your notes |
+| --- | --- | --- |
+| 1. What the wire gives away | Reading recorded traffic, with and without encryption | 3.1, 3.4 |
+| 2. The update that was changed | Hashes and digital signatures | 3.3 |
+| 3. The browser says no | Certificate names, requests and signing | 3.5 |
+| 4. The stolen key | Revoking a certificate and publishing the list | 3.5 |
+
+## See it in EVE-NG
+
+You don't need this. It shows the machines and cables on a map.
+
+1. In EVE-NG's main list, choose Import and pick `eve/ch03-crypto.zip` from this folder.
+2. Open the lab. Choose More actions, then Start all nodes.
+3. Use the same commands as above. They find the machines in EVE-NG by themselves, and each case starts clean.
+
+To type on a machine in EVE-NG, click it and press Enter once.
+
+## What it needs
+
+Docker 28 or newer, about 100 MB of disk and 10 MB of memory. Without Docker on this computer, the lab runs on the server called `eve-ng` in your SSH settings. For another server: `LAB_SERVER=name ./lab.sh case 1`
+
+## What it leaves behind
+
+`./lab.sh stop` deletes the machines, and `./lab.sh remove` deletes the images too. If you forget, the machines stop by themselves after 8 hours. The lab has no connection to your network or the internet.

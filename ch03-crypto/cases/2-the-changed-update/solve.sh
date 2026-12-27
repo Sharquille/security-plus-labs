@@ -1,0 +1,1 @@
+answer=$(on client "cd updates; for site in *; do (cd \$site; sha256sum -c SHA256SUMS >/dev/null 2>&1 && ! openssl dgst -sha256 -verify ~/vendor.pub -signature SHA256SUMS.sig SHA256SUMS >/dev/null 2>&1 && echo \$site); done; true")
