@@ -2,6 +2,7 @@
 
 sections: 3.1, 3.4
 objectives: 1.4 Encryption; 1.4 Transport/communication
+new exam: 1.3, 2.5
 
 ## Complaint
 

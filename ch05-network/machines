@@ -1,0 +1,6 @@
+# machine  image  MB  cable=address ...  [via=router's address] [+router]
+fw         fw     64  outside=10.5.1.1 public=10.5.2.1 inside=10.5.3.1 +router
+visitor    host   64  outside=10.5.1.10 via=10.5.1.1
+attacker   host   64  outside=10.5.1.66 via=10.5.1.1
+web        host   64  public=10.5.2.20 via=10.5.2.1
+office     host   64  inside=10.5.3.30 via=10.5.3.1

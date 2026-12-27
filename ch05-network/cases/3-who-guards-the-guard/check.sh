@@ -1,0 +1,6 @@
+want "The internet can't sign in to the firewall" on visitor '! nc -z -w 2 fw 22'
+want "Telnet is gone, for everybody" on fw '! pgrep telnetd'
+want "The website's machine can't sign in to it either" on web '! nc -z -w 2 10.5.2.1 22'
+want "The office still can" on office 'ssh -o ConnectTimeout=3 10.5.3.1 true'
+want "Everything else is refused" on fw 'iptables -S INPUT | grep -x -- "-P INPUT DROP"'
+want "Visitors still reach the website" on visitor 'curl -fsS -m 3 http://web'

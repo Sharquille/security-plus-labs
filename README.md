@@ -4,16 +4,37 @@ One small practice lab for each finished chapter of CompTIA Security+ (SY0-701).
 
 | Chapter | Lab | Cases |
 | --- | --- | --- |
+| 2 | [Attacks, tricks and malware](ch02-attacks/README.md) | 3 |
 | 3 | [Locks, keys and certificates](ch03-crypto/README.md) | 4 |
+| 4 | [Accounts and access](ch04-accounts/README.md) | 4 |
+| 5 | [The network and its walls](ch05-network/README.md) | 3 |
+| 6 | [Watching the network](ch06-monitoring/README.md) | 4 |
+| 7 | [Finding and repairing weaknesses](ch07-scanning/README.md) | 3 |
+| 8 | [Servers and web applications](ch08-hosts/README.md) | 4 |
+| 9 | [When it went wrong](ch09-incidents/README.md) | 3 |
+| 10 | [Mail and the cloud](ch10-mail-cloud/README.md) | 3 |
+| 11 | [Changing things safely](ch11-change/README.md) | 4 |
+
+Chapter 1 has no lab, because there is nothing in it to do on a machine.
 
 ## Start
 
 You need Docker 28 or newer, on this computer or on a server that you can reach with `ssh`. In this folder, type:
 
 ```bash
-./ch03-crypto/lab.sh
+./ch02-attacks/lab.sh
 ```
 
-That lists the cases and the commands. Each lab's own page says how much disk and memory it uses, how to see it in EVE-NG, and what it leaves behind.
+That lists the cases and the commands. Add `case 1` to start the first one. Each lab's own page says how much disk and memory it uses, and what it leaves behind. Chapters 3 and 5 can also be opened as a map in EVE-NG.
+
+## Which exam?
+
+The cases train SY0-701. In English, that exam ends on 11 June 2027. The next one, SY0-801, started in November 2026. Each lab has a short text about what the new one adds to that chapter. It is kept apart, because it isn't on SY0-701:
+
+```bash
+./ch02-attacks/lab.sh read
+```
+
+## Is it safe?
 
 The keys and certificates are made for practice while the lab is built, and are worth nothing outside it. No lab has a connection to your network or the internet.

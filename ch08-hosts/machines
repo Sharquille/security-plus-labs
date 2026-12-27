@@ -1,0 +1,3 @@
+# machine  image    MB   cable=address
+visitor    visitor  64   lan=10.8.0.10
+server     server   128  lan=10.8.0.20

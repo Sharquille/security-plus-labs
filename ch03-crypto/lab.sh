@@ -18,6 +18,7 @@ help() {
 	  shell $(first)  go to a machine
 	  hint          one more hint
 	  check         did it work? If the case asks a question: check ANSWER
+	  read          short reading: what the next version of the exam adds
 	  stop          stop the lab and delete its machines
 	  remove        delete its images too
 	  build         only make the images, for EVE-NG
@@ -37,6 +38,13 @@ part() {
 		{ print }' "$dir/case.md"
 }
 
+# The reading needs no machines, so it comes first.
+if [ "${1:-}" = read ]; then
+	[ -f reading.md ] || { echo "This lab has no reading."; exit 0; }
+	sed -E 's/\*\*//g; s/\[([^]]+)\]\(([^)]+)\)/\1 (\2)/g' reading.md | fold -s -w 90 | less -FX
+	exit
+fi
+
 # Without Docker on this computer, the lab runs on a server that has it.
 if ! command -v docker >/dev/null && [ "${1:-}" != "" ]; then
 	server=${LAB_SERVER:-eve-ng} words="" tty=""
@@ -47,10 +55,11 @@ if ! command -v docker >/dev/null && [ "${1:-}" != "" ]; then
 	exec ssh -q $tty "$server" "LAB_ME='$me' 'chapter-labs/$lab/lab.sh' $words"
 fi
 
-# box <machine> finds its container, whether Docker or EVE-NG started it.
+# box <machine> finds its container, whether Docker or EVE-NG started it. Another lab's
+# machine may disappear between the two questions, so that message is hidden.
 box() {
 	running=$(docker ps -q)
-	found=$([ -z "$running" ] || docker inspect -f '{{.Config.Hostname}} {{.Config.Image}} {{.Id}}' $running |
+	found=$([ -z "$running" ] || docker inspect -f '{{.Config.Hostname}} {{.Config.Image}} {{.Id}}' $running 2>/dev/null |
 		awk -v name="$1" -v image="$lab-" '$1 == name && index($2, image) == 1 { print $3; exit }')
 	[ -n "$found" ] || { echo "$1 isn't running. Start a case first, such as: $me case 1" >&2; return 1; }
 	echo "$found"
@@ -66,7 +75,7 @@ want() {
 # in_eve [-a] is true if EVE-NG runs machines of this lab. With -a, stopped ones count.
 in_eve() {
 	ids=$(docker ps -q "$@")
-	[ -n "$ids" ] && docker inspect -f '{{.Config.Image}} {{.Name}}' $ids |
+	[ -n "$ids" ] && docker inspect -f '{{.Config.Image}} {{.Name}}' $ids 2>/dev/null |
 		awk -v lab="$lab-" 'index($1, lab) == 1 && index($2, "/" lab) != 1 { found = 1 } END { exit !found }'
 }
 
@@ -79,7 +88,7 @@ stop() {
 
 build() {
 	for image in $(each | awk '{ print $2 }' | sort -u); do
-		said=$(docker build -q --label "$mark" --target "$image" -t "$lab-$image:1" . 2>&1) || { echo "$said" >&2; exit 1; }
+		said=$(docker build -q --build-arg "lab=$lab" --label "$mark" --target "$image" -t "$lab-$image:1" . 2>&1) || { echo "$said" >&2; exit 1; }
 	done
 }
 
@@ -208,21 +217,21 @@ remove)
 	[ -z "$old" ] || docker rmi -f $old >/dev/null
 	echo "Removed the lab's machines, networks and images."
 	;;
-test) # every case must fail its check before the repair, and pass it after
-	bad=0
-	for file in cases/*/case.md; do
+test) # every case must fail its check before the repair, and pass it after. test 2 plays only case 2
+	wrong_cases=0
+	for file in cases/${2:-*}[!0-9]*/case.md; do
 		begin "$(number "$file")"
 		now
 		echo "case $(number "$file"), broken:"
-		if checked; then echo "  WRONG: it already counts as solved"; bad=1; fi
+		if checked; then echo "  WRONG: it already counts as solved"; wrong_cases=1; fi
 		. "./$dir/solve.sh"
 		echo "case $(number "$file"), repaired:"
-		checked "$answer" || { echo "  WRONG: the repair doesn't count"; bad=1; }
+		checked "$answer" || { echo "  WRONG: the repair doesn't count"; wrong_cases=1; }
 	done
 	stop
 	rm -f .now .answer
-	[ $bad = 0 ] && echo "Every case fails before the repair and passes after it."
-	exit $bad
+	[ $wrong_cases = 0 ] && echo "Every case fails before the repair and passes after it."
+	exit $wrong_cases
 	;;
 *) help ;;
 esac

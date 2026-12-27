@@ -1,0 +1,36 @@
+# The search box that says too much
+
+sections: 8.8, 8.9
+objectives: 2.3 Structured Query Language injection (SQLi); 2.4 Injection; 4.1 Input validation
+new exam: 2.5, 4.1
+
+## Complaint
+
+"You can search for tea on our website. That's all it does. The customers and their cards are in another table, and no page shows them. So nobody can get at those."
+
+## Your job
+
+1. Go to a visitor's computer, in this window. The line will then start with `visitor:~#`: `./lab.sh shell visitor`
+2. Search for tea, as a customer would: `curl -G http://server/search --data-urlencode "q=tea"`
+3. Now search for this, as an attacker would: `curl -G http://server/search --data-urlencode "q=x' UNION SELECT name, card FROM customers --"`
+4. Go to the server, find the mistake in the website's program, and repair it: `ssh server`, then `nano /srv/shop/shop.py`
+5. Start the website again: `restart-shop`
+6. Type `exit` until your own computer's name is back. Then see if it worked: `./lab.sh check`
+
+## Hints
+
+1. Look at the function `search`. It glues the visitor's words into the middle of a command for the database. The `'` in the attack ends the text, and what follows becomes a **command**.
+2. Forbidding the `'` isn't the answer. Customers also search for "O'Brien's biscuits". Send the command and the words **separately** instead.
+3. The function `order`, just below it, does it right. It has a `?` in the command, and gives the value after it.
+4. Replace the line that starts with `return` in `search` by this one, with the same four spaces in front: `return db.execute("SELECT name, price FROM products WHERE name LIKE ?", ("%" + words + "%",)).fetchall()`
+5. Ctrl+O and Enter saves, and Ctrl+X leaves. Then start it again, and try the attack once more: `restart-shop`
+
+## Afterwards
+
+Now the database gets the command first, and then the words. It never reads the words as a command, whatever is in them. This is a **parameterized query** (or prepared statement).
+
+"No page shows it" was no protection. The program was allowed to read the cards, so anyone who could talk to the database through it could read them too.
+
+**In a real job:** repair the program first. A web application firewall in front can stop the known tricks for the meantime. Then check the logs: did somebody use it before you found it?
+
+**On the exam:** `' OR 1=1 --` or `UNION SELECT` in a log is **SQL injection**. The best repair is input validation with parameterized queries, **on the server**. A check in the browser helps the customer, not you: the attacker doesn't use your page.

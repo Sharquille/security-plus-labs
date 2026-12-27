@@ -1,0 +1,13 @@
+#!/usr/bin/env python3
+"""write-mail <file> <address it came from> <subject> [key that signs it]"""
+import sys
+import dkim
+
+file, address, subject, *key = sys.argv[1:]
+mail = (f"From: Corner Shop <hello@cornershop.example>\r\nTo: sam@partner.example\r\nSubject: {subject}\r\n"
+        "Date: Mon, 28 Dec 2026 09:00:00 +0000\r\n\r\nHello Sam,\r\n\r\nThis is about our order of tea.\r\n").encode()
+if key:
+    with open(f"/opt/{key[0]}.key", "rb") as private:
+        mail = dkim.sign(mail, key[0].encode(), b"cornershop.example", private.read(), include_headers=[b"from", b"to", b"subject"]) + mail
+with open(file, "wb") as out:
+    out.write(f"Received: from mail (unknown [{address}])\r\n by mail.partner.example; Mon, 28 Dec 2026 09:00:02 +0000\r\n".encode() + mail)

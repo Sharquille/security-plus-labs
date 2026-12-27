@@ -2,6 +2,7 @@
 
 sections: 3.3
 objectives: 1.4 Hashing; 1.4 Digital signatures
+new exam: 1.3, 2.5
 
 ## Complaint
 

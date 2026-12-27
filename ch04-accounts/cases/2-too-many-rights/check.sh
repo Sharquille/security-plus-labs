@@ -1,0 +1,5 @@
+want "Ben reads the support answers" on server "su ben -c 'cat /srv/support/answers.txt'"
+want "Ben no longer sees what everybody earns" on server "! su ben -c 'cat /srv/payroll/salaries.csv'"
+want "Ben still sees the shop's rota" on server "su ben -c 'cat /srv/shop/rota.txt'"
+want "Ana, in finance, still does the payroll" on server "su ana -c 'cat /srv/payroll/salaries.csv'"
+want "Mia, in neither team, sees neither folder" on server "! su mia -c 'cat /srv/payroll/salaries.csv' && ! su mia -c 'cat /srv/support/answers.txt'"

@@ -1,0 +1,7 @@
+#!/bin/sh
+# Harmless. It only counts, to keep the processor a little busy, as a hidden coin miner would.
+while :; do
+	i=0
+	while [ $i -lt 200000 ]; do i=$((i + 1)); done
+	sleep 0.2
+done

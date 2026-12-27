@@ -2,8 +2,10 @@
 FROM alpine:3.25.1@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e AS base
 RUN apk add --no-cache ca-certificates curl nano openssh openssl tcpdump && : >/etc/motd
 # Every machine has the same key, so `ssh shop` works from all of them. It only
-# opens this lab, which has no way in or out.
-RUN ssh-keygen -A && ssh-keygen -q -t ed25519 -N '' -f /root/.ssh/id_ed25519 && \
+# opens this lab, which has no way in or out. The lab's name is in it, so two labs
+# that are built at the same moment don't mix their keys.
+ARG lab
+RUN ssh-keygen -A && ssh-keygen -q -t ed25519 -N '' -C "$lab" -f /root/.ssh/id_ed25519 && \
 	cp /root/.ssh/id_ed25519.pub /root/.ssh/authorized_keys && \
 	printf 'StrictHostKeyChecking no\nUserKnownHostsFile /dev/null\nLogLevel ERROR\n' >/root/.ssh/config
 COPY files/profile.sh /etc/profile.d/lab.sh

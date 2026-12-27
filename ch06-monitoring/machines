@@ -1,0 +1,5 @@
+# machine  image    MB   cable=address
+sensor     sensor   256  lan=10.6.0.10
+web        web      64   lan=10.6.0.20
+monitor    visitor  64   lan=10.6.0.30
+visitor    visitor  64   lan=10.6.0.40

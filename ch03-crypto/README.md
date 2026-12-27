@@ -17,6 +17,8 @@ That lists the cases and the few commands there are. Add `case 1` to start the f
 | 3. The browser says no | Certificate names, requests and signing | 3.5 |
 | 4. The stolen key | Revoking a certificate and publishing the list | 3.5 |
 
+Add `read` instead of `case 1` for a short text about what the next version of the exam adds to this chapter. It isn't on your exam.
+
 ## See it in EVE-NG
 
 You don't need this. It shows the machines and cables on a map.

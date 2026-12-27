@@ -1,0 +1,3 @@
+# machine  image   MB  cable=address
+server     server  64  lan=10.4.0.20
+laptop     laptop  64  lan=10.4.0.10

@@ -1,0 +1,4 @@
+# machine  image    MB   cable=address
+partner    partner  128  lan=10.10.0.10
+dns        dns      64   lan=10.10.0.53
+storage    storage  64   lan=10.10.0.80

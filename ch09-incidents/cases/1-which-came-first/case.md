@@ -1,0 +1,34 @@
+# Which came first?
+
+sections: 9.2, 9.1
+objectives: 4.9 Application logs; 4.9 Firewall logs; 4.8 Analysis
+new exam: 4.8
+
+## Complaint
+
+"Somebody stole our customer list. The sign-in log says that the thief signed in on **26** December. The web server was only attacked on the **27th**, hours later. So the web server isn't how they got in, and we can leave it alone. Right?"
+
+## Your job
+
+1. Go to the analyst's computer, in this window. The line will then start with `analyst:~#`: `./lab.sh shell analyst`
+2. Three machines each kept a log. Look at the start of all three, and at how each one writes the time: `head -n 4 logs/*`
+3. Put the thief's steps in the right order. The web server was attacked when a file was sent to `/upload`.
+4. How many minutes after that attack did the thief sign in? Type `exit`, so you are back on your own computer. Then give the number, in place of MINUTES: `./lab.sh check MINUTES`
+
+## Hints
+
+1. Find the attack, and the address it came from: `grep upload logs/web.log`
+2. Find that same address in the other logs, with the address in place of ADDRESS: `grep ADDRESS logs/*`
+3. Look at the end of each time. `+0000` and `Z` both mean world time, UTC. `-0500` is New York in winter: five hours **behind** UTC.
+4. So add five hours to the times in `signin.log`. 21:30 on the 26th in New York is 02:30 on the 27th in UTC.
+5. Now both times are in UTC. Subtract the attack from the sign-in.
+
+## Afterwards
+
+The order was the other way round. First the web server, then the sign-in, then the data left. The web server **was** the way in, and leaving it alone would have left the door open.
+
+Nobody lied, and no log was wrong. The clocks used different time zones, and that turned the story around.
+
+**In a real job:** put all logs in one time zone first, always UTC, and only then tell the story. Computers get their time from one source (NTP), and send their logs to one place, so that a thief can't change them on the machine itself.
+
+**On the exam:** logs that disagree by a whole number of hours point to time zones. A SIEM puts them in one form, which is called **normalization**. The steps after an alarm are detection, analysis, containment, eradication, recovery and lessons learned.

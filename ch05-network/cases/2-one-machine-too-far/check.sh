@@ -1,0 +1,6 @@
+want "Visitors reach the website" on visitor 'curl -fsS -m 3 http://web'
+want "Visitors reach nothing else on that machine" on visitor '! nc -z -w 2 web 22'
+want "The website reaches its database" on web 'nc -z -w 2 office 5432'
+want "The website can't go any further into the office" on web '! nc -z -w 2 office 22'
+want "The office can still manage the website" on office 'ssh -o ConnectTimeout=3 web true'
+want "Everything that no rule allows is refused" on fw 'iptables -S FORWARD | grep -x -- "-P FORWARD DROP"'

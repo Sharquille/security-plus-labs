@@ -1,0 +1,33 @@
+# The quiet caller
+
+sections: 6.2, 6.5
+objectives: 2.4 Malicious activity; 4.4 NetFlow; 4.9 Network logs
+new exam: 2.5, 4.4, 4.8
+
+## Complaint
+
+"The virus scanner says that all computers are clean. To be sure, I looked at who sends the most. That is 10.6.0.52, with 9 GB, so I took that one away from its owner. Now everything is fine."
+
+## Your job
+
+1. Go to the sensor, in this window. The line will then start with `sensor:~#`: `./lab.sh shell sensor`
+2. Look at last night's connections: who called whom, when, and how much was sent. The arrow keys move, and `q` leaves: `less flows.csv`
+3. One computer calls the same address outside at fixed times, like a clock. People don't do that. Which computer is it?
+4. Type `exit`, so you are back on your own computer. Then give its address, in place of ADDRESS: `./lab.sh check ADDRESS`
+
+## Hints
+
+1. The biggest sender is only the nightly backup: `grep 10.6.0.52 flows.csv`. The one you look for sends very little.
+2. Count how often each pair talks: `cut -d , -f 2,3 flows.csv | sort | uniq -c | sort -rn | head -5`
+3. Several pairs talk often. Now look at the **times** of each, with the two addresses in place of FROM and TO: `grep FROM,TO flows.csv | head -12`
+4. Look at the minutes and seconds. For one pair, the difference is always 5 minutes, give or take a second. For the others, it jumps.
+
+## Afterwards
+
+A program on that computer calls its owner every five minutes and asks "anything for me to do?" This is **beaconing**, and the address outside is the **command and control** server (C2).
+
+It sends almost nothing, so a list of top senders never shows it. The rhythm gives it away. The virus scanner didn't know the program yet.
+
+**In a real job:** take the computer off the network, but leave it on. Block the address outside. Then search the same list for **other** computers that call it too.
+
+**On the exam:** steady small calls to one unknown address point to C2. A lot of data going to an unknown address points to **exfiltration**. Lists of who talked to whom, without the content, come from NetFlow.

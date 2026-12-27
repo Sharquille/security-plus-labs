@@ -1,0 +1,2 @@
+# machine  image  MB  cable=address
+pc         pc     64  lan=10.2.0.10

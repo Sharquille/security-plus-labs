@@ -1,0 +1,40 @@
+#!/usr/bin/env python3
+"""Judges mails the way a mail server does: SPF, DKIM, and then DMARC decides.
+
+  judge mail/*.eml
+"""
+import re, subprocess, sys
+from email import message_from_bytes
+import dkim, dns.resolver
+
+
+def records(name):
+    try:
+        return ["".join(part.decode() for part in r.strings) for r in dns.resolver.resolve(name, "TXT", lifetime=3)]
+    except Exception:
+        return []
+
+
+def judge(raw):
+    mail = message_from_bytes(raw)
+    address = re.search(r"\[([0-9.]+)\]", mail["Received"])[1]
+    domain = mail["From"].rsplit("@", 1)[1].strip("> ")
+    said = subprocess.run(["spfquery", "-ip", address, "-sender", "mail@" + domain, "-helo", domain], capture_output=True, text=True).stdout
+    spf = (said.split() or ["none"])[0].strip("()")
+    signed = re.search(r"\bs=([a-z0-9]+)", mail.get("DKIM-Signature", ""))
+    try:
+        good = "pass" if signed and dkim.verify(raw, dnsfunc=lambda name, timeout=3: "".join(records(name.decode().rstrip("."))).encode() or None) else "fail"
+    except Exception:
+        good = "fail"
+    signature = f"{good} (key '{signed[1]}')" if signed else "none"
+    rule = re.search(r"\bp=(\w+)", " ".join(records("_dmarc." + domain)))
+    rule = rule[1] if rule else "none"
+    passed = spf == "pass" or (signed and good == "pass")
+    result = "delivered" if passed or rule == "none" else {"quarantine": "put in the junk folder", "reject": "refused"}.get(rule, "delivered")
+    return address, spf, signature, "pass" if passed else f"fail, and the rule is p={rule}", result
+
+
+for name in sys.argv[1:]:
+    with open(name, "rb") as file:
+        address, spf, signature, dmarc, result = judge(file.read())
+    print(f"{name}\n  from   {address}\n  SPF    {spf}\n  DKIM   {signature}\n  DMARC  {dmarc}\n  so it is {result}")

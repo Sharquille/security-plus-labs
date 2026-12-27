@@ -1,0 +1,5 @@
+# machine  image    MB   cable=address
+scanner    scanner  128  lan=10.7.0.10
+shop       host     64   lan=10.7.0.20
+files      host     64   lan=10.7.0.30
+till       host     64   lan=10.7.0.40

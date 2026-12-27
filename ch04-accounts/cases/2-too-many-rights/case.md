@@ -1,0 +1,33 @@
+# Too many rights
+
+sections: 4.1, 4.7
+objectives: 4.6 Permission assignments and implications; 4.6 Least privilege; 2.5 Least privilege
+new exam: 3.2, 4.5
+
+## Complaint
+
+Ben moved from finance to support in October. He writes: "I can't open the support answers. And something odd: I can still see what everybody earns." His manager adds: "Just give him access to everything, then he can work."
+
+## Your job
+
+1. Go to the server, in this window. The line will then start with `server:~#`: `./lab.sh shell server`
+2. See which groups Ben is in, and which group each folder belongs to: `id ben` and `ls -l /srv`
+3. Give Ben exactly what support needs: the support folder, and the shop folder that everybody uses. Take away what he no longer needs.
+4. Type `exit` until your own computer's name is back. Then see if it worked: `./lab.sh check`
+
+## Hints
+
+1. The folders are fine, so don't change them. Rights come with the **group**. Ben is still in `finance`, and never got into `support`.
+2. Take him out of one group: `gpasswd -d ben finance`
+3. Add him to the other. The `-a` matters: without it, `-G` replaces all his groups, and he loses `shop`: `usermod -aG support ben`
+4. Look through Ben's eyes: `su ben -c 'cat /srv/support/answers.txt'` should work, and `su ben -c 'cat /srv/payroll/salaries.csv'` should not.
+
+## Afterwards
+
+You changed two lines in one list, and no file at all. That is why companies give rights to groups: the role changes, and the rights follow.
+
+Ben's old rights stayed because nobody asked for them to go. People complain about access they miss, never about access they have too much of.
+
+**In a real job:** twice a year or so, every manager confirms who still needs what. That is an **access review**. Moves inside the company are what it finds most.
+
+**On the exam:** rights that pile up after every move are **privilege creep** (your notes say "creeping privileges"). Rights that follow the job are role-based access control (RBAC). The rule you applied is **least privilege**.

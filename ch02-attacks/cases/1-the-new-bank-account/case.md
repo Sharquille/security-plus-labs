@@ -1,0 +1,36 @@
+# The new bank account
+
+sections: 2.2
+objectives: 2.2 Phishing; 2.2 Business email compromise; 2.4 Social engineering
+new exam: 2.5
+
+## Complaint
+
+Finance writes: "Our tea supplier has a new bank account. Their mail comes from their own address, accounts@brighttea.example, so I'll pay the $8,400 today. Right?"
+
+## Your job
+
+1. Go to the pc, in this window. The line will then start with `pc:~#`: `./lab.sh shell pc`
+2. There are two mails from the supplier: last month's, and today's. Read both, with everything a mail program normally hides: `less mail/november.eml`, then `less mail/today.eml`. The arrow keys move, and `q` leaves.
+3. Which IP address really handed today's mail to our mail server? Type `exit`, so you are back on your own computer. Then give the address, in place of ADDRESS: `./lab.sh check ADDRESS`
+
+## Hints
+
+1. Put the hidden lines side by side: `diff mail/november.eml mail/today.eml`
+2. Every mail server on the way adds a `Received:` line **on top**. So the top one was written last, by our own server. The sender can invent the lines below it.
+3. Show only those lines of today's mail: `grep -A 1 Received: mail/today.eml`
+4. The answer is the number between the square brackets in the first `Received:` line, the one with `by mail.cornershop.example`.
+
+## Afterwards
+
+Three signs, and none of them is in the text of the mail:
+
+- Our server got it from an address that isn't the supplier's. The line that says otherwise was typed by the sender.
+- `spf=fail`: the supplier's domain doesn't allow that address to send mail for it.
+- `Reply-To:` is `bright-tea.example`, with a dash. An answer goes to the thief.
+
+The From line proves nothing. Anyone can write any name there.
+
+**In a real job:** nobody changes a bank account because of a mail. Call the supplier on the number you **already had**, not the one in the mail. Then report the mail, so others are warned.
+
+**On the exam:** a believable mail to finance that asks to change a payment is **business email compromise** (BEC). A lookalike domain is typosquatting. The pressure ("today, or we stop delivery") is urgency.

@@ -2,6 +2,7 @@
 
 sections: 3.5
 objectives: 1.4 Certificates; 1.4 Certificate revocation lists (CRLs)
+new exam: 1.3
 
 ## Complaint
 

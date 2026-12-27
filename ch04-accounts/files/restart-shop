@@ -1,0 +1,3 @@
+#!/bin/sh
+# Stands for the real thing, which would restart the shop's website.
+date >/run/shop-restarted && echo "The shop's website was restarted."

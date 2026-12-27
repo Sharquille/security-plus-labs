@@ -1,0 +1,36 @@
+# Mail in our name
+
+sections: 10.9
+objectives: 4.5 Sender Policy Framework (SPF); 4.5 Domain-based Message Authentication Reporting and Conformance (DMARC); 4.5 Email security
+new exam: 4.1
+
+## Complaint
+
+"A partner got a mail from us that we never sent. It asked for money. Our mail does have that protection, with SPF and DMARC. I put it in myself, and since then all our mail arrives everywhere."
+
+## Your job
+
+1. Go to the partner's computer, in this window. The line will then start with `partner:~#`: `./lab.sh shell partner`
+2. Three mails say that they come from the shop. See what a mail server thinks of each: `judge mail/*.eml`
+3. Find out who really sends mail for the shop. The mail team left a note: `cat who-sends.txt`
+4. Go to the DNS server, where the shop publishes its rules: `ssh dns`, then `nano /etc/dnsmasq.conf`
+5. Change SPF, so that only the real senders pass. Change DMARC, so that other mail is refused. Then load it: `restart-dns`
+6. Type `exit` once, and judge the mails again. When it's right, type `exit` until your own computer's name is back: `./lab.sh check`
+
+## Hints
+
+1. The SPF record ends with `+all`. The `+` means "pass", and `all` means everybody. So the whole internet may send mail for the shop.
+2. The end must be `-all`: everybody else fails. In front of it goes one `ip4:` for each real sender. The note has two of them.
+3. The whole SPF line becomes: `txt-record=cornershop.example,"v=spf1 ip4:198.51.100.25 ip4:198.51.100.80 -all"`
+4. In the DMARC line, `p=none` means "do nothing, only tell us". Make it `p=reject`.
+5. Ctrl+O and Enter saves, and Ctrl+X leaves. Then: `restart-dns`
+
+## Afterwards
+
+The protection was there, and it said yes to everybody. "All our mail arrives" was true, and so did the thief's.
+
+You needed the list of **real** senders first. Without the newsletter company, the shop would have blocked its own newsletter. That fear is why so many companies stay at `p=none` for years.
+
+**In a real job:** start with `p=none` and read the reports for some weeks. They show who sends in your name. Then go to `quarantine`, and then to `reject`.
+
+**On the exam:** **SPF** lists the addresses that may send. **DKIM** signs the mail. **DMARC** says what to do when they fail: none, quarantine or reject. All three are records in DNS. None of them helps against a lookalike domain.

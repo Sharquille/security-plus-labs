@@ -1,0 +1,9 @@
+#!/bin/sh
+# Plays a recording through Suricata, a real intrusion detection system, with
+# only your rule. It shows how many alarms each address caused.
+recording=${1:-shop.pcap} rule=${2:-shop.rules} out=$(mktemp -d)
+suricata -k none -r "$recording" -S "$rule" -l "$out" >"$out/said" 2>&1
+if grep -E '^E|Error|<Error>' "$out/said" >&2; then echo "The rule has a mistake. See the lines above." >&2; exit 1; fi
+echo "alarms  address"
+sed -n 's/.*{TCP} \([0-9.]*\):.*/\1/p' "$out/fast.log" | sort | uniq -c
+rm -r "$out"

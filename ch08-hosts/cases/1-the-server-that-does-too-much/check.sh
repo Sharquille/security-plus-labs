@@ -1,0 +1,5 @@
+want "FTP is closed" on visitor '! nc -z -w 2 server 21 && nc -z -w 2 server 22'
+want "Telnet is closed" on visitor '! nc -z -w 2 server 23 && nc -z -w 2 server 22'
+want "Neither can come back, because both are removed" on server '! apk info -e vsftpd && ! apk info -e busybox-extras'
+want "The website still works" on visitor 'curl -fsS http://server/search?q=tea'
+want "You can still manage the server" on visitor 'ssh server true'
