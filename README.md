@@ -6,7 +6,7 @@ One small practice lab for each finished chapter of CompTIA Security+ (SY0-701).
 | --- | --- | --- |
 | 2 | [Attacks, tricks and malware](ch02-attacks/README.md) | 3 |
 | 3 | [Locks, keys and certificates](ch03-crypto/README.md) | 4 |
-| 4 | [Accounts and access](ch04-accounts/README.md) | 4 |
+| 4 | [Accounts and access](ch04-accounts/README.md) | 5 |
 | 5 | [The network and its walls](ch05-network/README.md) | 3 |
 | 6 | [Watching the network](ch06-monitoring/README.md) | 4 |
 | 7 | [Finding and repairing weaknesses](ch07-scanning/README.md) | 3 |
@@ -49,4 +49,4 @@ The cases train SY0-701. In English, that exam ends on 11 June 2027. The next on
 
 ## Is it safe?
 
-The keys and certificates are made for practice while the lab is built, and are worth nothing outside it. No lab has a connection to your network or the internet.
+The keys and certificates are made for practice while the lab is built, and are worth nothing outside it. No lab has a connection to your network or the internet. The page answers only on this computer. Somebody with an account of their own on the same computer could open it too, while it is on.

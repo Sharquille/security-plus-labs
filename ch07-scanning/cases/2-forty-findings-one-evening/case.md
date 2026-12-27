@@ -27,6 +27,6 @@ The finding with the most points sat on a test machine that nobody outside can r
 
 Points say how bad a weakness **can** be. They don't know your network, and they don't know what is being attacked this week.
 
-**In a real job:** three questions come before the points: is it used in attacks now, can they reach it, and what do we lose? In the United States, CISA publishes a free list of weaknesses that are used in real attacks.
+**In a real job:** three questions come before the points: is it used in attacks now, can they reach it, and what do we lose? CISA, the cyber security agency of the United States, publishes a free list of weaknesses that are used in real attacks.
 
 **On the exam:** **CVE** is the name of one weakness. **CVSS** is its score from 0 to 10. A finding that turns out to be nothing is a **false positive**; a weakness that the scan missed is a false negative, and that is the worse one.

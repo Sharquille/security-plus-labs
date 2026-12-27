@@ -42,7 +42,7 @@ An attacker with administrator rights can delete lines from a log, or change the
 - a line in one log that is missing in the other, such as the firewall's;
 - a changed file date, or a changed fingerprint.
 
-So send each line to **another machine** at once, one where the first machine's administrator can't delete anything. Then the copy still tells the truth.
+So send each line to **another machine** at once, one where the first machine's administrator can't delete anything. Then the lines that arrived before the break-in still tell the truth.
 
 ## Sources
 

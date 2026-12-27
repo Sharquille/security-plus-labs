@@ -1,4 +1,4 @@
-# The quiet caller
+# Nine gigabytes
 
 sections: 6.2, 6.5
 objectives: 2.4 Malicious activity; 4.4 NetFlow; 4.9 Network logs
@@ -12,8 +12,8 @@ new exam: 2.5, 4.4, 4.8
 
 1. Go to the sensor, in this window. The line will then start with `sensor:~#`: `./lab.sh shell sensor`
 2. Look at last night's connections: who called whom, when, and how much was sent. The arrow keys move, and `q` leaves: `less flows.csv`
-3. One computer calls the same address outside at fixed times, like a clock. People don't do that. Which computer is it?
-4. Type `exit`, so you are back on your own computer. Then give its address, in place of ADDRESS: `./lab.sh check ADDRESS`
+3. One computer is still infected. Find the one that behaves like a program, and not like a person.
+4. Type `exit`, so you are back on your own computer. Then give the address of the infected computer, in place of ADDRESS: `./lab.sh check ADDRESS`
 
 ## Hints
 

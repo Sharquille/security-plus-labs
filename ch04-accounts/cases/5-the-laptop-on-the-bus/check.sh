@@ -1,0 +1,5 @@
+on laptop 'printf "#!/bin/sh\necho tea-and-cake-42\n" >/tmp/say && chmod +x /tmp/say'
+want "Ana's key alone isn't enough" on laptop '! ssh -i keys/ana -o BatchMode=yes ana@server true'
+want "Her password alone isn't enough" on laptop 'ssh -o PreferredAuthentications=none -o LogLevel=INFO ana@server 2>&1 | grep "(publickey)"'
+want "With her key and her password, she gets in" on laptop 'SSH_ASKPASS=/tmp/say SSH_ASKPASS_REQUIRE=force ssh -i keys/ana ana@server true'
+want "Nothing changed for Ben" on laptop 'ssh -i keys/ben -o BatchMode=yes ben@server true'

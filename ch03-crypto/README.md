@@ -31,7 +31,7 @@ To type on a machine in EVE-NG, click it and press Enter once.
 
 ## What it needs
 
-Docker 28 or newer, about 100 MB of disk and 10 MB of memory. Without Docker on this computer, the lab runs on the server called `eve-ng` in your SSH settings. For another server: `LAB_SERVER=name ./lab.sh case 1`
+Docker 28 or newer, about 100 MB of disk, and never more than 192 MB of memory. Without Docker on this computer, the lab runs on the server called `eve-ng` in your SSH settings. For another server: `LAB_SERVER=name ./lab.sh case 1`
 
 ## What it leaves behind
 

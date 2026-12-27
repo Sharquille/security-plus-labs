@@ -2,18 +2,13 @@
 
 **This is not on your exam.** You are preparing for SY0-701. The next version, SY0-801, started in November 2026, and SY0-701 in English ends on 11 June 2027. Read this after the cases, because it is useful at work, or if you ever take the new version.
 
-## A name is not a score
+## A weakness gets older
 
 New exam: 2.1
 
-Two short words that are easy to mix up:
+In case 2 you ranked weaknesses on one evening. But a threat has a **life cycle**, so the same list looks different a month later. Usually somebody finds the weakness, then there is an update, then a ready-made attack that anyone can use. Sometimes the attack comes first. So the same weakness can be calm in May and urgent in June, with the same basic score.
 
-- **CVE** is a **name**. Each known weakness gets a number, so everybody means the same one.
-- **CVSS** is a **score** from 0 to 10. It says how serious the weakness is.
-
-The people who make CVSS say it themselves: the basic score alone isn't the risk. It doesn't know if attackers use the weakness now (threat), or what the machine means to you (environment). In case 2 you added those two by hand.
-
-A threat also has a **life cycle**. First somebody finds the weakness, then there is an update, then a ready-made attack that anyone can use. So the same weakness can be calm in May and urgent in June, with the same basic score.
+*Try it:* in May a weakness has a score of 7, and nobody uses it. In June the score is still 7, but there is a ready-made attack. What do you do with your list? (Rank it again. The score didn't change, but the danger did.)
 
 ## Knowing what you have
 

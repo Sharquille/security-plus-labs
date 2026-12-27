@@ -1,4 +1,4 @@
-# The false gateway
+# Slow since ten o'clock
 
 sections: 6.5, 6.4, 5.9
 objectives: 2.4 On-path; 4.9 Packet captures
@@ -10,12 +10,12 @@ new exam: 2.5, 4.8
 
 ## Your job
 
-Every computer sends its internet traffic to the gateway, here 10.6.0.1. To find it, it asks the network: "who has 10.6.0.1?" The answer is a hardware address (MAC). Nobody checks if the answer is true.
+Every computer sends its internet traffic to the gateway, here 10.6.0.1. To find it, it asks the network: "who has 10.6.0.1?" The answer is a hardware address (MAC).
 
 1. Go to the sensor, in this window. The line will then start with `sensor:~#`: `./lab.sh shell sensor`
 2. Read the recording of those questions and answers: `tcpdump -n -e -r arp.pcap | less`. The arrow keys move, and `q` leaves.
-3. Two machines say that they are the gateway. The real one was there first. What is the MAC address of the **false** one?
-4. Type `exit`, so you are back on your own computer. Then give it, in place of MAC: `./lab.sh check MAC`
+3. Which machines say that they are 10.6.0.1? There should be only one, and it was there first.
+4. Type `exit`, so you are back on your own computer. Then give the MAC address that doesn't belong there, in place of MAC: `./lab.sh check MAC`
 
 ## Hints
 
@@ -25,7 +25,7 @@ Every computer sends its internet traffic to the gateway, here 10.6.0.1. To find
 
 ## Afterwards
 
-This is **ARP poisoning**. The false gateway told everybody "I am 10.6.0.1", again and again. From then on, their traffic went through it first. It passed everything on, so the internet still worked, only slower.
+This is **ARP poisoning**. Nobody checks if such an answer is true, so the false gateway could tell everybody "I am 10.6.0.1", again and again. From then on, their traffic went through it first. It passed everything on, so the internet still worked, only slower.
 
 The certificate warnings were the best clue. The attacker could sit in the middle, but couldn't show a real certificate.
 

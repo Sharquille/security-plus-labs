@@ -11,8 +11,9 @@ Three websites offer the same update: north, south and west. One download was da
 ## Your job
 
 1. Go to the client, in this window. The line will then start with `client:~#`: `./lab.sh shell client`
-2. Each site has a folder in `updates`, with the update, its checksum in `SHA256SUMS`, and the vendor's signature of that checksum in `SHA256SUMS.sig`.
-3. Which site was changed on purpose? Type `exit`, so you are back on your own computer. Then give your answer, with north, south or west in place of SITE: `./lab.sh check SITE`
+2. Look at what each site offers: the update, its checksum in `SHA256SUMS`, and the vendor's signature of that checksum in `SHA256SUMS.sig`: `ls updates/*`
+3. Check all three sites: does the update match its checksum, and does the checksum match the vendor's signature?
+4. Which site was changed on purpose? Type `exit`, so you are back on your own computer. Then give your answer, with north, south or west in place of SITE: `./lab.sh check SITE`
 
 ## Hints
 
@@ -26,4 +27,4 @@ A hash proves that a file matches its checksum. It doesn't prove who wrote the c
 
 **In a real job:** a checksum on the same page as the download only catches accidents. Look for a signature, and get the public key from somewhere else.
 
-**On the exam:** hashing gives **integrity**. A digital signature gives integrity, **authentication** and **non-repudiation**.
+**On the exam:** hashing gives **integrity**. A digital signature gives integrity, **authentication** and **non-repudiation**: the signer can't say later "that wasn't me".

@@ -15,9 +15,10 @@ After you sign in, the browser sends a secret code with every click. Ana's code 
 1. Go to a visitor's computer, in this window. The line will then start with `visitor:~#`: `./lab.sh shell visitor`
 2. Be Ben, and look at his own order, 1042: `curl -b session=b2c9 "http://server/order?number=1042"`
 3. Still as Ben, ask for the order before it: `curl -b session=b2c9 "http://server/order?number=1041"`
-4. Go to the server, and repair the function `order`, so that people only see their own: `ssh server`, then `nano /srv/shop/shop.py`
-5. Start the website again: `restart-shop`
-6. Type `exit` until your own computer's name is back. Then see if it worked: `./lab.sh check`
+4. Go to the server: `ssh server`
+5. Repair the function `order`, so that people only see their own orders. Ctrl+O and Enter saves, and Ctrl+X leaves: `nano /srv/shop/shop.py`
+6. Start the website again: `restart-shop`
+7. Type `exit` until your own computer's name is back. Then see if it worked: `./lab.sh check`
 
 ## Hints
 

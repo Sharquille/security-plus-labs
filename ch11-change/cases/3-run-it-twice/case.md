@@ -15,8 +15,9 @@ Some of those people already work with their accounts, so nothing may be deleted
 1. Go to the administrator's computer, in this window. The line will then start with `admin:~#`: `./lab.sh shell admin`
 2. Run the script, and read what stops it: `./add-people.sh`
 3. Read the script and the list of people: `cat add-people.sh people.txt`
-4. Change the script, so that you can run it again and again: it adds who is missing, and leaves the others alone. Then run it.
-5. Type `exit`. Then see if it worked: `./lab.sh check`
+4. Change the script, so that you can run it again and again: it adds who is missing, and leaves the others alone. Ctrl+O and Enter saves, and Ctrl+X leaves: `nano add-people.sh`
+5. Run it **twice**. Both times it must end with "Done": `./add-people.sh`
+6. Type `exit`. Then see if it worked: `./lab.sh check`
 
 ## Hints
 
@@ -24,7 +25,7 @@ Some of those people already work with their accounts, so nothing may be deleted
 2. Taking `set -e` away would hide **real** problems too. Ask first if the account exists. `id NAME` succeeds when it does.
 3. `||` means "only if that failed, do this". Open the script: `nano add-people.sh`
 4. The line that adds a person becomes: `ssh $server "id $person >/dev/null 2>&1 || adduser -D $person"`
-5. Ctrl+O and Enter saves, and Ctrl+X leaves. Run it **twice**. Both times it must end with "Done": `./add-people.sh`
+5. The script must run **twice** without a problem, because the lab checks that too: `./add-people.sh`
 
 ## Afterwards
 

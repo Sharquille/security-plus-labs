@@ -12,8 +12,8 @@ new exam: 2.5, 4.8
 
 1. Go to the sensor, in this window. The line will then start with `sensor:~#`: `./lab.sh shell sensor`
 2. Look at last night's sign-ins. The arrow keys move, and `q` leaves: `less signin.log`
-3. Find the address that really attacked. It got into one account. Which one?
-4. Type `exit`, so you are back on your own computer. Then give the name, in place of NAME: `./lab.sh check NAME`
+3. Find the address that really attacked. It got into one account.
+4. Type `exit`, so you are back on your own computer. Then give the name of that account, in place of NAME: `./lab.sh check NAME`
 
 ## Hints
 

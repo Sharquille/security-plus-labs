@@ -1,4 +1,4 @@
-order=$(printf 'north\nsouth\nwest\n' | shuf | tr '\n' ' ')
+order=$(on client 'shuf -e north south west' | tr '\n' ' ')
 set -- $order
 echo "$1" >.answer
 on client "mkdir updates; cd updates; openssl genrsa -out /tmp/vendor.key 2048 2>/dev/null; openssl rsa -in /tmp/vendor.key -pubout -out ../vendor.pub 2>/dev/null

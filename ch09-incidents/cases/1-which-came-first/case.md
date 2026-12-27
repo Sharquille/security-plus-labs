@@ -31,4 +31,4 @@ Nobody lied, and no log was wrong. The clocks used different time zones, and tha
 
 **In a real job:** put all logs in one time zone first, always UTC, and only then tell the story. Computers get their time from one source (NTP), and send their logs to one place, so that a thief can't change them on the machine itself.
 
-**On the exam:** logs that disagree by a whole number of hours point to time zones. A SIEM puts them in one form, which is called **normalization**. The steps after an alarm are detection, analysis, containment, eradication, recovery and lessons learned.
+**On the exam:** logs that disagree by a whole number of hours point to time zones. A SIEM puts them in one form, which is called **normalization**. The steps are preparation (long before the alarm), detection, analysis, containment, eradication, recovery and lessons learned.

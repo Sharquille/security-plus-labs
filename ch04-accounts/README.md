@@ -1,6 +1,6 @@
 # Chapter 4: accounts and access
 
-After this lab you can close the account of somebody who left, give people only the rights they need, limit what an administrator command allows, and replace passwords with keys.
+After this lab you can close the account of somebody who left, give people only the rights they need, limit what an administrator command allows, replace passwords with keys, and ask for two different proofs.
 
 ## Start
 
@@ -16,6 +16,7 @@ That lists the cases and the few commands there are. Add `case 1` to start the f
 | 2. Too many rights | Groups and file rights | 4.1, 4.7 |
 | 3. Everyone is an administrator | Allowing one command instead of all | 4.1, 4.6 |
 | 4. Ten thousand guesses | Signing in with a key instead of a password | 4.2, 4.5, 4.8 |
+| 5. The laptop on the bus | Asking for two different proofs | 4.2 |
 
 Active Directory (4.4) and network authentication (4.9) have no case, because they need a Windows server and more machines.
 

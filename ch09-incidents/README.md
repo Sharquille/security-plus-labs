@@ -13,7 +13,7 @@ That lists the cases and the few commands there are. Add `case 1` to start the f
 | Case | You practise | Your notes |
 | --- | --- | --- |
 | 1. Which came first? | A timeline from several logs | 9.1, 9.2 |
-| 2. Evidence first | Saving evidence, and who had it | 9.1, 9.3 |
+| 2. The program on port 4444 | Saving evidence, and who had it | 9.1, 9.3 |
 | 3. Pay, or restore? | Choosing a good backup, and closing the way in | 9.1, 9.5 |
 
 Spare locations and spare power (9.4) have no case, because they are buildings and contracts.

@@ -1,7 +1,7 @@
 # The new bank account
 
 sections: 2.2
-objectives: 2.2 Phishing; 2.2 Business email compromise; 2.4 Social engineering
+objectives: 2.2 Phishing; 2.2 Business email compromise; 2.2 Social engineering
 new exam: 2.5
 
 ## Complaint
@@ -11,8 +11,9 @@ Finance writes: "Our tea supplier has a new bank account. Their mail comes from 
 ## Your job
 
 1. Go to the pc, in this window. The line will then start with `pc:~#`: `./lab.sh shell pc`
-2. There are two mails from the supplier: last month's, and today's. Read both, with everything a mail program normally hides: `less mail/november.eml`, then `less mail/today.eml`. The arrow keys move, and `q` leaves.
-3. Which IP address really handed today's mail to our mail server? Type `exit`, so you are back on your own computer. Then give the address, in place of ADDRESS: `./lab.sh check ADDRESS`
+2. Read last month's mail from the supplier, with everything a mail program normally hides. The arrow keys move, and `q` leaves: `less mail/november.eml`
+3. Read today's mail in the same way, and look for what is different: `less mail/today.eml`
+4. Which IP address really handed today's mail to our mail server? Type `exit`, so you are back on your own computer. Then give the address, in place of ADDRESS: `./lab.sh check ADDRESS`
 
 ## Hints
 

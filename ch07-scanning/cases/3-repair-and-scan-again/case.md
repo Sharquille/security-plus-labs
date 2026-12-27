@@ -12,8 +12,8 @@ The card company writes: "Your shop accepts TLS 1.0 and 1.1. Those are too old a
 
 1. Go to the scanner, in this window. The line will then start with `scanner:~#`: `./lab.sh shell scanner`
 2. See for yourself which versions the shop accepts: `nmap --script ssl-enum-ciphers -p 443 shop`
-3. Go to the shop, and allow only TLS 1.2 and 1.3: `ssh shop`
-4. Type `exit` once, so you are back on the scanner, and scan again.
+3. Go to the shop, and make its web server allow only TLS 1.2 and 1.3: `ssh shop`
+4. Type `exit` once, so you are back on the scanner, and scan again: `nmap --script ssl-enum-ciphers -p 443 shop`
 5. Type `exit` until your own computer's name is back. Then see if it worked: `./lab.sh check`
 
 ## Hints

@@ -11,7 +11,7 @@ new exam: 3.2, 4.5
 ## Your job
 
 1. Go to the server, in this window. The line will then start with `server:~#`: `./lab.sh shell server`
-2. `sudo` lets a person run a command as administrator. See what Ben, from support, may do: `sudo -l -U ben`
+2. See what Ben, from support, may do now. `sudo` lets a person run a command as administrator: `sudo -l -U ben`
 3. Change it: the support team may run `/usr/local/bin/restart-shop` as administrator, without a password, and nothing else.
 4. Make sure that nobody in support can change what that command does.
 5. Type `exit` until your own computer's name is back. Then see if it worked: `./lab.sh check`

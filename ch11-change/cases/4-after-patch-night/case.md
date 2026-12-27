@@ -13,11 +13,13 @@ new exam: 1.2, 4.1
 `web1` only starts programs that are on its **allow list**. The list has a fingerprint of each one, so a changed program doesn't start.
 
 1. Go to the server, in this window. The line will then start with `web1:~#`: `./lab.sh shell web1`
-2. Try the three programs: `run-allowed till`, `run-allowed labels` and `run-allowed report`
-3. The maker published the fingerprints of the new versions, and sent the files: `ls vendor` and `cat vendor/fingerprints.txt`
-4. Make fingerprints of what is really installed, and compare: `cd /opt/tools && sha256sum *`
-5. Allow only what the maker really made. If a program is something else, put the maker's file in its place first.
-6. Type `exit`. Then see if it worked: `./lab.sh check`
+2. Try the three programs: `for name in till labels report; do run-allowed $name; done`
+3. See the fingerprints that the maker published. The maker's files are in the same folder: `cat vendor/fingerprints.txt`
+4. Compare them with the fingerprints of what is really installed: `cd /opt/tools && sha256sum *`
+5. Is a program something else than the maker made? Then put the maker's file in its place.
+6. Write the new list, with only what the maker made. It is the file `/etc/allowed.sha256`.
+7. Try the three programs again. Each one should say that it works: `for name in till labels report; do run-allowed $name; done`
+8. Type `exit`. Then see if it worked: `./lab.sh check`
 
 ## Hints
 
@@ -25,7 +27,7 @@ new exam: 1.2, 4.1
 2. For the other, it is **not** the same. That isn't what the maker made. Read both, and see what was added: `diff /root/vendor/report /opt/tools/report`
 3. Put the maker's file in its place: `cp /root/vendor/report /opt/tools/report`
 4. Now all three are genuine. Make a new list: `cd /opt/tools && sha256sum * > /etc/allowed.sha256`
-5. Try all three again. Each one should say that it works.
+5. If one still doesn't start, compare its fingerprint with the list: `cat /etc/allowed.sha256`
 
 ## Afterwards
 

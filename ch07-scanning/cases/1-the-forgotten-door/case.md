@@ -12,7 +12,7 @@ new exam: 2.4, 4.3
 
 1. Go to the scanner, in this window. The line will then start with `scanner:~#`: `./lab.sh shell scanner`
 2. Look at the most used 1,000 ports of the three machines: `nmap shop files till`
-3. A machine has 65,535 ports, so that was a small part. Look at all of them, and find the one that isn't on the list: `nmap -p- shop files till`
+3. Look at all ports, and find the one that isn't on the list. A machine has 65,535 of them, so the first scan saw a small part: `nmap -p- shop files till`
 4. Go from the scanner to that machine with `ssh` and its name, end the program behind that port, and delete the program.
 5. Type `exit` until your own computer's name is back. Then give the port, in place of PORT: `./lab.sh check PORT`
 

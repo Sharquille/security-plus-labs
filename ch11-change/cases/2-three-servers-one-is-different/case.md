@@ -13,10 +13,11 @@ new exam: 4.6
 Let a script do the looking.
 
 1. Go to the administrator's computer, in this window. The line will then start with `admin:~#`: `./lab.sh shell admin`
-2. The agreed settings, the **baseline**, are in a file: `cat baseline/nginx.conf`
-3. A script was started, but never finished: `nano check.sh`. It must show the name of each server whose `/etc/nginx/nginx.conf` differs from the baseline, and nothing else.
-4. Run it: `./check.sh`. Then repair the server that it names: put the baseline there, and load it.
-5. Type `exit`. Then see if it worked: `./lab.sh check`
+2. Read the agreed settings, the **baseline**: `cat baseline/nginx.conf`
+3. Finish the script that somebody started. It must show the name of each server whose `/etc/nginx/nginx.conf` differs from the baseline, and nothing else. Ctrl+O and Enter saves, and Ctrl+X leaves: `nano check.sh`
+4. Run it: `./check.sh`
+5. Repair the server that it names: put the baseline there, and let the web server load it.
+6. Type `exit`. Then see if it worked: `./lab.sh check`
 
 ## Hints
 

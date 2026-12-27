@@ -13,9 +13,11 @@ new exam: 4.1
 1. Go to the partner's computer, in this window. The line will then start with `partner:~#`: `./lab.sh shell partner`
 2. Three mails say that they come from the shop. See what a mail server thinks of each: `judge mail/*.eml`
 3. Find out who really sends mail for the shop. The mail team left a note: `cat who-sends.txt`
-4. Go to the DNS server, where the shop publishes its rules: `ssh dns`, then `nano /etc/dnsmasq.conf`
-5. Change SPF, so that only the real senders pass. Change DMARC, so that other mail is refused. Then load it: `restart-dns`
-6. Type `exit` once, and judge the mails again. When it's right, type `exit` until your own computer's name is back: `./lab.sh check`
+4. Go to the DNS server, where the shop publishes its rules: `ssh dns`
+5. Change SPF, so that only the real senders pass. Change DMARC, so that other mail is refused. Ctrl+O and Enter saves, and Ctrl+X leaves: `nano /etc/dnsmasq.conf`
+6. Load the new rules: `restart-dns`
+7. Type `exit` once, so you are back at the partner's computer, and judge the mails again: `judge mail/*.eml`
+8. Type `exit` until your own computer's name is back. Then see if it worked: `./lab.sh check`
 
 ## Hints
 
@@ -33,4 +35,4 @@ You needed the list of **real** senders first. Without the newsletter company, t
 
 **In a real job:** start with `p=none` and read the reports for some weeks. They show who sends in your name. Then go to `quarantine`, and then to `reject`.
 
-**On the exam:** **SPF** lists the addresses that may send. **DKIM** signs the mail. **DMARC** says what to do when they fail: none, quarantine or reject. All three are records in DNS. None of them helps against a lookalike domain.
+**On the exam:** **SPF** lists the addresses that may send. **DKIM** signs the mail. **DMARC** says what to do when they fail: none, quarantine or reject. All three need records in DNS. None of them helps against a lookalike domain.

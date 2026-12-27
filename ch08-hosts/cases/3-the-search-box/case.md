@@ -13,9 +13,10 @@ new exam: 2.5, 4.1
 1. Go to a visitor's computer, in this window. The line will then start with `visitor:~#`: `./lab.sh shell visitor`
 2. Search for tea, as a customer would: `curl -G http://server/search --data-urlencode "q=tea"`
 3. Now search for this, as an attacker would: `curl -G http://server/search --data-urlencode "q=x' UNION SELECT name, card FROM customers --"`
-4. Go to the server, find the mistake in the website's program, and repair it: `ssh server`, then `nano /srv/shop/shop.py`
-5. Start the website again: `restart-shop`
-6. Type `exit` until your own computer's name is back. Then see if it worked: `./lab.sh check`
+4. Go to the server: `ssh server`
+5. Find the mistake in the website's program, and repair it. Ctrl+O and Enter saves, and Ctrl+X leaves: `nano /srv/shop/shop.py`
+6. Start the website again: `restart-shop`
+7. Type `exit` until your own computer's name is back. Then see if it worked: `./lab.sh check`
 
 ## Hints
 
@@ -33,4 +34,4 @@ Now the database gets the command first, and then the words. It never reads the 
 
 **In a real job:** repair the program first. A web application firewall in front can stop the known tricks for the meantime. Then check the logs: did somebody use it before you found it?
 
-**On the exam:** `' OR 1=1 --` or `UNION SELECT` in a log is **SQL injection**. The best repair is input validation with parameterized queries, **on the server**. A check in the browser helps the customer, not you: the attacker doesn't use your page.
+**On the exam:** `' OR 1=1 --` or `UNION SELECT` in a log is **SQL injection**. The repair is parameterized queries. Input validation is a second layer on top, **on the server**. A check in the browser helps the customer, not you: the attacker doesn't use your page.

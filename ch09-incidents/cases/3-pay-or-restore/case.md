@@ -12,16 +12,17 @@ new exam: 3.4, 4.7
 
 1. Go to the server, in this window. The line will then start with `server:~#`: `./lab.sh shell server`
 2. Look at the damage, and at the backups: `ls -l /srv/shop /backup`
-3. First close the way in. The attacker left a key behind, so they can sign in as administrator. Find it in the list of trusted keys, and remove only that one: `cat .ssh/authorized_keys`
-4. Then find the **newest backup that is still good**, and put its files back in `/srv/shop`. Remove the locked files and the note.
-5. Type `exit` until your own computer's name is back. Then see if it worked: `./lab.sh check`
+3. See who can sign in as administrator. The attacker left a key behind. Find it in the list of trusted keys, and remove only that one: `cat /root/.ssh/authorized_keys`
+4. Find the **newest backup that is still good**.
+5. Remove the locked files and the note from `/srv/shop`, and put the good files back.
+6. Type `exit` until your own computer's name is back. Then see if it worked: `./lab.sh check`
 
 ## Hints
 
-1. The name at the end of each key says whose it is. `ch09-incidents` belongs to the lab. Delete the other line. Ctrl+K deletes it, Ctrl+O and Enter saves, and Ctrl+X leaves: `nano .ssh/authorized_keys`
+1. Do this on the server, never on your own computer. The name at the end of each key says whose it is. `ch09-incidents` belongs to the lab. Delete the other line. Ctrl+K deletes it, Ctrl+O and Enter saves, and Ctrl+X leaves: `nano /root/.ssh/authorized_keys`
 2. Look into a backup without unpacking it. Do this for each one, starting with the newest: `tar -tzf /backup/2026-12-26.tar.gz`
 3. A backup with `.locked` files was made **after** the attack. You need the newest one without them.
-4. Clear the folder: `rm /srv/shop/*`
+4. On the server, clear the folder: `rm /srv/shop/*`
 5. Unpack the good one, with its date in place of DATE: `tar -xzf /backup/DATE.tar.gz -C /srv/shop`
 6. See if the orders can be read: `tail /srv/shop/orders.csv`
 

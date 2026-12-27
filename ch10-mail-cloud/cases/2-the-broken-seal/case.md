@@ -13,10 +13,12 @@ new exam: 1.3, 4.1
 Forwarded mail comes from another address, so SPF fails. Then only the signature, DKIM, can save it.
 
 1. Go to the partner's computer, in this window. The line will then start with `partner:~#`: `./lab.sh shell partner`
-2. One mail is from last week, one from today, and one is a fake. See what happens to each: `judge mail/*.eml`
-3. Every signature says which key made it. Ask the DNS server for the two keys: `dig +short TXT june._domainkey.cornershop.example`, then the same with `december`.
-4. Go to the DNS server, and publish what is missing. The public keys are in the folder where you arrive: `ssh dns`
-5. Load it with `restart-dns`. Then type `exit` until your own computer's name is back: `./lab.sh check`
+2. See what happens to each mail. One is from last week, one from today, and one is a fake: `judge mail/*.eml`
+3. Ask the DNS server for the key called `june`. Every signature says which key made it: `dig +short TXT june._domainkey.cornershop.example`
+4. Ask for the other key, `december`: `dig +short TXT december._domainkey.cornershop.example`
+5. Go to the DNS server, and publish what is missing. The public keys are in the folder where you arrive: `ssh dns`
+6. Load it: `restart-dns`
+7. Type `exit` until your own computer's name is back. Then see if it worked: `./lab.sh check`
 
 ## Hints
 
@@ -33,4 +35,4 @@ The name in the signature (`s=december`) is the **selector**. It lets two keys l
 
 **In a real job:** signing keys have 2048 bits. The lab's are shorter, to fit on your screen. The same order works for every key and certificate that others check. Nothing breaks if the new half is there before anybody needs it.
 
-**On the exam:** DKIM proves that the mail came from the domain and **wasn't changed**. That is integrity and authentication. It doesn't hide the mail: everyone on the way can still read it.
+**On the exam:** DKIM proves that the domain **named in the signature** signed the mail, and that it **wasn't changed**. That is integrity and authentication. A thief can sign too, with a domain of his own. So DMARC also checks that the signature's domain is the one that you see as the sender. It doesn't hide the mail: everyone on the way can still read it.

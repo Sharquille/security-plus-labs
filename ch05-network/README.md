@@ -16,7 +16,7 @@ That lists the cases and the few commands there are. Add `case 1` to start the f
 | 2. One machine too far | The screened subnet | 5.1, 5.3, 5.4 |
 | 3. Who guards the guard? | Protecting the firewall itself | 5.7, 5.9, 5.10 |
 
-VPN (5.5) and signing in to the network, 802.1X (5.6), have no case. Both need much more equipment than this small lab. The notes' own questions cover them.
+Scanning for open ports (5.8) is in chapter 7, case 1. VPN (5.5) and signing in to the network, 802.1X (5.6), have no case. Both need much more equipment than this small lab. The notes' own questions cover them.
 
 Add `read` instead of `case 1` for a short text about what the next version of the exam adds to this chapter. It isn't on your exam.
 
