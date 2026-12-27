@@ -22,6 +22,18 @@ Chapter 1 has no lab, because there is nothing in it to do on a machine.
 You need Docker 28 or newer, on this computer or on a server that you can reach with `ssh`. In this folder, type:
 
 ```bash
+./page.sh
+```
+
+That opens a page in your browser with all cases, your progress, and buttons to start, get a hint, check and stop. You type the commands of a case in the Terminal, next to it. The page needs Python 3, listens only on this computer, and stops by itself after 8 hours without use. To stop it earlier, type `./page.sh stop`.
+
+Your progress is in a small file called `.progress` in each lab. Git leaves it out, and `remove` keeps it. To start a lab from zero, delete that file.
+
+## Without the page
+
+Everything works in the Terminal alone too, and counts for the same progress:
+
+```bash
 ./ch02-attacks/lab.sh
 ```
 
