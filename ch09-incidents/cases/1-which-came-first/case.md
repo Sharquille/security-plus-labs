@@ -12,16 +12,15 @@ new exam: 4.8
 
 1. Go to the analyst's computer, in this window. The line will then start with `analyst:~#`: `./lab.sh shell analyst`
 2. Three machines each kept a log. Look at the start of all three, and at how each one writes the time: `head -n 4 logs/*`
-3. Find the thief in all three logs with `grep`, and put the steps in the right order. The web server was attacked when a file was sent to `/upload`.
-4. How many minutes after that attack did the thief sign in? Type `exit`, so you are back on your own computer. Then give the number, in place of MINUTES: `./lab.sh check MINUTES`
+3. The web server was attacked when a file was sent to `/upload`. Find that line, and the address it came from: `grep upload logs/web.log`
+4. Find the thief in all three logs, with that address in place of ADDRESS. Then put the steps in the right order: `grep ADDRESS logs/*`
+5. How many minutes after that attack did the thief sign in? Type `exit`, so you are back on your own computer. Then give the number, in place of MINUTES: `./lab.sh check MINUTES`
 
 ## Hints
 
-1. Task 3: Find the attack, and the address it came from: `grep upload logs/web.log`
-2. Task 3: Find that same address in the other logs, with the address in place of ADDRESS: `grep ADDRESS logs/*`
-3. Task 4: Look at the end of each time. `+0000` and `Z` both mean world time, UTC. `-0500` is New York in winter: five hours **behind** UTC.
-4. Task 4: So add five hours to the times in `signin.log`. 21:30 on the 26th in New York is 02:30 on the 27th in UTC.
-5. Task 4: Now both times are in UTC. Subtract the attack from the sign-in.
+1. Task 5: Look at the end of each time. `+0000` and `Z` both mean world time, UTC. `-0500` is New York in winter: five hours **behind** UTC.
+2. Task 5: So add five hours to the times in `signin.log`. 21:30 on the 26th in New York is 02:30 on the 27th in UTC.
+3. Task 5: Now both times are in UTC. Subtract the attack from the sign-in.
 
 ## Afterwards
 

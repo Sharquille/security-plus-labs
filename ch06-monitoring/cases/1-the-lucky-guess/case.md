@@ -12,15 +12,16 @@ new exam: 2.5, 4.8
 
 1. Go to the sensor, in this window. The line will then start with `sensor:~#`: `./lab.sh shell sensor`
 2. Look at last night's sign-ins. The arrow keys move, and `q` leaves: `less signin.log`
-3. Find the address that really attacked, and the one account it got into. `grep`, `sort` and `uniq -c` can count the lines for you.
-4. Type `exit`, so you are back on your own computer. Then give the name of that account, in place of NAME: `./lab.sh check NAME`
+3. Don't count mistakes per person. Count them per **address**. `grep` takes the lines with a mistake, `awk` the last word of each, and `uniq -c` counts them: `grep failed signin.log | awk '{ print $NF }' | sort | uniq -c`
+4. One address failed with many different names, once each. Look at its lines, with the address in place of ADDRESS: `grep ADDRESS signin.log`
+5. One of those lines says `accepted`. That is the account it got into: `grep ADDRESS signin.log | grep accepted`
+6. Type `exit`, so you are back on your own computer. Then give the name of that account, in place of NAME: `./lab.sh check NAME`
 
 ## Hints
 
-1. Task 3: Don't count mistakes per person. Count them per **address**, the last word of each line.
-2. Task 3: This counts them: `grep failed signin.log | awk '{ print $NF }' | sort | uniq -c`
-3. Task 3: One address failed with many different names, once each. See its lines, with the address in place of ADDRESS: `grep ADDRESS signin.log`
-4. Task 3: Among those lines is one that says `accepted`: `grep ADDRESS signin.log | grep accepted`
+1. Task 3: The address with the most mistakes isn't always the attacker. Somebody who forgot a password makes many mistakes too, but always with one name.
+2. Task 4: Try each address with many mistakes. The attacker's has another name on almost every line.
+3. Task 5: The name stands in front of the word `from`.
 
 ## Afterwards
 

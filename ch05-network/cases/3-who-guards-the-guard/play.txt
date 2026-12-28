@@ -3,11 +3,11 @@
 < 22 is open\n23 is open
 > exit
 > ./lab.sh shell fw
+> pkill telnetd
 > iptables -L INPUT -n --line-numbers
 < policy ACCEPT
 < ^(?P<NUMBER>1) +ACCEPT +(tcp|6) .*0\.0\.0\.0/0 +0\.0\.0\.0/0
 known policy DROP
-> pkill telnetd
 > iptables -D INPUT {NUMBER}
 > iptables -P INPUT DROP
 > iptables -L INPUT -n --line-numbers

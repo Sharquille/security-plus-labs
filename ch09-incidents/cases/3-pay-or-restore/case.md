@@ -13,19 +13,16 @@ new exam: 3.4, 4.7
 1. Go to the server, in this window. The line will then start with `server:~#`: `./lab.sh shell server`
 2. Look at the damage, and at the backups: `ls -l /srv/shop /backup`
 3. The attacker left a key behind, to come back later. Remove only that one from the list of trusted keys. Ctrl+K deletes a line, Ctrl+O and Enter saves, and Ctrl+X leaves: `nano /root/.ssh/authorized_keys`
-4. Find the **newest backup that is still good**. `tar` can show what is in a backup, without unpacking it.
-5. Remove the locked files and the note from `/srv/shop`.
-6. Put the good files back in `/srv/shop`, and see if the orders can be read again.
-7. Type `exit` until your own computer's name is back. Then see if it worked: `./lab.sh check`
+4. Find the **newest backup that is still good**. See what is in each one, starting with the newest, 2026-12-26, in place of DATE: `tar -tzf /backup/DATE.tar.gz`
+5. Remove the locked files and the note, on the server: `rm /srv/shop/*`
+6. Put the good files back, with the good date in place of DATE. `-x` unpacks, and `-C` says where: `tar -xzf /backup/DATE.tar.gz -C /srv/shop`
+7. See if the orders can be read again: `tail /srv/shop/orders.csv`
+8. Type `exit` until your own computer's name is back. Then see if it worked: `./lab.sh check`
 
 ## Hints
 
 1. Task 3: Do this on the server, never on your own computer. The name at the end of each key says whose it is. `ch09-incidents` belongs to the lab. Delete the other line.
-2. Task 4: Do this for each backup, starting with the newest, 2026-12-26, in place of DATE: `tar -tzf /backup/DATE.tar.gz`
-3. Task 4: A backup with `.locked` files was made **after** the attack. You need the newest one without them.
-4. Task 5: On the server, clear the folder: `rm /srv/shop/*`
-5. Task 6: `-x` unpacks, and `-C` says where. Use the good date in place of DATE: `tar -xzf /backup/DATE.tar.gz -C /srv/shop`
-6. Task 6: See the last orders: `tail /srv/shop/orders.csv`
+2. Task 4: A backup with `.locked` files was made **after** the attack. You need the newest one without them.
 
 ## Afterwards
 

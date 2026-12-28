@@ -18,7 +18,7 @@ That lists the cases and the few commands there are. Add `case 1` to start the f
 | 4. Ten thousand guesses | Signing in with a key instead of a password | 4.2, 4.5, 4.8 |
 | 5. The laptop on the bus | Asking for two different proofs | 4.2 |
 
-Active Directory (4.4) and network authentication (4.9) have no case, because they need a Windows server and more machines.
+Active Directory and Group Policy (4.4) are in [this chapter's lab on Windows](../ch04-windows/README.md). Network authentication (4.9) has no case, because it needs more machines.
 
 Add `read` instead of `case 1` for a short text about what the next version of the exam adds to this chapter. It isn't on your exam.
 

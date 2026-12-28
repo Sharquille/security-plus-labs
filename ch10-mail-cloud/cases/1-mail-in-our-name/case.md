@@ -14,18 +14,18 @@ new exam: 4.1
 2. Three mails say that they come from the shop. See what a mail server thinks of each: `judge mail/*.eml`
 3. Find out who really sends mail for the shop. The mail team left a note: `cat who-sends.txt`
 4. Go to the DNS server, where the shop publishes its rules: `ssh dns`
-5. Change SPF, so that only the real senders pass. Change DMARC, so that other mail is refused. Ctrl+O and Enter saves, and Ctrl+X leaves: `nano /etc/dnsmasq.conf`
-6. Load the new rules: `restart-dns`
-7. Type `exit` once, so you are back at the partner's computer, and judge the mails again. Only the thief's may be refused.
-8. Type `exit` until your own computer's name is back. Then see if it worked: `./lab.sh check`
+5. Open the shop's rules. SPF says who may send mail for the shop, and DMARC says what happens to other mail: `nano /etc/dnsmasq.conf`
+6. Put this in place of the SPF line. Use the two addresses from the note in place of FIRST and SECOND. `-all` refuses everybody else: `txt-record=cornershop.example,"v=spf1 ip4:FIRST ip4:SECOND -all"`
+7. Put this in place of the DMARC line. `p=none` means "do nothing, only tell us", and `p=reject` refuses the mail. Ctrl+O and Enter saves, and Ctrl+X leaves: `txt-record=_dmarc.cornershop.example,"v=DMARC1; p=reject"`
+8. Load the new rules: `restart-dns`
+9. Type `exit` once, so you are back at the partner's computer, and judge the mails again. Only the thief's may be refused: `judge mail/*.eml`
+10. Type `exit` until your own computer's name is back. Then see if it worked: `./lab.sh check`
 
 ## Hints
 
 1. Task 5: The SPF record ends with `+all`. The `+` means "pass", and `all` means everybody. So the whole internet may send mail for the shop.
-2. Task 5: The end must be `-all`: everybody else fails. In front of it goes one `ip4:` for each real sender. The note has two of them.
-3. Task 5: The whole SPF line becomes: `txt-record=cornershop.example,"v=spf1 ip4:198.51.100.25 ip4:198.51.100.80 -all"`
-4. Task 5: In the DMARC line, `p=none` means "do nothing, only tell us". Make it `p=reject`.
-5. Task 7: It is the command from task 2. If the shop's own mail is refused too, an address is missing in SPF.
+2. Task 6: The addresses are in `who-sends.txt`, which you read in task 3: 198.51.100.25 and 198.51.100.80.
+3. Task 9: If the shop's own mail is refused too, an address is missing in SPF.
 
 ## Afterwards
 

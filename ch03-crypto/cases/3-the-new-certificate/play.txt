@@ -5,7 +5,8 @@
 < DNS:shop-new
 > ssh shop
 < shop:
-> openssl req -new -key /etc/nginx/shop.key -subj "/O=Lab/CN=shop" -addext "subjectAltName=DNS:shop" -out shop.csr
+work NAME = echo shop
+> openssl req -new -key /etc/nginx/shop.key -subj "/O=Lab/CN={NAME}" -addext "subjectAltName=DNS:{NAME}" -out shop.csr
 > scp shop.csr ca:
 > ssh ca
 < ca:

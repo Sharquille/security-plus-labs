@@ -5,7 +5,8 @@ window 2
 window 1
 screen tcpdump -A -r wire.pcap | less
 < HTTP
-> tcpdump -A -r wire.pcap port 80
+work PORT = echo 80
+> tcpdump -A -r wire.pcap port {PORT}
 < name=ana&password=(?P<PASSWORD>[a-z0-9]{8})
 ! name=ben
 > exit

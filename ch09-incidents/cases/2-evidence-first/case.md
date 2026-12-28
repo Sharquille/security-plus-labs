@@ -11,26 +11,22 @@ new exam: 4.7, 4.8
 ## Your job
 
 1. Go to the server, in this window. The line will then start with `server:~#`: `./lab.sh shell server`
-2. Find the program's number (PID), but don't end it yet. `netstat` shows who listens on port 4444.
-3. See which file it is. Linux keeps that in `/proc/PID/exe`, with the number in place of PID.
-4. Save a copy of the program. Then send it to the analyst's computer, into the folder `evidence`.
-5. Go to the analyst's computer: `ssh analyst`
-6. Write a file `evidence/custody.txt` there, with who collected it, when, and its SHA-256 fingerprint. `sha256sum` makes the fingerprint, and `nano` opens the file.
-7. Type `exit` once, so you are back on the server. Only now end the program.
-8. Type `exit` until your own computer's name is back. Then see if it worked: `./lab.sh check`
+2. Find the program's number (PID), but don't end it yet. It listens on port 4444, and the number is in the last column, before the name: `netstat -tlnp`
+3. See which file it is, with your number in place of PID: `ls -l /proc/PID/exe`
+4. Save a copy of the program. Linux still lets you copy it while it runs. Use your number in place of PID: `cp /proc/PID/exe /root/program.bin`
+5. Make its fingerprint, so you can compare it later: `sha256sum program.bin`
+6. Send the copy to the analyst's computer, into the folder `evidence`: `scp program.bin analyst:evidence/`
+7. Go to the analyst's computer: `ssh analyst`
+8. Write down what it is, when you collected it, and who you are. This puts the fingerprint and the date in a file, and opens it, so you can add your name. Ctrl+O and Enter saves, and Ctrl+X leaves: `sha256sum evidence/program.bin > evidence/custody.txt; date >> evidence/custody.txt; nano evidence/custody.txt`
+9. Type `exit` once, so you are back on the server. Only now end the program, with its number in place of PID: `kill PID`
+10. Type `exit` until your own computer's name is back. Then see if it worked: `./lab.sh check`
 
 If you end the program too early, start the case again.
 
 ## Hints
 
-1. Task 2: The number is in the last column, before the name: `netstat -tlnp`
-2. Task 3: With your number in place of PID: `ls -l /proc/PID/exe`
-3. Task 3: `(deleted)` means that the program removed its own file from the disk. It now exists **only while it runs**. End it, and the evidence is gone.
-4. Task 4: Linux still lets you copy it, through the running program. Use your number in place of PID: `cp /proc/PID/exe /root/program.bin`
-5. Task 4: Make its fingerprint, so you can compare it later: `sha256sum program.bin`
-6. Task 4: Then send it: `scp program.bin analyst:evidence/`
-7. Task 6: This writes the fingerprint and the date into the file, and opens it, so you can add your name. Ctrl+O and Enter saves, and Ctrl+X leaves: `sha256sum evidence/program.bin > evidence/custody.txt; date >> evidence/custody.txt; nano evidence/custody.txt`
-8. Task 7: First compare the two fingerprints. If they are the same, end the program, with its number in place of PID: `kill PID`
+1. Task 3: `(deleted)` means that the program removed its own file from the disk. It now exists **only while it runs**. End it, and the evidence is gone.
+2. Task 8: Compare the fingerprint with the one from task 5. If they are the same, your copy is good.
 
 ## Afterwards
 

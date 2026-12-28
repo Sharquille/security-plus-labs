@@ -14,18 +14,19 @@ new exam: 2.5, 4.1
 2. Search for tea, as a customer would: `curl -G http://server/search --data-urlencode "q=tea"`
 3. Now search for this, as an attacker would: `curl -G http://server/search --data-urlencode "q=x' UNION SELECT name, card FROM customers --"`
 4. Go to the server: `ssh server`
-5. Find the mistake in the website's program, and repair it. Ctrl+O and Enter saves, and Ctrl+X leaves: `nano /srv/shop/shop.py`
-6. Start the website again: `restart-shop`
-7. Type `exit` once, and try the attack from task 3 again. No card may appear, and customers must still find their tea.
-8. Type `exit` until your own computer's name is back. Then see if it worked: `./lab.sh check`
+5. Find the mistake in the website's program. Look at the function `search`: it glues the visitor's words into the middle of a command for the database: `nano /srv/shop/shop.py`
+6. In `search`, replace the line that starts with `return` by this one, with the same four spaces in front. The `?` keeps the command and the visitor's words **apart**. Ctrl+O and Enter saves, and Ctrl+X leaves: `return db.execute("SELECT name, price FROM products WHERE name LIKE ?", ("%" + words + "%",)).fetchall()`
+7. Start the website again: `restart-shop`
+8. Type `exit` once, and try the attack again. No card may appear: `curl -G http://server/search --data-urlencode "q=x' UNION SELECT name, card FROM customers --"`
+9. Customers must still find their tea: `curl -G http://server/search --data-urlencode "q=tea"`
+10. Type `exit` until your own computer's name is back. Then see if it worked: `./lab.sh check`
 
 ## Hints
 
-1. Task 5: Look at the function `search`. It glues the visitor's words into the middle of a command for the database. The `'` in the attack ends the text, and what follows becomes a **command**.
-2. Task 5: Forbidding the `'` isn't the answer. Customers also search for "O'Brien's biscuits". Send the command and the words **separately** instead.
-3. Task 5: The function `order`, just below it, does it right. It has a `?` in the command, and gives the value after it.
-4. Task 5: Replace the line that starts with `return` in `search` by this one, with the same four spaces in front: `return db.execute("SELECT name, price FROM products WHERE name LIKE ?", ("%" + words + "%",)).fetchall()`
-5. Task 7: If the cards still appear, look at your change again on the server, and don't forget task 6.
+1. Task 5: The `'` in the attack ends the text, and what follows becomes a **command**.
+2. Task 5: The function `order`, just below it, does it right. It has a `?` in the command, and gives the value after it.
+3. Task 6: Forbidding the `'` isn't the answer. Customers also search for "O'Brien's biscuits".
+4. Task 8: If the cards still appear, look at your change again on the server, and don't forget to start the website again.
 
 ## Afterwards
 

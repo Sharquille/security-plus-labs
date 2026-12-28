@@ -13,18 +13,16 @@ new exam: 4.5
 1. Mia's own laptop is still here. Go to it, in this window. The line will then start with `laptop:~#`: `./lab.sh shell laptop`
 2. Try what Mia would do, without any password. `exit` brings you back to the laptop: `ssh -i keys/mia mia@server`
 3. Now go to the server as its administrator. The line will then start with `server:~#`: `ssh server`
-4. Find out what still lets her in. It isn't her password. Look in the folder `/home/mia/.ssh`.
-5. End Mia's account with `usermod`, so that neither a password nor a key works. Don't delete her files.
-6. Type `exit` once, so you are back on the laptop, and try Mia's key again. Now the server must refuse her. Ctrl+C stops its question for a password.
-7. Type `exit` until your own computer's name is back. Then see if it worked: `./lab.sh check`
+4. See what still lets her in. Every line in this file is a key that opens her account: `cat /home/mia/.ssh/authorized_keys`
+5. An account can also have an end date. See Mia's: `chage -l mia`
+6. End her account. A date in the past closes it for passwords and keys, and day 1 is 2 January 1970. `--lock` also locks her password: `usermod --lock --expiredate 1 mia`
+7. Type `exit` once, so you are back on the laptop, and try Mia's key again. Now the server asks for a password, and refuses every one. Ctrl+C stops it: `ssh -i keys/mia mia@server`
+8. Type `exit` until your own computer's name is back. Then see if it worked: `./lab.sh check`
 
 ## Hints
 
-1. Task 4: Every line in this file is a key that opens her account: `cat /home/mia/.ssh/authorized_keys`
-2. Task 4: Mia has the other half of that key on her laptop. So a new password changes nothing.
-3. Task 5: `userdel -r` would delete her files too, so that isn't the one. An account can also have an end date. See Mia's: `chage -l mia`
-4. Task 5: An end date in the past closes the account for everything. Day 1 is 2 January 1970. Do that, and lock the password in the same command: `usermod --lock --expiredate 1 mia`
-5. Task 6: It is the command from task 2. The server now asks for a password, and refuses every one.
+1. Task 4: Mia has the other half of that key on her laptop. So a new password changes nothing.
+2. Task 6: `userdel -r` would delete her files too, so that isn't the one.
 
 ## Afterwards
 

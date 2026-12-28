@@ -13,19 +13,18 @@ new exam: 3.2, 4.1
 The website only needs two things: visitors reach it on port 80, and it reaches the database on the machine `office`, on port 5432.
 
 1. Go to the website's machine, in this window. The line will then start with `web:~#`: `./lab.sh shell web`
-2. Imagine that an attacker took over this machine. See how far they get, and type `exit` afterwards: `ssh office hostname`
-3. Go to the firewall. The line will then start with `fw:~#`: `./lab.sh shell fw`
-4. Read its rules for traffic that passes through, with their numbers. The tool is `iptables`, and the list is called `FORWARD`.
-5. Which rules allow more than those two things? Delete them.
+2. Imagine that an attacker took over this machine. See how far they get: `ssh office hostname`
+3. Type `exit`, and go to the firewall. The line will then start with `fw:~#`: `./lab.sh shell fw`
+4. Read its rules for traffic that passes through. 10.5.1 is the internet, 10.5.2 is the website's network, and 10.5.3 is the office. Read each rule as a sentence: from where, to where, on which port: `iptables -L FORWARD -n --line-numbers`
+5. Two rules allow more than those two things. Delete them, the lowest one first, because the numbers move up after each one. Use the number in place of NUMBER: `iptables -D FORWARD NUMBER`
 6. Type `exit`. Then see if it worked: `./lab.sh check`
 
 ## Hints
 
-1. Task 4: The whole command: `iptables -L FORWARD -n --line-numbers`
-2. Task 4: 10.5.1 is the internet, 10.5.2 is the website's network, and 10.5.3 is the office. Read each rule as a sentence: from where, to where, on which port. `0.0.0.0/0` means anywhere.
+1. Task 2: The answer is the name of the machine in the office. So the website's machine can sign in there.
+2. Task 4: `0.0.0.0/0` means anywhere. A rule without a port at the end is for every port.
 3. Task 5: The rules that you need are already there: port 80 to the website, and port 5432 from the website to the office. Leave rule 1 alone too. It only lets **answers** through, which is what `ESTABLISHED` means.
 4. Task 5: Two other rules have no port at the end, so they allow every port: one to the website, and one from the website to the office.
-5. Task 5: Delete from the bottom up, because the numbers move up after each one. Use the number in place of NUMBER: `iptables -D FORWARD NUMBER`
 
 ## Afterwards
 

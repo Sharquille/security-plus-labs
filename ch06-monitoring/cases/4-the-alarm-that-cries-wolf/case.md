@@ -15,17 +15,16 @@ The recording also opens in Wireshark, if you have it on your own computer. In a
 
 1. Go to the sensor, in this window. The line will then start with `sensor:~#`: `./lab.sh shell sensor`
 2. Play last night's recording through the alarm. 10.6.0.30 is `monitor`, and 10.6.0.40 is a visitor: `try-rule`
-3. See what the two really asked for. The recording is `shop.pcap`, `tcpdump` reads it, and each request starts with `GET`.
-4. Change the rule, so that it goes off for the attack, and stays quiet for normal questions. Don't use addresses: the next attack comes from somewhere else. Ctrl+O and Enter saves, and Ctrl+X leaves: `nano shop.rules`
+3. See what the two really asked for, and how often. Each request starts with `GET`: `tcpdump -n -q -A -r shop.pcap | grep -o 'GET [^ ]*' | sort | uniq -c`
+4. Change the rule, so that it goes off for the attack, and stays quiet for normal questions. The alarm looks for the text between the quotation marks after `content:`. Put something there that only the attack has. Don't use addresses, because the next attack comes from somewhere else. Ctrl+O and Enter saves, and Ctrl+X leaves: `nano shop.rules`
 5. Try it again. Only the visitor may be left: `try-rule`
 6. Type `exit`. Then see if it worked: `./lab.sh check`
 
 ## Hints
 
-1. Task 3: This shows each request, and how often it was sent: `tcpdump -n -q -A -r shop.pcap | grep -o 'GET [^ ]*' | sort | uniq -c`
-2. Task 3: Two requests start with `/files`. One is `/files/health`, and is harmless. The other tries to climb out of the website's folder, to read a file of the server itself.
-3. Task 4: The rule looks for the word between the quotation marks after `content:`. Now that is `/files`, so it fits both.
-4. Task 4: What does only the attack have? Put that between the quotation marks: `content:"../";`
+1. Task 3: Two requests start with `/files`. One is `/files/health`, and is harmless. The other tries to climb out of the website's folder, to read a file of the server itself.
+2. Task 4: The rule looks for the word between the quotation marks after `content:`. Now that is `/files`, so it fits both.
+3. Task 4: Only the attack has `../`, to climb out of the website's folder. So the rule gets `content:"../";`. Keep the quotation marks and the semicolon.
 
 ## Afterwards
 

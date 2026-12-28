@@ -15,13 +15,13 @@ The recording also opens in Wireshark, if you have it on your own computer. In a
 
 1. Go to the client, in this window. The line will then start with `client:~#`: `./lab.sh shell client`
 2. The recording is `wire.pcap`. Read what was sent. The arrow keys move, and `q` leaves: `tcpdump -A -r wire.pcap | less`
-3. One password can be read. Which one? Type `exit`, so you are back on your own computer. Then give your answer, with the password in place of PASSWORD: `./lab.sh check PASSWORD`
+3. Port 80 is HTTP, without encryption. Port 443 is HTTPS, with it. Look only at the one that anybody can read, with its number in place of PORT: `tcpdump -A -r wire.pcap port PORT`
+4. One password can be read. Which one? Type `exit`, so you are back on your own computer. Then give your answer, with the password in place of PASSWORD: `./lab.sh check PASSWORD`
 
 ## Hints
 
 1. Task 2: In `less`, type `/password` and press Enter to jump to the first match.
-2. Task 3: Port 80 is HTTP, without encryption. Port 443 is HTTPS, with it. Look at one port at a time: `tcpdump -A -r wire.pcap port 80`
-3. Task 3: The line you want looks like `name=ana&password=...`. The password is the part after the last `=`.
+2. Task 3: The line you want looks like `name=ana&password=...`. The password is the part after the last `=`.
 
 ## Afterwards
 

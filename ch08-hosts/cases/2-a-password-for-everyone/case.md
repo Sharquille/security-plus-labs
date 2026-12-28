@@ -12,20 +12,18 @@ new exam: 2.4, 3.2
 
 1. Go to the server, in this window. The line will then start with `server:~#`: `./lab.sh shell server`
 2. The account `trainee` can do almost nothing. Look through its eyes: `su trainee -c 'cat /etc/shop.conf'`
-3. See the rights of that file, and whose it is.
-4. The website runs as the account `shop`. Change the owner with `chown` and the rights with `chmod`, so that `shop` can read the file and `trainee` can't. The website must keep working.
-5. Is that the only copy of the password? Look for others, and deal with them. `find` searches the whole computer.
-6. Type `exit`. Then see if it worked: `./lab.sh check`
+3. See the rights of that file, and whose it is: `ls -l /etc/shop.conf`
+4. The website runs as the account `shop`. Make it the owner of the file, so the website keeps working: `chown shop /etc/shop.conf`
+5. Take the rights away from everybody else. 6 means that the owner may read and write, and 0 means nothing: `chmod 600 /etc/shop.conf`
+6. Is that the only copy of the password? People often make a copy before they change something. Search the whole computer for files with a similar name: `find / -name '*shop.conf*' 2>/dev/null`
+7. Nobody needs that copy, so delete it, with its full name in place of FILE: `rm FILE`
+8. Type `exit`. Then see if it worked: `./lab.sh check`
 
 ## Hints
 
-1. Task 3: `ls -l` shows both: `ls -l /etc/shop.conf`
-2. Task 3: The letters come in threes: the owner, the group, everybody else. `rw-` means read and write. The first name after them is the owner.
-3. Task 4: The file belongs to `root`, but the website is `shop`. So somebody opened it for all, because it wasn't open for the right one.
-4. Task 4: Give the file to `shop`: `chown shop /etc/shop.conf`
-5. Task 4: Then take the rights from everyone else: `chmod 600 /etc/shop.conf`
-6. Task 5: People often make a copy before they change something. Look for files with a similar name: `find / -name '*shop.conf*' 2>/dev/null`
-7. Task 5: The copy has the same password. Nobody needs it, so delete it, with its full name in place of FILE: `rm FILE`
+1. Task 3: The letters come in threes: the owner, the group, everybody else. `rw-` means read and write. The first name after them is the owner.
+2. Task 4: The file belongs to `root`, but the website is `shop`. So somebody opened it for all, because it wasn't open for the right one.
+3. Task 7: Leave `/etc/shop.conf` itself. The website needs that one.
 
 ## Afterwards
 

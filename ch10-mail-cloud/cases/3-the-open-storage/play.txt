@@ -3,8 +3,9 @@
 > curl http://storage/private/customers.csv
 ! denied
 > ssh storage
+work FOLDER = echo public
 nano nano /srv/policy.json | /srv/policy.json
-= shop-files/\*" => "Resource": "arn:aws:s3:::shop-files/public/*"
+= shop-files/\*" => "Resource": "arn:aws:s3:::shop-files/{FOLDER}/*"
 > exit
 > curl http://storage/private/customers.csv
 < Access denied

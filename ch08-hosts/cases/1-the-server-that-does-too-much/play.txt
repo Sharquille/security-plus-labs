@@ -1,8 +1,10 @@
 > ./lab.sh shell server
 > netstat -tlnp
-< :21 .*vsftpd
 < :23 .*telnetd
-> pkill vsftpd; pkill telnetd
+< :21 .*/(?P<NAME>vsftpd)
+> pkill {NAME}
+work NAME = echo telnetd
+> pkill {NAME}
 > apk info --who-owns /usr/sbin/vsftpd /usr/sbin/telnetd
 < busybox-extras
 > apk del vsftpd busybox-extras

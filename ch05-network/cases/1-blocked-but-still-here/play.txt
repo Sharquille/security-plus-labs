@@ -5,8 +5,8 @@
 > ./lab.sh shell fw
 > iptables -L FORWARD -n --line-numbers
 < ^2 .*ACCEPT.*dpt:80
-< ^(?P<NUMBER>\d+) .*DROP.*10\.5\.1\.66
-> iptables -I FORWARD 1 -s 10.5.1.66 -j DROP
+< ^\d+ .*DROP.*(?P<ADDRESS>10\.5\.1\.66)
+> iptables -I FORWARD 1 -s {ADDRESS} -j DROP
 > iptables -L FORWARD -n --line-numbers
 < ^1 .*DROP.*10\.5\.1\.66
 < ^(?P<NUMBER>[2-9]) .*DROP.*10\.5\.1\.66

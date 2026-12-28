@@ -12,15 +12,15 @@ new exam: 2.5, 4.4, 4.8
 
 1. Go to the sensor, in this window. The line will then start with `sensor:~#`: `./lab.sh shell sensor`
 2. Look at last night's connections: who called whom, when, and how much was sent. The arrow keys move, and `q` leaves: `less flows.csv`
-3. One computer is still infected. Find the one that behaves like a program, and not like a person. `cut` takes columns out of the file, and `sort` and `uniq -c` count them.
-4. Type `exit`, so you are back on your own computer. Then give the address of the infected computer, in place of ADDRESS: `./lab.sh check ADDRESS`
+3. One computer is still infected. Find the one that behaves like a program, and not like a person. First count how often each pair talks: `cut -d , -f 2,3 flows.csv | sort | uniq -c | sort -rn | head -5`
+4. Several pairs talk often. Now look at the **times** of each, with the two addresses in place of FROM and TO: `grep FROM,TO flows.csv | head -12`
+5. Type `exit`, so you are back on your own computer. Then give the address of the infected computer, in place of ADDRESS: `./lab.sh check ADDRESS`
 
 ## Hints
 
 1. Task 3: The biggest sender is only the nightly backup. The one you look for sends very little. See for yourself: `grep 10.6.0.52 flows.csv`
-2. Task 3: Count how often each pair talks: `cut -d , -f 2,3 flows.csv | sort | uniq -c | sort -rn | head -5`
-3. Task 3: Several pairs talk often. Now look at the **times** of each, with the two addresses in place of FROM and TO: `grep FROM,TO flows.csv | head -12`
-4. Task 3: Look at the minutes and seconds. For one pair, the difference is always 5 minutes, give or take a second. For the others, it jumps.
+2. Task 4: Look at the minutes and seconds. For one pair, the difference is always 5 minutes, give or take a second. For the others, it jumps.
+3. Task 5: It is the first of the two addresses in each line. That one starts the talking.
 
 ## Afterwards
 

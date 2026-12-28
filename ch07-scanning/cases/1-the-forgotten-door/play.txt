@@ -9,9 +9,9 @@
 > netstat -tlnp
 < :{PORT} 
 > ps | grep sync
-< /opt/old-sync
-> pkill -f old-sync
-> rm /opt/old-sync
+< (?P<FILE>/opt/(?P<PROGRAM>old-sync))
+> pkill -f {PROGRAM}
+> rm {FILE}
 > exit
 > exit
 > ./lab.sh check {PORT}

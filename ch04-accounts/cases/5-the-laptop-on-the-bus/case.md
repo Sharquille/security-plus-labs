@@ -13,22 +13,18 @@ new exam: 4.5
 Ana's password is still `tea-and-cake-42`. It isn't written down on the laptop.
 
 1. Go to Ana's laptop, in this window. The line will then start with `laptop:~#`: `./lab.sh shell laptop`
-2. Do what the finder would do: sign in on `server` as Ana, with her key `keys/ana`. See how far you get. `exit` brings you back.
+2. Do what the finder would do, and see how far you get. `exit` brings you back: `ssh -i keys/ana ana@server`
 3. Think first: who has the second key, if the laptop is on the bus again? Choose a second proof that the finder doesn't have.
 4. Go to the server as administrator: `ssh server`
-5. Make it ask for both proofs when Ana signs in. Nothing changes for the others. Put the rule in a file of its own. Ctrl+O and Enter saves, and Ctrl+X leaves: `nano /etc/ssh/sshd_config.d/ana.conf`
+5. Make it ask for both proofs when Ana signs in, in a file of its own. The first line says for whom, so nothing changes for the others: `Match User ana`. The second allows a password again: `PasswordAuthentication yes`. The third wants the key **and then** the password: `AuthenticationMethods publickey,password`. Ctrl+O and Enter saves, and Ctrl+X leaves: `nano /etc/ssh/sshd_config.d/ana.conf`
 6. Check it for mistakes, then let the server read it: `sshd -t && pkill -HUP -o sshd`
-7. Type `exit` once, so you are back on the laptop, and sign in as Ana again. Now the server must ask for the second proof too.
+7. Type `exit` once, so you are back on the laptop. Sign in as Ana with both proofs. First the key works in silence, and then the server asks for her password: `ssh -i keys/ana ana@server`
 8. Type `exit` until your own computer's name is back. Then see if it worked: `./lab.sh check`
 
 ## Hints
 
-1. Task 2: The finder needs only one command: `ssh -i keys/ana ana@server`
-2. Task 3: Two keys on one laptop are lost together. Something that Ana **knows** isn't on the bus.
-3. Task 5: The first line of your file says for whom the rules are: `Match User ana`
-4. Task 5: The second line allows a password again: `PasswordAuthentication yes`
-5. Task 5: The third line asks for the key **and then** the password. That is what the comma means: `AuthenticationMethods publickey,password`
-6. Task 7: It is the command from task 2. First the key works in silence, and then the server asks for Ana's password.
+1. Task 3: Two keys on one laptop are lost together. Something that Ana **knows** isn't on the bus.
+2. Task 5: The comma in the third line means "and then". With a space there, one of the two would be enough.
 
 ## Afterwards
 

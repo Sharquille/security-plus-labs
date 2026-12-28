@@ -1,10 +1,11 @@
 > ./lab.sh shell server
 > id ben
-< finance
+< (?P<GROUP>finance)
 > ls -l /srv
 < support
-> gpasswd -d ben finance
-> usermod -aG support ben
+> gpasswd -d ben {GROUP}
+work GROUP = echo support
+> usermod -aG {GROUP} ben
 > su ben -c 'cat /srv/support/answers.txt'
 ! denied
 > su ben -c 'cat /srv/payroll/salaries.csv'

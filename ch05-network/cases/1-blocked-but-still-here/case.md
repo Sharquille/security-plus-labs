@@ -11,18 +11,19 @@ new exam: 4.1
 ## Your job
 
 1. Go to the attacker's machine, in this window. The line will then start with `attacker:~#`: `./lab.sh shell attacker`
-2. See that the website still answers them, then type `exit`: `curl -m 3 http://web`
-3. Go to the firewall. The line will then start with `fw:~#`: `./lab.sh shell fw`
-4. Read the rules for traffic that passes through, with their numbers: `iptables -L FORWARD -n --line-numbers`
-5. Follow the attacker through the rules, and find out why the block does nothing. Then change the rules with `iptables`, so that it works. Other visitors must still reach the website.
-6. Type `exit`. Then see if it worked: `./lab.sh check`
+2. See that the website still answers them: `curl -m 3 http://web`
+3. Type `exit`, and go to the firewall. The line will then start with `fw:~#`: `./lab.sh shell fw`
+4. Read the rules for traffic that passes through. A firewall reads them from top to bottom, and **stops at the first one that fits**. Find the one that the attacker meets first: `iptables -L FORWARD -n --line-numbers`
+5. Put the block on top, so it comes first. `-I` means insert, and `1` is the place. Use the attacker's address in place of ADDRESS: `iptables -I FORWARD 1 -s ADDRESS -j DROP`
+6. Look again at the numbers. The old block is still at the bottom, and does nothing: `iptables -L FORWARD -n --line-numbers`
+7. Delete that one, with its number in place of NUMBER: `iptables -D FORWARD NUMBER`
+8. Type `exit`. Then see if it worked: `./lab.sh check`
 
 ## Hints
 
-1. Task 5: A firewall reads its rules from top to bottom, and **stops at the first one that fits**. Which rule does the attacker meet first?
-2. Task 5: Rule 2 lets everybody reach the website on port 80. The block comes after it, so it is never reached.
-3. Task 5: Put the block on top. `-I` means insert, and `1` is the place: `iptables -I FORWARD 1 -s 10.5.1.66 -j DROP`
-4. Task 5: Look again at the numbers. The old rule at the bottom does nothing, so delete it, with its number in place of NUMBER: `iptables -D FORWARD NUMBER`
+1. Task 4: Rule 2 lets everybody reach the website on port 80. The block comes after it, so it is never reached.
+2. Task 5: The old block has the address: it is the line with `DROP`. Other visitors still reach the website, because the new one is only for that address.
+3. Task 7: 10.5.1.66 is in the list twice now. Rule 1 is the new one, so keep that.
 
 ## Afterwards
 

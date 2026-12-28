@@ -12,18 +12,17 @@ The security team sends every branch a list: "These three files steal passwords.
 
 1. Go to the pc, in this window. The line will then start with `pc:~#`: `./lab.sh shell pc`
 2. Read the security team's list: `cat wanted.txt`
-3. One of these files is in the folder `downloads`, under another name. Make a fingerprint of each file there with `sha256sum`, and find the one that is on the list.
-4. Move that file to the folder `quarantine`. Leave the other files where they are.
-5. Take away every right to open or start it. `ls -l quarantine` shows the rights, and a file without any has only dashes.
-6. Type `exit` until your own computer's name is back. Then see if it worked: `./lab.sh check`
+3. One of these files is in the folder `downloads`, under another name. A fingerprint is a hash: the same content always gives the same one, whatever the file is called. Make one of each file there: `sha256sum downloads/*`
+4. Comparing by eye takes long. This shows only the files whose fingerprint is on the list: `sha256sum downloads/* | grep -f fingerprints.txt`
+5. Move that file to the folder `quarantine`, with the name that you found in place of NAME. Leave the other files where they are: `mv downloads/NAME quarantine/`
+6. Take away every right to open or start it. `chmod` wants one digit each for the owner, the group and everybody else, and 0 means none: `chmod 000 quarantine/NAME`
+7. See if it worked. A file without any rights has only dashes in front: `ls -l quarantine`
+8. Type `exit` until your own computer's name is back. Then see if it worked: `./lab.sh check`
 
 ## Hints
 
-1. Task 3: A fingerprint is a hash: the same content always gives the same one, whatever the file is called. Make them all at once: `sha256sum downloads/*`
-2. Task 3: Comparing by eye takes long. This shows only the files whose fingerprint is on the list: `sha256sum downloads/* | grep -f fingerprints.txt`
-3. Task 4: Use the name you found in place of NAME: `mv downloads/NAME quarantine/`
-4. Task 5: `chmod` changes the rights: one digit each for the owner, the group and everybody else. 0 means none.
-5. Task 5: With the name in place of NAME: `chmod 000 quarantine/NAME`
+1. Task 4: The name isn't on the list, but the fingerprint is. Somebody changed the name, and the content stayed the same.
+2. Task 7: The letters stand for rights: `r` is reading, `w` is writing, and `x` is starting. If you still see one, do task 6 again.
 
 ## Afterwards
 

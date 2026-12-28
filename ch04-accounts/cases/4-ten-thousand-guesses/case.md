@@ -12,21 +12,19 @@ new exam: 4.1, 4.5
 
 1. Go to Ana's laptop, in this window. The line will then start with `laptop:~#`: `./lab.sh shell laptop`
 2. Give the server the **public** half of Ana's key pair, which is in the folder `keys`. It asks for Ana's password one last time. The screen stays empty while you type it. You can ignore the lines with `expr`: `ssh-copy-id -i keys/ana.pub ana@server`
-3. Make sure that Ana now gets in with her private key, `keys/ana`, and without a password. `exit` brings you back.
+3. Make sure that Ana now gets in without a password. `-i` says which key to use, and `exit` brings you back: `ssh -i keys/ana ana@server`
 4. Go to the server as administrator. Stay signed in there until you know that the later tasks work: `ssh server`
-5. Make it refuse passwords from everybody. Put the new settings in a file of their own. Ctrl+O and Enter saves, and Ctrl+X leaves: `nano /etc/ssh/sshd_config.d/keys-only.conf`
-6. Check your settings for mistakes, then let the server read them: `sshd -t && pkill -HUP -o sshd`
-7. Open a **second** Terminal window, and go to Ana's laptop there: `./lab.sh shell laptop`
-8. See if Ana can still sign in with her key. If not, repair it in the first window.
-9. Type `exit` in both windows, until your own computer's name is back. Then see if it worked: `./lab.sh check`
+5. The program that lets people in is `sshd`. See what it allows now: `sshd -T | grep -i -E 'password|interactive'`
+6. Make it refuse passwords from everybody, in a file of its own. That takes two lines, because there are two ways to ask for a password. The first: `PasswordAuthentication no`. The second: `KbdInteractiveAuthentication no`. Ctrl+O and Enter saves, and Ctrl+X leaves: `nano /etc/ssh/sshd_config.d/keys-only.conf`
+7. Check your settings for mistakes, then let the server read them: `sshd -t && pkill -HUP -o sshd`
+8. Open a **second** Terminal window, and go to Ana's laptop there: `./lab.sh shell laptop`
+9. See if Ana can still sign in with her key. If not, repair it in the first window: `ssh -i keys/ana ana@server`
+10. Type `exit` in both windows, until your own computer's name is back. Then see if it worked: `./lab.sh check`
 
 ## Hints
 
-1. Task 3: `-i` says which key to use: `ssh -i keys/ana ana@server`
-2. Task 5: The program that lets people in is `sshd`. See what it allows now: `sshd -T | grep -i -E 'password|interactive'`
-3. Task 5: There are two ways to ask for a password, so your file needs two lines. The first one is: `PasswordAuthentication no`
-4. Task 5: The second one is: `KbdInteractiveAuthentication no`
-5. Task 8: It is the command from task 3. The first window, where you are still signed in, is your way back if you made a mistake. That is how you avoid locking yourself out.
+1. Task 5: There are two ways to ask for a password: `passwordauthentication` and `kbdinteractiveauthentication`. Both must become `no`.
+2. Task 9: The first window, where you are still signed in, is your way back if you made a mistake. That is how you avoid locking yourself out.
 
 ## Afterwards
 

@@ -6,12 +6,16 @@ One small practice lab for each finished chapter of CompTIA Security+ (SY0-701).
 | --- | --- | --- |
 | 2 | [Attacks, tricks and malware](ch02-attacks/README.md) | 3 |
 | 3 | [Locks, keys and certificates](ch03-crypto/README.md) | 4 |
+| 3 | [On Windows: the shop's certificate](ch03-windows/README.md) | 1 |
 | 4 | [Accounts and access](ch04-accounts/README.md) | 5 |
+| 4 | [On Windows: people and their accounts](ch04-windows/README.md) | 2 |
 | 5 | [The network and its walls](ch05-network/README.md) | 3 |
 | 6 | [Watching the network](ch06-monitoring/README.md) | 4 |
 | 7 | [Finding and repairing weaknesses](ch07-scanning/README.md) | 3 |
 | 8 | [Servers and web applications](ch08-hosts/README.md) | 4 |
+| 8 | [On Windows: the shared folder](ch08-windows/README.md) | 1 |
 | 9 | [When it went wrong](ch09-incidents/README.md) | 3 |
+| 9 | [On Windows: who did it?](ch09-windows/README.md) | 1 |
 | 10 | [Mail and the cloud](ch10-mail-cloud/README.md) | 3 |
 | 11 | [Changing things safely](ch11-change/README.md) | 4 |
 
@@ -25,11 +29,13 @@ You need Docker 28 or newer, on this computer or on a server that you can reach 
 ./page.sh
 ```
 
-That opens a page in your browser with all chapters and your progress. Each case has a complaint, then a few tasks, one at a time, with hints if you are stuck. The page checks your work, explains what happened, shows other ways to do it, and opens the next case. You type the commands in the Terminal, next to it. On a Mac, the button **Open the Terminal** opens it on the right machine. When you start another case or stop a lab, the windows from that button close if nothing runs in them. Your own windows stay open. The page needs Python 3, listens only on this computer, and stops by itself after 8 hours without use. To stop it earlier, type `./page.sh stop`.
+That opens a page in your browser with all chapters and your progress. Each case has a complaint, then a few tasks, one at a time. Each gives you the command and says what it does, and there are hints if it doesn't work. The page checks your work, explains what happened, shows other ways to do it, and opens the next case. You type the commands in the Terminal, next to it. On a Mac, the button **Open the Terminal** opens it on the right machine. When you start another case or stop a lab, the windows from that button close if nothing runs in them. Your own windows stay open. The page needs Python 3, listens only on this computer, and stops by itself after 8 hours without use. To stop it earlier, type `./page.sh stop`.
 
-The other ways go from step by step to the most efficient, and say when each is useful. Compare them with what you typed. They only appear when a case is solved.
+The other ways go from step by step to the most efficient, and say when each is useful. Compare them with what you did. They only appear when a case is solved.
 
 Some cases have a recording of network traffic. The button **Open in Wireshark** gets it from the lab, wherever that runs, and opens it on this computer. [Wireshark](https://www.wireshark.org) is free. You can do every case without it too, with `tcpdump` in the lab.
+
+Four labs are on a real Windows Server, and you do them with the mouse. The button **Open Windows** opens its screen in a new tab. They need a server with a copy of your own Windows, and [the first one's page](ch03-windows/README.md) says how to make that. Windows needs much memory, so it runs alone: when it starts, the other labs stop, and it stops when you start another lab.
 
 Your progress is in a small file called `.progress` in each lab. Git leaves it out, and `remove` keeps it. To start a lab from zero, delete that file.
 
@@ -50,6 +56,22 @@ The cases train SY0-701. In English, that exam ends on 11 June 2027. The next on
 ```bash
 ./ch02-attacks/lab.sh read
 ```
+
+## The exam's practical questions
+
+SY0-701 has at most 90 questions in 90 minutes, and you pass with 750 on a scale from 100 to 900. Most are multiple choice. Some are practical: [CompTIA says](https://www.comptia.org/en/blog/what-is-a-performance-based-question/) that you solve a problem in a simulation, such as a firewall, a network diagram or an operating system. Any way that gives the right result counts, and some give points for a part of the answer.
+
+CompTIA doesn't publish what they are about. Schools name the kinds below, and these cases train the same skills:
+
+| Kind of question | Practise it with |
+| --- | --- |
+| Put firewall rules in order | Chapter 5, all cases |
+| Read a log, and say what happened | Chapter 6, chapter 9, chapter 9 on Windows |
+| Give people the right access, and no more | Chapter 4, chapter 8 case 2, chapters 4 and 8 on Windows |
+| Harden a server, and choose safe protocols | Chapter 8 case 1, chapter 3, chapter 3 on Windows |
+| Read a scan, and decide what comes first | Chapter 7 |
+
+Two kinds have no case here yet: a wireless network with RADIUS, and matching words with descriptions. For the second, practise with cards or a practice exam.
 
 ## Is it safe?
 

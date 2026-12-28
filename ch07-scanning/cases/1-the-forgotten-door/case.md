@@ -12,21 +12,20 @@ new exam: 2.4, 4.3
 
 1. Go to the scanner, in this window. The line will then start with `scanner:~#`: `./lab.sh shell scanner`
 2. Look at the most used 1,000 ports of the three machines: `nmap shop files till`
-3. That was only a small part: a machine has 65,535 ports. Look at all of them, and find the one that isn't on the list.
-4. Go from the scanner to that machine, with its name in place of NAME: `ssh NAME`
-5. Find out which program is behind that port, and where its file is. `netstat` shows who listens, and `ps` shows what runs.
-6. End that program, and delete its file.
-7. Type `exit` until your own computer's name is back. Then give the port, in place of PORT: `./lab.sh check PORT`
+3. That was only a small part: a machine has 65,535 ports, and `-p-` means all of them. Find the one that isn't on the list: `nmap -p- shop files till`
+4. Ask that port what it is, with the number and the machine that you found in place of PORT and NAME: `nmap -sV -p PORT NAME`
+5. Go from the scanner to that machine, with its name in place of NAME: `ssh NAME`
+6. See which program is behind that port. The port is in the fourth column, and the program in the last: `netstat -tlnp`
+7. That name, `nc`, is only a helper. This shows which program uses it, and where its file is: `ps | grep sync`
+8. End that program, with its name in place of PROGRAM: `pkill -f PROGRAM`
+9. Delete its file, so nobody can start it again. Use its full name, with the folder, in place of FILE: `rm FILE`
+10. Type `exit` until your own computer's name is back. Then give the port, in place of PORT: `./lab.sh check PORT`
 
 ## Hints
 
-1. Task 3: `-p-` means every port: `nmap -p- shop files till`
-2. Task 3: On the list are 22 (SSH) on every machine, and 80 and 443 (the website) on `shop`. What else does the scan show?
-3. Task 3: Ask that port what it is, with the name and number that you found: `nmap -sV -p PORT NAME`
-4. Task 5: The port is in the fourth column, and the program in the last: `netstat -tlnp`
-5. Task 5: This shows the program's file: `ps | grep sync`
-6. Task 6: End it by its name: `pkill -f old-sync`
-7. Task 6: Then delete it, on that machine: `rm /opt/old-sync`
+1. Task 3: On the list are 22 (SSH) on every machine, and 80 and 443 (the website) on `shop`. What else does the scan show?
+2. Task 8: The list has its file, with the folder in front. The name is what comes after the last `/`.
+3. Task 9: Do this on that machine, never on your own computer. The line must start with the machine's name.
 
 ## Afterwards
 

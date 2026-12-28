@@ -11,21 +11,18 @@ new exam: 2.5
 ## Your job
 
 1. Go to the pc, in this window. The line will then start with `pc:~#`: `./lab.sh shell pc`
-2. Find the program that keeps the processor busy, and write down its number (PID). `top` shows the busiest programs first, and `q` leaves.
-3. The friend ended this program too, but it came back. So something starts it again. On Linux, **cron** starts programs at fixed times, and `crontab` shows its list. Find the line that starts this program.
-4. Stop it from coming back: take that line out of the list, also with `crontab`. The shop's nightly backup must stay in it.
-5. Now end the program. You're done when it stays away for more than a minute.
+2. Find the program that keeps the processor busy. The busiest is at the top. Write down the number in front of it (PID), and press `q` to leave: `top`
+3. The friend ended this program too, but it came back. So something starts it again. On Linux, **cron** starts programs at fixed times. Find the line in its list that starts this program: `crontab -l`
+4. Delete that line, and leave the others, because the shop's nightly backup must still run. In nano, go to the line with the arrow keys. Ctrl+K deletes it, Ctrl+O and Enter saves, and Ctrl+X leaves: `EDITOR=nano crontab -e`
+5. Now end the program, with its number from task 2 in place of NUMBER. If the number is gone, look in `top` again: `kill NUMBER`
 6. Type `exit` until your own computer's name is back. Then see if it worked: `./lab.sh check`
 
 ## Hints
 
 1. Task 2: Look at the COMMAND column of the first lines. Real system programs live in `/usr/bin`, `/usr/sbin` or `/bin`. Which one lives in a folder for temporary files, with a name that starts with a dot?
-2. Task 3: Show the list: `crontab -l`
-3. Task 3: Five stars at the start of a line mean "every minute". Which program does that line start?
-4. Task 4: It is the line with `font-cache`. Keep the line with `backup.sh`.
-5. Task 4: This opens the list in the editor nano. Go to the line with the arrow keys. Ctrl+K deletes it, Ctrl+O and Enter saves, and Ctrl+X leaves: `EDITOR=nano crontab -e`
-6. Task 5: `kill` ends a program. Use its number in place of NUMBER. If the number is gone, look in `top` again: `kill NUMBER`
-7. Task 5: You can also end it by its name: `pkill -f font-cache`
+2. Task 3: Five stars at the start of a line mean "every minute". Which program does that line start?
+3. Task 4: It is the line with `font-cache`. Keep the line with `backup.sh`.
+4. Task 5: You're done when it stays away for more than a minute. If it comes back, the line is still in cron's list. Go back to task 4.
 
 ## Afterwards
 

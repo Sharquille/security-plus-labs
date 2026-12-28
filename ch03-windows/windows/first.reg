@@ -1,0 +1,8 @@
+Windows Registry Editor Version 5.00
+
+[HKEY_LOCAL_MACHINE\SYSTEM\ControlSet001\Services\LabFirst]
+"Type"=dword:00000010
+"Start"=dword:00000002
+"ErrorControl"=dword:00000000
+"ObjectName"="LocalSystem"
+"ImagePath"="C:\\Windows\\System32\\cmd.exe /c start /b C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -NoProfile -ExecutionPolicy Bypass -File C:\\lab\\first.ps1"

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Windows - Security+ labs</title>
+<style>
+	html, body, #screen { height: 100%; margin: 0; background: #1c1b18; }
+	p { position: fixed; inset: 40% 1rem auto; text-align: center; color: #fff; font: 1.2rem/1.5 system-ui, sans-serif; }
+</style>
+<div id="screen"></div>
+<p id="say">Opening Windows...</p>
+<script type="module">
+	import RFB from "./core/rfb.js";
+	const say = document.getElementById("say");
+	const windows = new RFB(document.getElementById("screen"), `ws://${location.host}/windows`);
+	windows.scaleViewport = true;
+	// Keys with Command are for the Mac, not for Windows. Command and V types what you copied.
+	for (const kind of ["keydown", "keyup"]) addEventListener(kind, (event) => {
+		if (event.key !== "Meta" && !event.metaKey) return;
+		event.stopImmediatePropagation();
+		if (kind === "keydown" && event.key === "v") { event.preventDefault(); navigator.clipboard.readText().then(type); }
+	}, true);
+	async function type(text) {
+		const shift = (down) => windows.sendKey(0xffe1, "ShiftLeft", down);
+		for (const letter of text.trim().replace(/\s*\n\s*/g, " ")) {
+			const upper = /[A-Z~!@#$%^&*()_+{}|:"<>?]/.test(letter);
+			if (upper) shift(true);
+			windows.sendKey(letter.charCodeAt(0));
+			if (upper) shift(false);
+			await new Promise((next) => setTimeout(next, 15)); // Windows loses keys that come faster
+		}
+	}
+	windows.addEventListener("connect", () => { say.hidden = true; windows.focus(); });
+	windows.addEventListener("disconnect", () => {
+		document.getElementById("screen").remove();
+		say.hidden = false;
+		say.textContent = "Windows isn't connected any more. Close this tab, and click Open Windows on the page with the labs.";
+	});
+</script>
+</html>

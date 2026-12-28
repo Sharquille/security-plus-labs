@@ -1,0 +1,2 @@
+# machine  image    MB    cable=address
+windows    windows  4700  lan=10.3.20.10  +windows

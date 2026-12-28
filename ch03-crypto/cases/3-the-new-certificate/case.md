@@ -11,26 +11,21 @@ new exam: 1.3
 ## Your job
 
 1. Go to the client, in this window. The line will then start with `client:~#`: `./lab.sh shell client`
-2. See the problem for yourself: `curl https://shop`
-3. Find out what is wrong with the certificate. `openssl s_client` gets it from the shop, and `openssl x509` shows who signed it, how long it is valid, and for which names.
+2. See the problem for yourself. You should get an error, the same one as the customers: `curl https://shop`
+3. Find out what is wrong with the certificate. `openssl s_client` gets it from the shop, and `openssl x509` shows who signed it, how long it is valid, and for which names: `openssl s_client -connect shop:443 </dev/null 2>/dev/null | openssl x509 -noout -subject -issuer -dates -ext subjectAltName`
 4. Go to the shop: `ssh shop`
-5. Make a request for a good certificate there, `shop.csr`, with `openssl req`. The shop's key is `/etc/nginx/shop.key`.
-6. Send the request to the authority, the machine `ca`, with `scp`. Then go there: `ssh ca`
-7. Sign the request with `openssl ca`, and call the certificate `shop.crt`. The authority's settings are in `ca.cnf`.
-8. Send the certificate to the shop, as `/etc/nginx/shop.crt`. Then type `exit`, so you are back on the shop.
-9. The web server nginx still uses the old certificate. Let it load the new one.
+5. Make a request for a good certificate there. `-key` is the shop's key, and `-out` is the file for the request. Use the right name in place of NAME, both times: `openssl req -new -key /etc/nginx/shop.key -subj "/O=Lab/CN=NAME" -addext "subjectAltName=DNS:NAME" -out shop.csr`
+6. Send the request to the authority, the machine `ca`, with `scp shop.csr ca:`. The colon at the end means "on that machine". Then go there: `ssh ca`
+7. Sign the request, and call the certificate `shop.crt`. The authority's settings are in `ca.cnf`. It asks two questions. Answer both with `y`: `openssl ca -config ca.cnf -in shop.csr -out shop.crt`
+8. Send the certificate to the shop. First comes the file, then the machine and the place: `scp shop.crt shop:/etc/nginx/shop.crt`
+9. Type `exit`, so the line starts with `shop:` again. The web server nginx still uses the old certificate. Let it read its files again: `nginx -s reload`
 10. Type `exit` until your own computer's name is back. Then see if it worked: `./lab.sh check`
 
 ## Hints
 
-1. Task 3: Read what the shop shows its visitors: `openssl s_client -connect shop:443 </dev/null 2>/dev/null | openssl x509 -noout -subject -issuer -dates -ext subjectAltName`
-2. Task 3: The dates and the issuer are fine. Compare the name in the certificate with the name the customer types.
-3. Task 5: The right name must be in the request, as `subjectAltName`. That is the only part that browsers look at.
-4. Task 5: The whole request: `openssl req -new -key /etc/nginx/shop.key -subj "/O=Lab/CN=shop" -addext "subjectAltName=DNS:shop" -out shop.csr`
-5. Task 6: The colon at the end means "on that machine": `scp shop.csr ca:`
-6. Task 7: It asks two questions. Answer both with `y`: `openssl ca -config ca.cnf -in shop.csr -out shop.crt`
-7. Task 8: First the file, then the machine and the place: `scp shop.crt shop:/etc/nginx/shop.crt`
-8. Task 9: nginx reads its files again when you say so: `nginx -s reload`
+1. Task 3: The dates and the issuer are fine. Compare the name in the certificate with the name the customer types.
+2. Task 5: The right name is the one that customers type. In task 2 that was `https://shop`, so the name is `shop`. Browsers only look at the one after `subjectAltName`.
+3. Task 9: Does it say that `nginx` isn't found? Then you are still on `ca`. The line must start with `shop:`.
 
 ## Afterwards
 
@@ -49,7 +44,7 @@ When different people manage the shop and the authority. Each one only does thei
 - On **client**, read the certificate: `openssl s_client -connect shop:443 </dev/null 2>/dev/null | openssl x509 -noout -subject -issuer -dates -ext subjectAltName`
 - On **shop**, make the request, with the right name: `openssl req -new -key /etc/nginx/shop.key -subj "/O=Lab/CN=shop" -addext "subjectAltName=DNS:shop" -out shop.csr`
 - Send it: `scp shop.csr ca:`
-- On **ca**, sign it: `openssl ca -config ca.cnf -in shop.csr -out shop.crt`
+- On **ca**, sign it, and answer `y` twice: `openssl ca -config ca.cnf -in shop.csr -out shop.crt`
 - Send it back: `scp shop.crt shop:/etc/nginx/shop.crt`
 - On **shop**, load it: `nginx -s reload`
 

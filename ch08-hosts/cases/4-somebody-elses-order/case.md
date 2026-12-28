@@ -14,20 +14,19 @@ After you sign in, the browser sends a secret code with every click. Ana's code 
 
 1. Go to a visitor's computer, in this window. The line will then start with `visitor:~#`: `./lab.sh shell visitor`
 2. Be Ben, and look at his own order, 1042: `curl -b session=b2c9 "http://server/order?number=1042"`
-3. Still as Ben, ask for the order before his.
+3. Still as Ben, ask for the order before his. Only the number changes: `curl -b session=b2c9 "http://server/order?number=1041"`
 4. Go to the server: `ssh server`
-5. Repair the function `order`, so that people only see their own orders. Ctrl+O and Enter saves, and Ctrl+X leaves: `nano /srv/shop/shop.py`
-6. Start the website again: `restart-shop`
-7. Type `exit` once, and be Ben again. He must still see his own order, and no longer the other one.
-8. Type `exit` until your own computer's name is back. Then see if it worked: `./lab.sh check`
+5. Look at the function `order` in the website's program. It gets the name of who is asking, as `person`, but never uses it. So nobody asks if this person **may** see this order: `nano /srv/shop/shop.py`
+6. Ask the database for an order with this number **and** this person. In `order`, replace the line that starts with `return` by this one, with the same four spaces in front. Ctrl+O and Enter saves, and Ctrl+X leaves: `return db.execute("SELECT number, person, what FROM orders WHERE number = ? AND person = ?", (number, person)).fetchall()`
+7. Start the website again: `restart-shop`
+8. Type `exit` once, and be Ben again. He must still see his own order: `curl -b session=b2c9 "http://server/order?number=1042"`
+9. And he must no longer see the other one: `curl -b session=b2c9 "http://server/order?number=1041"`
+10. Type `exit` until your own computer's name is back. Then see if it worked: `./lab.sh check`
 
 ## Hints
 
-1. Task 3: Only the number changes: `curl -b session=b2c9 "http://server/order?number=1041"`
-2. Task 5: The website knows **who** is asking. It never asks if this person **may** see this order.
-3. Task 5: The function already gets the name, as `person`, but doesn't use it. Every order also has the name of its owner.
-4. Task 5: So ask the database for an order with this number **and** this person. Replace the line that starts with `return` in `order` by this one, with the same four spaces in front: `return db.execute("SELECT number, person, what FROM orders WHERE number = ? AND person = ?", (number, person)).fetchall()`
-5. Task 7: These are the commands from tasks 2 and 3. If nothing changed, don't forget task 6.
+1. Task 6: Every order also has the name of its owner. The database now only gives an order back if both fit.
+2. Task 9: If nothing changed, look at your change again on the server, and don't forget to start the website again.
 
 ## Afterwards
 

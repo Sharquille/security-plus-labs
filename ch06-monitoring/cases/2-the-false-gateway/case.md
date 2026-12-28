@@ -17,14 +17,14 @@ The recording also opens in Wireshark, if you have it on your own computer. In a
 
 1. Go to the sensor, in this window. The line will then start with `sensor:~#`: `./lab.sh shell sensor`
 2. Read the recording of those questions and answers. The arrow keys move, and `q` leaves: `tcpdump -n -e -r arp.pcap | less`
-3. Which machines say that they are 10.6.0.1? There should be only one, and it was there first. `grep` shows only the lines with certain words.
-4. Type `exit`, so you are back on your own computer. Then give the MAC address that doesn't belong there, in place of MAC: `./lab.sh check MAC`
+3. Which machines say that they are 10.6.0.1? There should be only one. Answers have the words `is-at`, and `grep` shows only the lines with certain words: `tcpdump -n -r arp.pcap | grep '10.6.0.1 is-at'`
+4. Two different MAC addresses follow `is-at`. Count them: `tcpdump -n -r arp.pcap | grep '10.6.0.1 is-at' | grep -o 'is-at [0-9a-f:]*' | sort | uniq -c`
+5. Type `exit`, so you are back on your own computer. Then give the MAC address that doesn't belong there, in place of MAC: `./lab.sh check MAC`
 
 ## Hints
 
-1. Task 3: Answers have the words `is-at`. Show only the answers about the gateway: `tcpdump -n -r arp.pcap | grep '10.6.0.1 is-at'`
-2. Task 3: Two different MAC addresses follow `is-at`. Count them: `tcpdump -n -r arp.pcap | grep '10.6.0.1 is-at' | grep -o 'is-at [0-9a-f:]*' | sort | uniq -c`
-3. Task 4: The real gateway answers when somebody asks. The false one keeps shouting without being asked, so it has many more answers.
+1. Task 3: The real gateway was there first, so it has the first answers.
+2. Task 4: The real gateway answers when somebody asks. The false one keeps shouting without being asked, so it has many more answers.
 
 ## Afterwards
 

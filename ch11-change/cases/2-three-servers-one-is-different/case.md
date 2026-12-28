@@ -14,20 +14,18 @@ Let a script do the looking.
 
 1. Go to the administrator's computer, in this window. The line will then start with `admin:~#`: `./lab.sh shell admin`
 2. Read the agreed settings, the **baseline**: `cat baseline/nginx.conf`
-3. Finish the script that somebody started. It must show the name of each server whose `/etc/nginx/nginx.conf` differs from the baseline, and nothing else. Ctrl+O and Enter saves, and Ctrl+X leaves: `nano check.sh`
-4. Run it: `./check.sh`
-5. Repair the server that it names: give it the baseline, and let its web server load it. You can do both from here, with `scp` and `ssh`.
-6. Run your script once more. If it shows nothing, everything is as agreed.
-7. Type `exit`. Then see if it worked: `./lab.sh check`
+3. Finish the script that somebody started. It must show the name of each server whose settings differ from the baseline, and nothing else. It already goes past all three servers, and only the comparing is missing: `nano check.sh`
+4. Put this in place of the line that starts with `#`. It gets the settings of one server, compares them with the baseline, and shows the server's name if they differ. Ctrl+O and Enter saves, and Ctrl+X leaves: `ssh $server cat /etc/nginx/nginx.conf | cmp -s - baseline/nginx.conf || echo $server`
+5. Run it: `./check.sh`
+6. Repair the server that it names. Send it the baseline, with the server's name in place of NAME: `scp baseline/nginx.conf NAME:/etc/nginx/nginx.conf`
+7. Let its web server load that: `ssh NAME nginx -s reload`
+8. Run your script once more. If it shows nothing, everything is as agreed: `./check.sh`
+9. Type `exit`. Then see if it worked: `./lab.sh check`
 
 ## Hints
 
-1. Task 3: The script already goes past all three servers. In each round, `$server` is the name of one. Only the comparing is missing.
-2. Task 3: `ssh $server cat FILE` shows a file from that server. `cmp -s` compares two files silently. `||` means "if not, then".
-3. Task 3: Put this in place of the line that starts with `#`: `ssh $server cat /etc/nginx/nginx.conf | cmp -s - baseline/nginx.conf || echo $server`
-4. Task 5: Send it the baseline, with the server's name in place of NAME: `scp baseline/nginx.conf NAME:/etc/nginx/nginx.conf`
-5. Task 5: Let its web server load that: `ssh NAME nginx -s reload`
-6. Task 6: If it still names a server, that one doesn't have the baseline yet. Go back to task 5.
+1. Task 4: In each round, `$server` is the name of one server. `cmp -s` compares silently, and `||` means "if not, then".
+2. Task 8: If it still names a server, that one doesn't have the baseline yet. Send it again.
 
 ## Afterwards
 

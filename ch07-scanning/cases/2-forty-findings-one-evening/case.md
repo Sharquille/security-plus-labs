@@ -13,13 +13,14 @@ new exam: 2.1, 4.3
 1. Go to the scanner, in this window. The line will then start with `scanner:~#`: `./lab.sh shell scanner`
 2. The company has a rule for what goes first. Read it: `cat rule.txt`
 3. Then read the findings. The arrow keys move, and `q` leaves: `less findings.csv`
-4. Which finding goes first, by that rule? `grep` and `sort` can do the work. Type `exit`, so you are back on your own computer. Then give its number, such as LAB-123, in place of NUMBER: `./lab.sh check NUMBER`
+4. Keep only the findings that attackers use now **and** that the internet can reach: `grep ',yes,internet$' findings.csv`
+5. Put those in order of points, highest first. A comma separates the columns, and column 4 has the points: `grep ',yes,internet$' findings.csv | sort -t , -k 4 -rn`
+6. The first line of that list is the finding that goes first. Type `exit`, so you are back on your own computer. Then give its number, such as LAB-123, in place of NUMBER: `./lab.sh check NUMBER`
 
 ## Hints
 
 1. Task 4: Is one of these used by attackers now, and can the internet reach it? They have the most points of all: `sort -t , -k 4 -rn findings.csv | head -3`
-2. Task 4: Keep only the findings that attackers use now **and** that the internet can reach: `grep ',yes,internet$' findings.csv`
-3. Task 4: Put those in order of points, highest first. The first line is your answer: `grep ',yes,internet$' findings.csv | sort -t , -k 4 -rn`
+2. Task 6: It isn't the one with the most points of all. That one can wait, because nobody uses it or can reach it.
 
 ## Afterwards
 

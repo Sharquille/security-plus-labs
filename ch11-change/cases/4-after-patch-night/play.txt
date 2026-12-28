@@ -5,9 +5,10 @@
 < report: not on the list
 > cat vendor/fingerprints.txt
 > cd /opt/tools && sha256sum *
-> diff /root/vendor/report /opt/tools/report
+work NAME = echo report
+> diff /root/vendor/{NAME} /opt/tools/{NAME}
 < stranger
-> cp /root/vendor/report /opt/tools/report
+> cp /root/vendor/{NAME} /opt/tools/{NAME}
 > cd /opt/tools && sha256sum * > /etc/allowed.sha256
 > cat /etc/allowed.sha256
 > for name in till labels report; do run-allowed $name; done
