@@ -13,7 +13,7 @@ new exam: 2.1, 4.3
 1. Go to the scanner, in this window. The line will then start with `scanner:~#`: `./lab.sh shell scanner`
 2. The company has a rule for what goes first, in `rule.txt`. Read it with `cat`: `cat rule.txt`
 3. Then read the findings, `findings.csv`. `less` opens a file: the arrow keys move, and `q` leaves: `less findings.csv`
-4. Keep only the findings that attackers use now **and** that the internet can reach. Such a line ends with `,yes,internet`. `grep` finds it, and a `$` at the end of what you look for means "the line ends here": `grep ',yes,internet$' findings.csv`
+4. Keep only the findings that attackers use now **and** that the internet can reach. Such a line ends with `,yes,internet`. `grep` finds it, and a `$` at the end of what you look for means "the line ends here". Put it between quotation marks: `grep ',yes,internet$' findings.csv`
 5. Put those in order of points, highest first. Take the same `grep`, and send what it finds to `sort` with a `|`. `-t ,` says that a comma separates the columns, `-k 4` that column 4 has the points, and `-rn` that the highest number comes first: `grep ',yes,internet$' findings.csv | sort -t , -k 4 -rn`
 6. The first line of that list is the finding that goes first. Type `exit`, so you are back on your own computer. Then give its number, such as LAB-123, in place of NUMBER: `./lab.sh check NUMBER`
 

@@ -20,7 +20,7 @@ COPY files/ca.cnf /root/ca.cnf
 RUN mkdir issued && : >index.txt && echo 1000 >serial && echo 1000 >crlnumber && \
 	openssl req -x509 -newkey rsa:2048 -nodes -days 3650 -subj "/O=Lab/CN=Lab Root CA" -keyout ca.key -out ca.crt && \
 	openssl req -newkey rsa:2048 -nodes -subj "/O=Lab/CN=shop" -addext "subjectAltName=DNS:shop" -keyout shop.key -out shop.csr && \
-	openssl ca -batch -config ca.cnf -in shop.csr -out issued/shop.crt && \
+	openssl ca -batch -config ca.cnf -in shop.csr -out issued/shop.crt && rm shop.csr && \
 	openssl ca -config ca.cnf -gencrl -out ca.crl
 
 FROM base AS shop

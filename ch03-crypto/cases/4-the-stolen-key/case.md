@@ -18,10 +18,10 @@ It can't wait: whoever has the key can pretend to be the shop.
 4. Look into the list. `openssl crl` reads it from the file after `-in`, and `-noout -text` shows it in words. The stolen certificate must be in there, with your reason: `openssl crl -in ca.crl -noout -text`
 5. Customers can only refuse the stolen certificate if they have that list. Copy it to the machine `client` with `scp`. The colon after the machine's name means "on that machine": `scp ca.crl client:`
 6. Go to the machine `shop` with `ssh`: `ssh shop`
-7. Make a **new key** there, and a request for a certificate, with `openssl req`. `-newkey rsa:2048 -nodes` makes the key, `-keyout` puts it in the place of the old one, `/etc/nginx/shop.key`, and `-out` is the request, `shop.csr`. `-subj` and `-addext` say the name, `shop`: `openssl req -newkey rsa:2048 -nodes -subj "/O=Lab/CN=shop" -addext "subjectAltName=DNS:shop" -keyout /etc/nginx/shop.key -out shop.csr`
-8. Send the request to the authority, the machine `ca`, with `scp`: `scp shop.csr ca:`
+7. Make a **new key** there, and a request for a certificate, with `openssl req`. `-newkey rsa:2048 -nodes` makes the key, `-keyout` puts it in the place of the old one, `/etc/nginx/shop.key`, and `-out` is the request, `shop.csr`. The name comes two times: `-subj "/O=Lab/CN=shop"` and `-addext "subjectAltName=DNS:shop"`. If it asks for a country, a piece is missing. Then press Ctrl+C, and type it again: `openssl req -newkey rsa:2048 -nodes -subj "/O=Lab/CN=shop" -addext "subjectAltName=DNS:shop" -keyout /etc/nginx/shop.key -out shop.csr`
+8. Send the request, `shop.csr`, to the authority, the machine `ca`, with `scp`. The colon after `ca` means "on that machine": `scp shop.csr ca:`
 9. Type `exit`, so you are back on `ca`. Sign the request there with `openssl ca`: the settings after `-config`, the request after `-in`, and the certificate, `shop.crt`, after `-out`. Answer `y` twice: `openssl ca -config ca.cnf -in shop.csr -out shop.crt`
-10. Send the new certificate to the shop with `scp`. It must become `/etc/nginx/shop.crt` there: `scp shop.crt shop:/etc/nginx/shop.crt`
+10. Send the new certificate to the shop with `scp`. First comes the file, then the machine, a colon and the place, `/etc/nginx/shop.crt`: `scp shop.crt shop:/etc/nginx/shop.crt`
 11. Go to the shop once more with `ssh`: `ssh shop`
 12. Let the web server read its files again. Its program is `nginx`, and the option `-s` sends it a word, here `reload`: `nginx -s reload`
 13. Type `exit` until your own computer's name is back. Then see if it worked: `./lab.sh check`

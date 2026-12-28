@@ -11,7 +11,7 @@ new exam: 3.2, 4.1
 ## Your job
 
 1. Go to a visitor's machine on the internet, in this window. The line will then start with `visitor:~#`: `./lab.sh shell visitor`
-2. See which doors of the firewall, the machine `fw`, answer you. 22 is SSH, 23 is Telnet. `nc -z` only knocks at a door: it wants the machine and the port, and `-w 2` waits two seconds at most. A `for` can try both in one go: `for port in 22 23; do nc -z -w 2 fw $port && echo "$port is open"; done`
+2. See which doors of the firewall, the machine `fw`, answer you. 22 is SSH, 23 is Telnet. `nc -z` only knocks at a door: it wants the machine and the port, and `-w 2` waits two seconds at most. It says nothing by itself, so put `&& echo open` after it: that shows `open` only if somebody answered. A `for` can try both in one go: `for port in 22 23; do nc -z -w 2 fw $port && echo "$port is open"; done`
 3. Type `exit`, and go to the firewall. The line will then start with `fw:~#`: `./lab.sh shell fw`
 4. End Telnet completely, because it sends passwords without encryption. `pkill` ends a program by its name, here `telnetd`: `pkill telnetd`
 5. Read the rules for traffic **to the firewall itself**. They are in another list, called `INPUT`. `iptables` shows it with `-L`. Add `-n` for plain numbers, and `--line-numbers`: `iptables -L INPUT -n --line-numbers`

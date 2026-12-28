@@ -12,10 +12,10 @@ new exam: 1.3
 
 1. Go to the client, in this window. The line will then start with `client:~#`: `./lab.sh shell client`
 2. See the problem for yourself. Open `https://shop` with `curl`, a browser without a window. You should get an error, the same one as the customers: `curl https://shop`
-3. Find out what is wrong with the certificate. `openssl s_client` gets it from the shop, at port 443, and `openssl x509` shows who signed it (`-issuer`), how long it is valid (`-dates`), and for which names (`-ext subjectAltName`): `openssl s_client -connect shop:443 </dev/null 2>/dev/null | openssl x509 -noout -subject -issuer -dates -ext subjectAltName`
+3. Find out what is wrong with the certificate. `openssl s_client -connect shop:443` gets it from the shop, and `</dev/null` after it ends the connection at once. Send that with a `|` to `openssl x509 -noout`, which shows who signed it (`-issuer`), how long it is valid (`-dates`), and for which names (`-ext subjectAltName`): `openssl s_client -connect shop:443 </dev/null 2>/dev/null | openssl x509 -noout -subject -issuer -dates -ext subjectAltName`
 4. Go to the machine `shop` with `ssh`: `ssh shop`
-5. Make a request for a good certificate there, with `openssl req -new`. `-key` is the shop's key, `/etc/nginx/shop.key`, `-subj` and `-addext` say the name, and `-out` is the file for the request, `shop.csr`. It wants the right name two times, in place of NAME: `openssl req -new -key /etc/nginx/shop.key -subj "/O=Lab/CN=NAME" -addext "subjectAltName=DNS:NAME" -out shop.csr`
-6. Send the request to the authority, the machine `ca`, with `scp`. First comes the file, then the machine. The colon after `ca` means "on that machine": `scp shop.csr ca:`
+5. Make a request for a good certificate there, with `openssl req -new`. It wants four things. The shop's key: `-key /etc/nginx/shop.key`. The name, two times: `-subj "/O=Lab/CN=NAME"` and `-addext "subjectAltName=DNS:NAME"`, with the right name where it says NAME. And the file for the request: `-out shop.csr`. If it asks for a country, a piece is missing. Then press Ctrl+C, and type it again: `openssl req -new -key /etc/nginx/shop.key -subj "/O=Lab/CN=NAME" -addext "subjectAltName=DNS:NAME" -out shop.csr`
+6. Send the request, `shop.csr`, to the authority, the machine `ca`, with `scp`. First comes the file, then the machine. The colon after `ca` means "on that machine": `scp shop.csr ca:`
 7. Go to the authority, the machine `ca`, with `ssh`: `ssh ca`
 8. Sign the request with `openssl ca`. After `-config` come the authority's settings, `ca.cnf`, after `-in` the request, and after `-out` the certificate, `shop.crt`. It asks two questions. Answer both with `y`: `openssl ca -config ca.cnf -in shop.csr -out shop.crt`
 9. Send the certificate to the shop with `scp`. First comes the file, then the machine and the place: `/etc/nginx/shop.crt`: `scp shop.crt shop:/etc/nginx/shop.crt`
@@ -26,7 +26,8 @@ new exam: 1.3
 
 1. Task 3: The dates and the issuer are fine. Compare the name in the certificate with the name the customer types.
 2. Task 5: The right name is the one that customers type. In task 2 that was `https://shop`, so the name is `shop`. Browsers only look at the one after `subjectAltName`.
-3. Task 10: Does it say that `nginx` isn't found? Then you are still on `ca`. The line must start with `shop:`.
+3. Task 6: Does it say `No such file or directory`? Then the file has another name. `ls` shows what is really there. If it isn't `shop.csr`, do task 5 again.
+4. Task 10: Does it say that `nginx` isn't found? Then you are still on `ca`. The line must start with `shop:`.
 
 ## Afterwards
 

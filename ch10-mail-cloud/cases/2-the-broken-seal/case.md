@@ -17,7 +17,7 @@ Forwarded mail comes from another address, so SPF fails. Then only the signature
 3. Every signature says which key made it. Ask the DNS server for the key called `june`. `dig` asks, `+short` keeps the answer short, and `TXT` is the kind of record. The name is `june._domainkey.cornershop.example`: `dig +short TXT june._domainkey.cornershop.example`
 4. The new key is called `december`. Ask for that one too, in the same way, and compare the answers: `dig +short TXT december._domainkey.cornershop.example`
 5. Go to the DNS server, the machine `dns`, with `ssh`: `ssh dns`
-6. Publish the key that is missing. It is long, so don't type it: `echo` can add the line to `/etc/dnsmasq.conf` with a `>>`, and `$(cat december.pub)` puts the key in it. The line looks like the one for `june`, with the new name and the new key: `echo "txt-record=december._domainkey.cornershop.example,\"v=DKIM1; k=rsa; p=$(cat december.pub)\"" >> /etc/dnsmasq.conf`
+6. Publish the key that is missing. It is long, so don't type it: `echo` can add the line to `/etc/dnsmasq.conf` with a `>>`, and `$(cat december.pub)` puts the key in it. The line looks like the one for `june`, with the new name and the new key. All of it stands between quotation marks, so each one inside the line needs a `\` in front: `echo "txt-record=december._domainkey.cornershop.example,\"v=DKIM1; k=rsa; p=$(cat december.pub)\"" >> /etc/dnsmasq.conf`
 7. Load it: `restart-dns`
 8. Type `exit` once, so you are back at the partner's computer, and judge the mails again, as in task 2. Only the fake may be refused: `judge mail/*.eml`
 9. Type `exit` until your own computer's name is back. Then see if it worked: `./lab.sh check`
