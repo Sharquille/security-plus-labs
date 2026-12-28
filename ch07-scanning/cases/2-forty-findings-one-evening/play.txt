@@ -10,3 +10,4 @@ screen less findings.csv
 > exit
 > ./lab.sh check {NUMBER}
 < Solved
+find \A(1,)?(?P<NUMBER>LAB-\d+)

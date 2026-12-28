@@ -34,3 +34,27 @@ It works the other way round too: change one letter in the file, and it has a ne
 **In a real job:** a list like this is a list of **indicators of compromise**: hashes, addresses and domain names. Security software checks thousands of computers against it in minutes. You put the file in quarantine instead of deleting it, so it can be examined.
 
 **On the exam:** finding known files by their hash is signature-based detection. New malware, or malware that changes itself (polymorphic), needs detection by behavior.
+
+## Ways
+
+### Find it, then move it
+
+For one file. You see which one it is before you touch it.
+
+- On **pc**, make a fingerprint of every file, and show only the ones on the list: `sha256sum downloads/* | grep -f fingerprints.txt`
+- Move it, with its name in place of NAME: `mv downloads/NAME quarantine/`
+- Take away every right: `chmod 000 quarantine/NAME`
+
+### All in one go
+
+When there are more wanted files, or when you do this every day.
+
+- On **pc**, every file that is on the list loses its rights and moves. `cut` takes away the fingerprint, so only the name is left: `sha256sum downloads/* | grep -f fingerprints.txt | cut -c 67- | while read -r file; do chmod 000 "$file" && mv "$file" quarantine/; done`
+
+### Search the whole computer
+
+When you don't know in which folder it is.
+
+- On **pc**, `find` gives every file to `sha256sum`: `find / -xdev -type f -exec sha256sum {} + 2>/dev/null | grep -f fingerprints.txt`
+- Move it, with its name in place of NAME: `mv downloads/NAME quarantine/`
+- Take away every right: `chmod 000 quarantine/NAME`

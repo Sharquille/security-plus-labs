@@ -34,3 +34,30 @@ The second step is the one that people miss. A rule for one command is worth not
 **In a real job:** auditors ask for the list of everyone with administrator rights, and the reason for each. Short lists with one command are easy to defend.
 
 **On the exam:** giving only the rights that the task needs is **least privilege**. An everyday account that becomes an administrator is privilege escalation.
+
+## Ways
+
+### Change the file, then check it
+
+On your own computer or in a lab. For a moment, a mistake would already count.
+
+- On **server**, open the rule: `nano /etc/sudoers.d/support`
+- The new line: `%support ALL=(root) NOPASSWD: /usr/local/bin/restart-shop`
+- Check it: `visudo -c`
+- Nobody in support may change the program: `chmod g-w /usr/local/bin/restart-shop`
+
+### Let `visudo` guard the file
+
+The usual way in a real job. It checks the file when you leave the editor, so a mistake never counts.
+
+- On **server**, open the rule in nano, with that check: `EDITOR=nano visudo -f /etc/sudoers.d/support`
+- The new line: `%support ALL=(root) NOPASSWD: /usr/local/bin/restart-shop`
+- Nobody in support may change the program: `chmod g-w /usr/local/bin/restart-shop`
+
+### Without an editor
+
+For several servers, or in a script. The new rule is checked first, and only then put in its place.
+
+- On **server**, write it somewhere else: `echo '%support ALL=(root) NOPASSWD: /usr/local/bin/restart-shop' > /tmp/support`
+- Check it, and put it in its place: `visudo -cf /tmp/support && install -m 440 /tmp/support /etc/sudoers.d/support`
+- Nobody in support may change the program: `chmod g-w /usr/local/bin/restart-shop`

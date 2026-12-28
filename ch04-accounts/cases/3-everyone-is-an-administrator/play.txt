@@ -11,3 +11,10 @@ nano nano /etc/sudoers.d/support | /etc/sudoers.d/support
 > exit
 > ./lab.sh check
 < Solved
+way Let `visudo` guard the file
+window server
+nano EDITOR=nano visudo -f /etc/sudoers.d/support | /etc/sudoers.d/support
+= support => %support ALL=(root) NOPASSWD: /usr/local/bin/restart-shop
+> sudo -l -U ben
+< restart-shop
+> chmod g-w /usr/local/bin/restart-shop

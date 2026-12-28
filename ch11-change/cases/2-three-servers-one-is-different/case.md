@@ -38,3 +38,32 @@ Your script takes a second, never gets tired, and can run every night. The lab t
 **In a real job:** tools such as Ansible do this for thousands of machines, and also repair them. Start with a script that only **reports**. One that repairs by itself can also break everything by itself.
 
 **On the exam:** this is **enforcing a baseline**. The dangers of automation are in the notes too: a single point of failure, cost, and technical debt, such as a script that nobody understands any more.
+
+## Ways
+
+### Repair the one it names
+
+When one server is different.
+
+- On **admin**, open the script: `nano check.sh`
+- Its new line: `ssh $server cat /etc/nginx/nginx.conf | cmp -s - baseline/nginx.conf || echo $server`
+- Run it: `./check.sh`
+- Send the baseline, with the server's name in place of NAME: `scp baseline/nginx.conf NAME:/etc/nginx/nginx.conf`
+- Load it there: `ssh NAME nginx -s reload`
+
+### See what is different, then repair all
+
+When you have many servers. Somebody may have had a good reason for the change, so look at it before you overwrite it.
+
+- On **admin**, open the script: `nano check.sh`
+- Its new line: `ssh $server cat /etc/nginx/nginx.conf | cmp -s - baseline/nginx.conf || echo $server`
+- See the difference on every server that it names: `for server in $(./check.sh); do echo "$server:"; ssh $server cat /etc/nginx/nginx.conf | diff baseline/nginx.conf -; done`
+- Repair every server that it names: `for server in $(./check.sh); do scp baseline/nginx.conf $server:/etc/nginx/nginx.conf && ssh $server nginx -s reload; done`
+
+### Compare fingerprints
+
+When the files are large or the line is slow. Only a short fingerprint goes over the network.
+
+- On **admin**, open the script: `nano check.sh`
+- Its new line: `[ "$(ssh $server 'sha256sum < /etc/nginx/nginx.conf')" = "$(sha256sum < baseline/nginx.conf)" ] || echo $server`
+- Repair every server that it names: `for server in $(./check.sh); do scp baseline/nginx.conf $server:/etc/nginx/nginx.conf && ssh $server nginx -s reload; done`

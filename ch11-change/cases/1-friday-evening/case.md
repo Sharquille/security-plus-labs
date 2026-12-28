@@ -38,3 +38,32 @@ Look at the message of the bad change again: "Quick change, will explain on Mond
 **In a real job:** before a change, write down what you do, how you test it, and how you go back. If you can't say how to go back, you aren't ready.
 
 **On the exam:** the way back is the **backout plan**. Changes happen in the **maintenance window**, after approval, and with a test. A list of every version is **version control**.
+
+## Ways
+
+### Read the history
+
+When there are only a few changes.
+
+- On **web1**, go to the settings: `cd /etc/nginx`
+- See what each change did: `git log -p`
+- Undo the bad one, with its code in place of CODE: `git revert --no-edit CODE`
+- Check, and load: `nginx -t && nginx -s reload`
+
+### Search for the words
+
+When there are hundreds of changes, and you know what is wrong. The website listens on 8080, so who wrote that?
+
+- On **web1**, show only changes that added or removed this text: `cd /etc/nginx && git log --oneline -S 'listen 8080'`
+- Undo it, with its code in place of CODE: `git revert --no-edit CODE`
+- Check, and load: `nginx -t && nginx -s reload`
+
+### Let Git search
+
+When you can test if it works, but don't know what the mistake looks like. Git halves the history each time, so a thousand changes take ten tests. The files change while it searches, so load nothing until it is done.
+
+- On **web1**, say that it is bad now, and was good three changes ago: `cd /etc/nginx && git bisect start HEAD HEAD~3`
+- Give it the test: `git bisect run grep -q 'listen 80;' nginx.conf`
+- Go back to the newest version: `git bisect reset`
+- Undo the change that it found, with its code in place of CODE: `git revert --no-edit CODE`
+- Check, and load: `nginx -t && nginx -s reload`

@@ -39,3 +39,20 @@ The name in the signature (`s=december`) is the **selector**. It lets two keys l
 **In a real job:** signing keys have 2048 bits. The lab's are shorter, to fit on your screen. The same order works for every key and certificate that others check. Nothing breaks if the new half is there before anybody needs it.
 
 **On the exam:** DKIM proves that the domain **named in the signature** signed the mail, and that it **wasn't changed**. That is integrity and authentication. A thief can sign too, with a domain of his own. So DMARC also checks that the signature's domain is the one that you see as the sender. It doesn't hide the mail: everyone on the way can still read it.
+
+## Ways
+
+### Write the whole line
+
+When there is no example to copy from.
+
+- On **dns**, add the record with the new key: `echo "txt-record=december._domainkey.cornershop.example,\"v=DKIM1; k=rsa; p=$(cat december.pub)\"" >> /etc/dnsmasq.conf`
+- Load it: `restart-dns`
+
+### Start from a line that works
+
+Safer, because all quotation marks and dots are already right.
+
+- On **dns**, take the line for `june`, and change the name and the key: `grep june /etc/dnsmasq.conf | sed "s/june/december/; s#p=.*#p=$(cat december.pub)\"#" > new.txt`
+- Look at it: `cat new.txt`
+- Add it, and load it: `cat new.txt >> /etc/dnsmasq.conf && restart-dns`

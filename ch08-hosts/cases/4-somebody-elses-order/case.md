@@ -38,3 +38,21 @@ Harder numbers would not repair this. They only make it slower to guess. The che
 **In a real job:** this is one of the most common faults in web applications, and scanners often miss it: the page works perfectly, just for the wrong person. Test with **two** accounts.
 
 **On the exam:** seeing the data of another person with the same rights is **horizontal** privilege escalation. Getting the rights of an administrator is vertical.
+
+## Ways
+
+### Repair the function
+
+When you know where the mistake is.
+
+- On **server**, open the program: `nano /srv/shop/shop.py`
+- The new line in `order`: `return db.execute("SELECT number, person, what FROM orders WHERE number = ? AND person = ?", (number, person)).fetchall()`
+- Start the website again: `restart-shop`
+
+### Try many numbers, then repair with one line
+
+When you test a website that you don't know. An attacker doesn't guess one number, but tries them all.
+
+- On **visitor**, ask for a whole row of orders, as Ben: `for number in $(seq 1035 1045); do echo "$number: $(curl -s -b session=b2c9 "http://server/order?number=$number")"; done`
+- On **server**, ask for the person too, and start the website again: `sed -i 's/WHERE number = ?", (number,))/WHERE number = ? AND person = ?", (number, person))/' /srv/shop/shop.py && restart-shop`
+- On **visitor**, ask again. Only Ben's own order may be left: `for number in $(seq 1035 1045); do echo "$number: $(curl -s -b session=b2c9 "http://server/order?number=$number")"; done`

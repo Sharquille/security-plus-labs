@@ -30,3 +30,24 @@ A hash proves that a file matches its checksum. It doesn't prove who wrote the c
 **In a real job:** a checksum on the same page as the download only catches accidents. Look for a signature, and get the public key from somewhere else.
 
 **On the exam:** hashing gives **integrity**. A digital signature gives integrity, **authentication** and **non-repudiation**: the signer can't say later "that wasn't me".
+
+## Ways
+
+### One site at a time
+
+When you want to know what is wrong at each site, also at the damaged one.
+
+- On **client**, compare the update with its checksum, with north, south or west in place of SITE: `cd ~/updates/SITE && sha256sum -c SHA256SUMS`
+- Check who made that checksum: `openssl dgst -sha256 -verify ~/vendor.pub -signature SHA256SUMS.sig SHA256SUMS`
+
+### All signatures at once
+
+The fastest one. Only the signature can answer this question, so you can leave out the rest.
+
+- On **client**, see which checksum isn't the vendor's: `cd ~/updates; for site in *; do echo "$site: $(openssl dgst -sha256 -verify ~/vendor.pub -signature $site/SHA256SUMS.sig $site/SHA256SUMS 2>/dev/null)"; done`
+
+### Compare the sites with each other
+
+When there is no signature. One list differs from the other two. This only works while most sites are still good, so it is a hint and not a proof.
+
+- On **client**, make a fingerprint of the three lists: `sha256sum ~/updates/*/SHA256SUMS`

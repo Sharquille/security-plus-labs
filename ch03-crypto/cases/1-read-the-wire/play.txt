@@ -1,4 +1,8 @@
 > ./lab.sh shell client
+window 2
+> ./lab.sh wireshark
+< is open in Wireshark
+window 1
 screen tcpdump -A -r wire.pcap | less
 < HTTP
 > tcpdump -A -r wire.pcap port 80
@@ -7,3 +11,11 @@ screen tcpdump -A -r wire.pcap | less
 > exit
 > ./lab.sh check {PASSWORD}
 < Solved
+find password=(?P<PASSWORD>[a-z0-9]{8})
+way In Wireshark
+window 1
+> ./lab.sh wireshark
+filter http.request.method == "POST"
+< HTML Form URL Encoded
+< "password" = "(?P<PASSWORD>\w+)"
+! "name" = "ben"

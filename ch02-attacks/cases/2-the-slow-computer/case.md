@@ -38,3 +38,30 @@ You didn't have to delete the file. In a company you would keep it, because some
 **In a real job:** take the computer off the network, tell the security team, and usually install it again from a clean image. Cleaning by hand always leaves a doubt.
 
 **On the exam:** slow computers and work that nobody started point to **cryptojacking**. A program that hides inside something useful is a Trojan. One that spreads by itself is a worm.
+
+## Ways
+
+### Look, then repair
+
+When you don't know yet what is wrong. Every step shows you something.
+
+- On **pc**, see what is busy, and note its number: `top`
+- See what cron starts: `crontab -l`
+- Delete the line with `font-cache`: `EDITOR=nano crontab -e`
+- End the program, with its number in place of NUMBER: `kill NUMBER`
+
+### Without an editor
+
+When you know which line has to go, or when ten computers have the same problem.
+
+- On **pc**, first look at what would stay in the list: `crontab -l | grep -v font-cache`
+- If that is right, make it the new list: `crontab -l | grep -v font-cache | crontab -`
+- End the program by its name: `pkill -f font-cache`
+
+### Search all settings for the program
+
+When your own list looks fine. Every user has a list, and cron isn't the only place that can start something.
+
+- On **pc**, find every file in `/etc` that names the program: `grep -r fontd /etc`
+- The file's name says whose list it is. Take the line out of that list: `crontab -u root -l | grep -v fontd | crontab -u root -`
+- End the program: `pkill -f font-cache`

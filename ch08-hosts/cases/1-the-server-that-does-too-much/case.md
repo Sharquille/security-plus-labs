@@ -37,3 +37,28 @@ Ending a program lasts until the next restart. Removing it lasts.
 **In a real job:** you don't do this by hand for each server. You write down once what a good server looks like, the **secure baseline**, and build every server from it. Free ones exist, such as the CIS Benchmarks.
 
 **On the exam:** removing what isn't needed is **hardening**, and it makes the **attack surface** smaller. FTP becomes SFTP or FTPS. Telnet becomes SSH.
+
+## Ways
+
+### Look, end, remove
+
+When you want to know what each program is before you touch it.
+
+- On **server**, see what listens: `netstat -tlnp`
+- End the two that nobody needs: `pkill vsftpd; pkill telnetd`
+- Find their packages: `apk info --who-owns /usr/sbin/vsftpd /usr/sbin/telnetd`
+- Remove those: `apk del vsftpd busybox-extras`
+
+### Start from the port
+
+When you only know the port number, for example from a scan.
+
+- On **server**, see which programs have ports 21 and 23: `netstat -tlnp | grep -E ':(21|23) '`
+- End them by their number, which stands in front of the `/`: `kill $(netstat -tlnp | grep -E ':(21|23) ' | grep -oE '[0-9]+/' | tr -d /)`
+- Remove the packages, so they can't come back: `apk del vsftpd busybox-extras`
+
+### Remove first, then end
+
+When something starts the program again as soon as you end it. Without its file, nothing can.
+
+- On **server**, do both in one line: `apk del vsftpd busybox-extras; pkill vsftpd; pkill telnetd`

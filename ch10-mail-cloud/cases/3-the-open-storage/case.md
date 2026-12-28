@@ -38,3 +38,20 @@ The cloud company did its part: the machines, the building, the network. **Who m
 **In a real job:** turn on "block all public access" for everything, and put public files in a storage of their own. Then one mistake can't open the private ones. And check if strangers already got the list, because then you may have to tell the customers.
 
 **On the exam:** data in a public storage is a **misconfiguration**, not an attack. With rented machines (**IaaS**) you look after the most yourself, with a finished program such as web mail (**SaaS**) the least. Your data and your accounts are your job in all of them.
+
+## Ways
+
+### With the editor
+
+When you want to read all rules first.
+
+- On **storage**, open the rules: `nano /srv/policy.json`
+- The new line in the first rule: `"Resource": "arn:aws:s3:::shop-files/public/*"`
+
+### Test everybody at once
+
+When you want to be sure. You see for each person what they get: 200 means that it opens, and 403 that it is refused.
+
+- On **partner**, try the list as a stranger, the designer and finance: `for key in none key-design-77 key-finance-31; do echo "$key: $(curl -s -o /dev/null -w '%{http_code}' -H "X-Key: $key" http://storage/private/customers.csv)"; done`
+- On **storage**, change only the end of that one line: `sed -i 's#shop-files/\*"#shop-files/public/*"#' /srv/policy.json`
+- On **partner**, try again. Only finance may have 200: `for key in none key-design-77 key-finance-31; do echo "$key: $(curl -s -o /dev/null -w '%{http_code}' -H "X-Key: $key" http://storage/private/customers.csv)"; done`

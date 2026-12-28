@@ -27,3 +27,4 @@ work DATE = echo {GOOD}
 > exit
 > ./lab.sh check
 < Solved
+find [\s\S]*/backup/(?P<DATE>[\d-]+)\.tar\.gz: 0 locked

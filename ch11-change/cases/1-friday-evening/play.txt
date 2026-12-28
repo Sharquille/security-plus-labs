@@ -12,3 +12,5 @@ screen git log -p
 > exit
 > ./lab.sh check
 < Solved
+find ^(?P<CODE>\w{7,}) Quick change
+find ^(?P<CODE>\w{40}) is the first bad commit

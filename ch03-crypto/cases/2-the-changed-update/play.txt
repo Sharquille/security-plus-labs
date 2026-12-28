@@ -21,3 +21,5 @@ work SITE = [ "{DAMAGED}" != "{CHANGED}" ] && echo {CHANGED}
 > exit
 > ./lab.sh check {SITE}
 < Solved
+find ^(?P<SITE>north|south|west): (?!Verified OK)
+find \A(?=(?:.*\n)*?(\w{64})  .*\n(?:.*\n)*?\1 )(?:\1.*\n)*(?!\1)\w{64}  \S*/(?P<SITE>\w+)/SHA256SUMS

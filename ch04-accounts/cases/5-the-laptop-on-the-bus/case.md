@@ -39,3 +39,30 @@ Two keys, or two passwords, would be twice the same **kind** of proof. They are 
 **In a real job:** the second proof is usually a code or a question on a phone, or a small hardware key. Start with administrators and with everything that can be reached from the internet. And decide beforehand how people get in when they lose one of the two.
 
 **On the exam:** the kinds are something you **know** (password, PIN), something you **have** (key, phone, token), something you **are** (fingerprint) and somewhere you **are** (location). A password and a PIN together are not multifactor authentication.
+
+## Ways
+
+### With the editor
+
+For one person.
+
+- On **server**, open a new file with settings: `nano /etc/ssh/sshd_config.d/ana.conf`
+- The first line: `Match User ana`
+- The second line: `PasswordAuthentication yes`
+- The third line: `AuthenticationMethods publickey,password`
+- Check them, and let the server read them: `sshd -t && pkill -HUP -o sshd`
+
+### See the result before it counts
+
+When a mistake would lock people out. The server tells you what will hold for one person.
+
+- On **server**, write the file: `printf 'Match User ana\nPasswordAuthentication yes\nAuthenticationMethods publickey,password\n' > /etc/ssh/sshd_config.d/ana.conf`
+- See what would hold for Ana, and then for Ben: `for name in ana ben; do echo "$name:"; sshd -T -C user=$name,host=laptop,addr=10.4.0.10 | grep -iE '^(passwordauth|authenticationmethods)'; done`
+- If that is right, let the server read it: `pkill -HUP -o sshd`
+
+### A rule for the whole team
+
+When everybody in finance needs it. Somebody who joins the team gets the rule too.
+
+- On **server**, write it for the group: `printf 'Match Group finance\nPasswordAuthentication yes\nAuthenticationMethods publickey,password\n' > /etc/ssh/sshd_config.d/finance.conf`
+- Check it, and let the server read it: `sshd -t && pkill -HUP -o sshd`

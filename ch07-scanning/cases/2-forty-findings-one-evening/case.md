@@ -30,3 +30,23 @@ Points say how bad a weakness **can** be. They don't know your network, and they
 **In a real job:** three questions come before the points: is it used in attacks now, can they reach it, and what do we lose? CISA, the cyber security agency of the United States, publishes a free list of weaknesses that are used in real attacks.
 
 **On the exam:** **CVE** is the name of one weakness. **CVSS** is its score from 0 to 10. A finding that turns out to be nothing is a **false positive**; a weakness that the scan missed is a false negative, and that is the worse one.
+
+## Ways
+
+### Filter, then sort
+
+When you want to see the other urgent ones too.
+
+- On **scanner**, keep what attackers use now and the internet can reach, with the most points first: `grep ',yes,internet$' findings.csv | sort -t , -k 4 -rn`
+
+### Look at the columns
+
+In a script. It gives only the answer, and a word in another column can't fool it.
+
+- On **scanner**, column 4 has the points, 5 says if it is used, and 6 who can reach it: `awk -F , '$5 == "yes" && $6 == "internet" && $4 > most { most = $4; first = $1 } END { print first }' findings.csv`
+
+### Put the whole list in order
+
+When you plan the month, and not only this evening.
+
+- On **scanner**, give the urgent ones a 1 and the rest a 2, and sort by that and by points: `awk -F , 'NR > 1 { print ($5 == "yes" && $6 == "internet" ? 1 : 2) "," $0 }' findings.csv | sort -t , -k 1,1n -k 5,5rn | head`

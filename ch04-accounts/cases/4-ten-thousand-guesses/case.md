@@ -37,3 +37,31 @@ You did it in the safe order: first the new way in, then a test, and only then c
 **In a real job:** the next question is "what if the laptop is stolen?" Protect the key with a passphrase, or keep it on a small hardware key.
 
 **On the exam:** a key is **something you have**, a password is something you know. Together they are two factors. One of them alone is still one. The server keeps the public key, never the private one. Locking an account after some wrong guesses also slows guessing down, but it lets an attacker lock out real people.
+
+## Ways
+
+### Ana brings her own key
+
+When the person is there, and types the password. You never need to know it.
+
+- On **laptop**, put the public key on the server: `ssh-copy-id -i keys/ana.pub ana@server`
+- On **server**, open a new file with settings: `nano /etc/ssh/sshd_config.d/keys-only.conf`
+- The first line: `PasswordAuthentication no`
+- The second line: `KbdInteractiveAuthentication no`
+- Check them, and let the server read them: `sshd -t && pkill -HUP -o sshd`
+
+### The administrator does everything
+
+When you prepare many accounts. You need nobody's password, only their public key.
+
+- On **laptop**, put Ana's public key in her account: `ssh server 'mkdir -p -m 700 /home/ana/.ssh && cat >> /home/ana/.ssh/authorized_keys && chown -R ana:ana /home/ana/.ssh' < keys/ana.pub`
+- First see that the key works: `ssh -i keys/ana -o BatchMode=yes ana@server true && echo "It works"`
+- Then refuse passwords: `ssh server "printf 'PasswordAuthentication no\nKbdInteractiveAuthentication no\n' > /etc/ssh/sshd_config.d/keys-only.conf && sshd -t && pkill -HUP -o sshd"`
+
+### Say what is needed, not what is forbidden
+
+One line in place of two. It also refuses any other way in that you didn't think of.
+
+- On **laptop**, put Ana's public key in her account: `ssh server 'mkdir -p -m 700 /home/ana/.ssh && cat >> /home/ana/.ssh/authorized_keys && chown -R ana:ana /home/ana/.ssh' < keys/ana.pub`
+- First see that the key works: `ssh -i keys/ana -o BatchMode=yes ana@server true && echo "It works"`
+- Then ask everybody for a key: `ssh server "echo 'AuthenticationMethods publickey' > /etc/ssh/sshd_config.d/keys-only.conf && sshd -t && pkill -HUP -o sshd"`

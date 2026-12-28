@@ -1,4 +1,8 @@
 > ./lab.sh shell sensor
+window 2
+> ./lab.sh wireshark
+< is open in Wireshark
+window 1
 > try-rule
 < 10\.6\.0\.30
 < 10\.6\.0\.40
@@ -12,3 +16,12 @@ nano nano shop.rules | shop.rules
 > exit
 > ./lab.sh check
 < Solved
+way Look in Wireshark first
+window 1
+> ./lab.sh wireshark
+filter http.request.uri contains "../"
+< 10\.6\.0\.40
+! files/health
+window sensor
+> sed -i 's#content:"/files"#content:"../"#' shop.rules && try-rule
+< 10\.6\.0\.40

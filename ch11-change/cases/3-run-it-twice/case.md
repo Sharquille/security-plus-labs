@@ -33,3 +33,29 @@ A script that you can safely run twice describes the **result** ("these people e
 **In a real job:** the network always fails in the middle one day. Before you trust a script, run it twice, and stop it once halfway, on a machine that doesn't matter.
 
 **On the exam:** making accounts automatically is **user provisioning**. It saves time and treats everyone the same. The same script should also take accounts **away**, on somebody's last day.
+
+## Ways
+
+### Ask first, then add
+
+When you want to understand the script.
+
+- On **admin**, open it: `nano add-people.sh`
+- The new line: `ssh $server "id $person >/dev/null 2>&1 || adduser -D $person"`
+- Run it twice: `./add-people.sh`
+
+### Without an editor
+
+When you change the same script in several places.
+
+- On **admin**, put the question in front of the command: `sed -i 's/"adduser/"id $person >\/dev\/null 2>\&1 || adduser/' add-people.sh`
+- Look at it: `cat add-people.sh`
+- Run it twice: `./add-people.sh && ./add-people.sh`
+
+### One connection per server
+
+For a thousand people. The script now connects once for every person on every server. With this line, it connects once per server.
+
+- On **admin**, open it: `nano add-people.sh`
+- Take out the line with `for person` and its `done`, and put this in place of the line between them: `ssh $server "for person in $(echo $(cat people.txt)); do id \$person >/dev/null 2>&1 || adduser -D \$person; done"`
+- Run it twice: `./add-people.sh`

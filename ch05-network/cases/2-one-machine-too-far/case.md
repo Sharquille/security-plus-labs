@@ -36,3 +36,27 @@ A wall with an open door isn't a wall. With the wide rule, a hacked website was 
 **In a real job:** ask "what does it need?", not "what makes the error go away?" Write the reason next to each rule. Wide rules that were made in a hurry are the ones that nobody dares to delete later.
 
 **On the exam:** public servers belong in the screened subnet, and databases belong inside. An attacker who hops from one machine to the next uses **lateral movement**. Segmentation is what stops it.
+
+## Ways
+
+### By number
+
+When you look at the rules first, and change them by hand.
+
+- On **fw**, see the rules: `iptables -L FORWARD -n --line-numbers`
+- Delete the two wide ones, from the bottom up, with the number in place of NUMBER: `iptables -D FORWARD NUMBER`
+
+### By the rule itself
+
+When you can't make a mistake with a number.
+
+- On **fw**, see the rules in the form in which you type them: `iptables -S FORWARD`
+- Type the wide ones again, with `-D` in place of `-A`. The first: `iptables -D FORWARD -d 10.5.2.20/32 -j ACCEPT`
+- The second: `iptables -D FORWARD -s 10.5.2.0/24 -d 10.5.3.0/24 -j ACCEPT`
+
+### All rules at once
+
+When many rules change. The new list replaces the old one in one moment, so there is never half a list.
+
+- On **fw**, keep a copy, for if it goes wrong: `iptables-save -t filter > before.txt`
+- Load the list again, without the two wide rules: `grep -vE -- '-A FORWARD (-d 10.5.2.20/32|-s 10.5.2.0/24 -d 10.5.3.0/24) -j ACCEPT' before.txt | iptables-restore`

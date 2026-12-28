@@ -11,3 +11,4 @@
 > exit
 > ./lab.sh check
 < Solved
+find downloads/(?P<NAME>\S+)

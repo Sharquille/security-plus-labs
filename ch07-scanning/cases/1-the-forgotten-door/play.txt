@@ -16,3 +16,5 @@
 > exit
 > ./lab.sh check {PORT}
 < Solved
+find ^(?P<NAME>files|till):\n(?:(?!\w+:$).*\n)*?.*:(?P<PORT>[345]\d{4})\s
+find for (?P<NAME>files|till) (?:(?!Nmap scan)[\s\S])*?^(?P<PORT>[345]\d{4})/tcp

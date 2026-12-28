@@ -37,3 +37,27 @@ Ben's old rights stayed because nobody asked for them to go. People complain abo
 **In a real job:** twice a year or so, every manager confirms who still needs what. That is an **access review**. Moves inside the company are what it finds most.
 
 **On the exam:** rights that pile up after every move are **privilege creep** (your notes say "creeping privileges"). Rights that follow the job are role-based access control (RBAC). The rule you applied is **least privilege**.
+
+## Ways
+
+### Out of one, into the other
+
+When you change one person. It says exactly what changes, and leaves the other groups alone.
+
+- On **server**, see the groups that he has: `id ben`
+- Take him out of finance: `gpasswd -d ben finance`
+- Add him to support. Never forget the `-a`: `usermod -aG support ben`
+
+### Set the whole list
+
+When you know every group that somebody should have, for example from a list of roles. It also removes old groups that you didn't know about.
+
+- On **server**, these become all his groups. One that you forget is gone: `usermod -G shop,support ben`
+- See the result: `id ben`
+
+### Start from the team
+
+When you check who is in a team, and not one person.
+
+- On **server**, see who is in each group: `getent group finance support`
+- `gpasswd` can do both, and can't remove other groups by accident: `gpasswd -d ben finance; gpasswd -a ben support`

@@ -11,3 +11,4 @@ known by mail.cornershop.example
 > exit
 > ./lab.sh check {ADDRESS}
 < Solved
+find (today\.eml:|\A)Received: .*\[(?P<ADDRESS>[\d.]+)\]

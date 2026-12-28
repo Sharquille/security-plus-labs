@@ -31,3 +31,18 @@ It sends almost nothing, so a list of top senders never shows it. The rhythm giv
 **In a real job:** take the computer off the network, but leave it on. Block the address outside. Then search the same list for **other** computers that call it too.
 
 **On the exam:** steady small calls to one unknown address point to C2. A lot of data going to an unknown address points to **exfiltration**. Lists of who talked to whom, without the content, come from NetFlow.
+
+## Ways
+
+### Count, then look at the times
+
+When you see a log like this for the first time.
+
+- On **sensor**, count how often each pair talks: `cut -d , -f 2,3 flows.csv | sort | uniq -c | sort -rn | head -5`
+- Look at the times of each pair, with the two addresses in place of FROM and TO: `grep FROM,TO flows.csv | head -12`
+
+### Let the computer measure the rhythm
+
+For a real network, with thousands of pairs. A program that calls home has the same time between its calls. People don't.
+
+- On **sensor**, count for each pair how often the same time came between two calls. The top line is the clock: `awk -F '[:,]' 'NR > 1 { pair = $4 " to " $5; now = $1 * 3600 + $2 * 60 + $3; if (pair in last) count[pair ", every " int((now - last[pair] + 5) / 10) * 10 " seconds"]++; last[pair] = now } END { for (one in count) print count[one], one }' flows.csv | sort -rn | head -3`

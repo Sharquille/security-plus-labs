@@ -36,3 +36,29 @@ Now the database gets the command first, and then the words. It never reads the 
 **In a real job:** repair the program first. A web application firewall in front can stop the known tricks for the meantime. Then check the logs: did somebody use it before you found it?
 
 **On the exam:** `' OR 1=1 --` or `UNION SELECT` in a log is **SQL injection**. The repair is parameterized queries. Input validation is a second layer on top, **on the server**. A check in the browser helps the customer, not you: the attacker doesn't use your page.
+
+## Ways
+
+### Repair the function
+
+When you know where the mistake is.
+
+- On **server**, open the program: `nano /srv/shop/shop.py`
+- The new line in `search`: `return db.execute("SELECT name, price FROM products WHERE name LIKE ?", ("%" + words + "%",)).fetchall()`
+- Start the website again: `restart-shop`
+
+### Search the whole program first
+
+In a big program, where this mistake is rarely alone.
+
+- On **server**, show every database command with words glued into it: `grep -nE 'execute\(.*" *\+' /srv/shop/shop.py`
+- Open the file at that line, with its number in place of NUMBER: `nano +NUMBER /srv/shop/shop.py`
+- The new line in `search`: `return db.execute("SELECT name, price FROM products WHERE name LIKE ?", ("%" + words + "%",)).fetchall()`
+- Start the website again: `restart-shop`
+
+### Without an editor
+
+When several servers have the same program.
+
+- On **server**, change only this piece, and start the website again: `sed -i "s/LIKE '%\" + words + \"%'\")/LIKE ?\", (\"%\" + words + \"%\",))/" /srv/shop/shop.py && restart-shop`
+- See the result: `grep -n 'LIKE' /srv/shop/shop.py`

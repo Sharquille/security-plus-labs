@@ -46,3 +46,26 @@ Many programs never look at the list. `curl https://shop` doesn't, and `curl --c
 **In a real job:** the order is revoke, replace the key, publish, and then find out how it leaked.
 
 **On the exam:** a **CRL** is the whole list. **OCSP** asks about one certificate. A revoked certificate never comes back; a suspended one (Certificate Hold) can.
+
+## Ways
+
+### Step by step
+
+When it's the first time. After each step you can see if it worked.
+
+- On **ca**, revoke the stolen certificate: `openssl ca -config ca.cnf -revoke issued/shop.crt -crl_reason keyCompromise`
+- Make the new list: `openssl ca -config ca.cnf -gencrl -out ca.crl`
+- Send it to the customers: `scp ca.crl client:`
+- On **shop**, make a new key and a request: `openssl req -newkey rsa:2048 -nodes -subj "/O=Lab/CN=shop" -addext "subjectAltName=DNS:shop" -keyout /etc/nginx/shop.key -out shop.csr`
+- Send the request: `scp shop.csr ca:`
+- On **ca**, sign it: `openssl ca -config ca.cnf -in shop.csr -out shop.crt`
+- Send it back: `scp shop.crt shop:/etc/nginx/shop.crt`
+- On **shop**, load it: `nginx -s reload`
+
+### Three lines from the authority
+
+When every minute counts, because a thief can use the key until you are done.
+
+- On **ca**, revoke it, make the list, and send that to the customers: `openssl ca -config ca.cnf -revoke issued/shop.crt -crl_reason keyCompromise && openssl ca -config ca.cnf -gencrl -out ca.crl && scp ca.crl client:`
+- Let the shop make a new key. Only the request comes here: `ssh shop 'openssl req -newkey rsa:2048 -nodes -subj "/O=Lab/CN=shop" -addext "subjectAltName=DNS:shop" -keyout /etc/nginx/shop.key' > shop.csr`
+- Sign it, send it, and load it: `openssl ca -batch -config ca.cnf -in shop.csr -out shop.crt && scp shop.crt shop:/etc/nginx/shop.crt && ssh shop nginx -s reload`

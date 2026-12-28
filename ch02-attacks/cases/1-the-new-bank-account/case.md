@@ -36,3 +36,24 @@ The From line proves nothing. Anyone can write any name there.
 **In a real job:** nobody changes a bank account because of a mail. Call the supplier on the number you **already had**, not the one in the mail. Then report the mail, so others are warned.
 
 **On the exam:** a believable mail to finance that asks to change a payment is **business email compromise** (BEC). A lookalike domain is typosquatting. The pressure ("today, or we stop delivery") is urgency.
+
+## Ways
+
+### Put the two mails side by side
+
+For one mail that you don't trust. You see everything that is different, also the reply address and the failed SPF check.
+
+- On **pc**, show only what differs: `diff mail/november.eml mail/today.eml`
+- The address is in the first `Received:` line, between the square brackets.
+
+### Show only the line you need
+
+When you only need the address, for example to block it.
+
+- On **pc**, `-m 1` stops after the first match. That is the line on top, from our own server: `grep -m 1 Received: mail/today.eml`
+
+### Go through a whole folder
+
+For a hundred mails at once.
+
+- On **pc**, get the first `Received:` line of every mail: `grep -m 1 Received: mail/*.eml`

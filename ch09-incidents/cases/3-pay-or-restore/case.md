@@ -38,3 +38,31 @@ The orders of the last days are gone. How many days you can afford to lose is th
 **In a real job:** try a restore a few times a year. A backup that nobody ever restored is only a hope. Keep one copy that the network can't reach or change.
 
 **On the exam:** containment, then eradication, then recovery. Backups are a corrective control. Paying gives no guarantee, and may even be against the law.
+
+## Ways
+
+### Look into each backup
+
+When there are only a few.
+
+- On **server**, take the attacker's key out of the list: `nano /root/.ssh/authorized_keys`
+- Look into a backup, with its date in place of DATE: `tar -tzf /backup/DATE.tar.gz`
+- Clear the folder: `rm /srv/shop/*`
+- Unpack the newest good one: `tar -xzf /backup/DATE.tar.gz -C /srv/shop`
+
+### Check all backups at once
+
+When there are many. You see at a glance on which day it happened.
+
+- On **server**, count the locked files in every backup: `for file in /backup/*; do echo "$file: $(tar -tzf $file | grep -c locked) locked"; done`
+- Take the attacker's key out of the list, by its name: `sed -i '/quick-support/d' /root/.ssh/authorized_keys`
+- Clear the folder: `rm /srv/shop/*`
+- Unpack the newest one with 0, with its date in place of DATE: `tar -xzf /backup/DATE.tar.gz -C /srv/shop`
+
+### Keep the locked files
+
+In a real case. Sometimes the police find the attacker's key later, and then you can still open them.
+
+- On **server**, take the attacker's key out of the list, but keep a copy as evidence: `cp /root/.ssh/authorized_keys /root/keys-found.txt && sed -i '/quick-support/d' /root/.ssh/authorized_keys`
+- Move the locked files away: `mkdir /root/locked && mv /srv/shop/* /root/locked/`
+- Find the newest backup without locked files, and unpack it: `for file in $(ls -r /backup/*); do tar -tzf $file | grep -q locked || { tar -xzf $file -C /srv/shop; echo "Used $file"; break; }; done`

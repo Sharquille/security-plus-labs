@@ -35,3 +35,23 @@ Now the internet can't even try a password. That beats a good password.
 **In a real job:** companies manage such machines through a separate network, or through one well-guarded computer, the **jump server**. They also change the maker's password on the first day, and install updates before anything else.
 
 **On the exam:** Telnet (23) becomes SSH (22), and HTTP becomes HTTPS. A new router: change the default password, update it, and switch off what you don't use. That is **hardening**.
+
+## Ways
+
+### By number
+
+When you look at the rules first, and change them by hand.
+
+- On **fw**, end Telnet: `pkill telnetd`
+- See the rules for the firewall itself: `iptables -L INPUT -n --line-numbers`
+- Delete the one that lets everybody in, with its number in place of NUMBER: `iptables -D INPUT NUMBER`
+- Refuse what no rule allows: `iptables -P INPUT DROP`
+
+### Start from what listens
+
+When you take over a firewall that you don't know. It shows every open door, also one that a scan from outside doesn't find.
+
+- On **fw**, see which programs wait for visitors. What starts with `127.` is only for the firewall itself: `netstat -tlnp`
+- End the one that shouldn't be there: `pkill telnetd`
+- See the rules in the form in which you type them: `iptables -S INPUT`
+- Refuse everything first, and then delete the wide rule. So there is no moment without a rule: `iptables -P INPUT DROP && iptables -D INPUT -p tcp -j ACCEPT`

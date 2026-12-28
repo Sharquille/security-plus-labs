@@ -15,3 +15,4 @@ nano sha256sum evidence/program.bin > evidence/custody.txt; date >> evidence/cus
 > exit
 > ./lab.sh check
 < Solved
+work YOURNAME = echo Sam

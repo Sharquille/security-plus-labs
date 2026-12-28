@@ -2,6 +2,7 @@
 
 sections: 6.5, 6.4, 5.9
 objectives: 2.4 On-path; 4.9 Packet captures
+recording: sensor arp.pcap
 new exam: 2.5, 4.8
 
 ## Complaint
@@ -11,6 +12,8 @@ new exam: 2.5, 4.8
 ## Your job
 
 Every computer sends its internet traffic to the gateway, here 10.6.0.1. To find it, it asks the network: "who has 10.6.0.1?" The answer is a hardware address (MAC).
+
+The recording also opens in Wireshark, if you have it on your own computer. In a second window, type: `./lab.sh wireshark`
 
 1. Go to the sensor, in this window. The line will then start with `sensor:~#`: `./lab.sh shell sensor`
 2. Read the recording of those questions and answers. The arrow keys move, and `q` leaves: `tcpdump -n -e -r arp.pcap | less`
@@ -32,3 +35,31 @@ The certificate warnings were the best clue. The attacker could sit in the middl
 **In a real job:** look up that MAC address in the switch. It tells you which port, and so which cable, the machine is on. Good switches can check these answers themselves (dynamic ARP inspection).
 
 **On the exam:** an attacker in the middle of the traffic is **on-path**. ARP poisoning only works inside the same local network. Wrong answers to "which address has this **name**?" are DNS poisoning.
+
+## Ways
+
+### Count the answers
+
+When you know the address that has a problem.
+
+- On **sensor**, count who says that they are the gateway: `tcpdump -n -r arp.pcap | grep '10.6.0.1 is-at' | grep -o 'is-at [0-9a-f:]*' | sort | uniq -c`
+
+### See when it began
+
+When you have to write a report. The first line is the real gateway, and the second is the false one, with the time.
+
+- On **sensor**, show only the first answer of each MAC address: `tcpdump -n -r arp.pcap | grep '10.6.0.1 is-at' | awk '!seen[$6]++'`
+
+### Let `tcpdump` choose the packets
+
+For a very large recording. It reads the packets themselves, and doesn't make text of the ones that you don't need.
+
+- On **sensor**, only answers (`2`) from whoever says that they are 10.6.0.1 (`0x0a060001`): `tcpdump -n -r arp.pcap 'arp[6:2] = 2 and arp[14:4] = 0x0a060001' | grep -o 'is-at [0-9a-f:]*' | sort | uniq -c`
+
+### In Wireshark
+
+When you don't know which address has the problem. Wireshark notices by itself that one address has two owners.
+
+- On your own computer, open the recording: `./lab.sh wireshark`
+- Type this in the filter bar on top, and press Enter. Only the answers with a warning are left: `arp.duplicate-address-detected`
+- Click one. Then look at `Sender MAC address` in the part below it.

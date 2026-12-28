@@ -32,3 +32,20 @@ Nobody lied, and no log was wrong. The clocks used different time zones, and tha
 **In a real job:** put all logs in one time zone first, always UTC, and only then tell the story. Computers get their time from one source (NTP), and send their logs to one place, so that a thief can't change them on the machine itself.
 
 **On the exam:** logs that disagree by a whole number of hours point to time zones. A SIEM puts them in one form, which is called **normalization**. The steps are preparation (long before the alarm), detection, analysis, containment, eradication, recovery and lessons learned.
+
+## Ways
+
+### By hand
+
+For one thief and three logs.
+
+- On **analyst**, find the attack and the address: `grep upload logs/web.log`
+- Find that address everywhere, with the address in place of ADDRESS: `grep ADDRESS logs/*`
+- Add five hours to the time in `signin.log`, and subtract.
+
+### Let `date` do the sum
+
+When there are many times, or when midnight is in between, as it is here. That is where people make mistakes.
+
+- On **analyst**, get the times of the attack and of the sign-in: `for ip in $(grep upload logs/web.log | cut -d ' ' -f 1); do grep "$ip" logs/*; done`
+- Turn both into seconds, with the time of the attack in place of START, and the time from `signin.log` in place of END: `echo $(( ($(date -u -d "2026-12-26 END" +%s) + 5 * 3600 - $(date -u -d "2026-12-27 START" +%s)) / 60 ))`

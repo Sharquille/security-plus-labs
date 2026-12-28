@@ -10,3 +10,6 @@ work MINUTES = echo $(( (1{LATER} - 100 + 5 - 24) * 60 + 1{END} - 100 - (1{HOURS
 > exit
 > ./lab.sh check {MINUTES}
 < Solved
+find web\.log:.*2026:(?P<START>\d\d:\d\d:\d\d) .*upload
+find signin\.log:2026-12-26 (?P<END>\d\d:\d\d:\d\d)
+find \A(?P<MINUTES>\d+)$

@@ -1,4 +1,8 @@
 > ./lab.sh shell sensor
+window 2
+> ./lab.sh wireshark
+< is open in Wireshark
+window 1
 screen tcpdump -n -e -r arp.pcap | less
 < is-at
 > tcpdump -n -r arp.pcap | grep '10.6.0.1 is-at'
@@ -8,3 +12,9 @@ screen tcpdump -n -e -r arp.pcap | less
 > exit
 > ./lab.sh check {MAC}
 < Solved
+find is-at (?P<MAC>02:5e:[0-9a-f:]{11})
+way In Wireshark
+window 1
+> ./lab.sh wireshark
+filter arp.duplicate-address-detected
+< Sender MAC address: \S+ \((?P<MAC>02:5e[0-9a-f:]+)\)

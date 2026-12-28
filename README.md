@@ -25,7 +25,11 @@ You need Docker 28 or newer, on this computer or on a server that you can reach 
 ./page.sh
 ```
 
-That opens a page in your browser with all chapters and your progress. Each case has a complaint, then a few tasks, one at a time, with hints if you are stuck. The page checks your work, explains what happened, and opens the next case. You type the commands in the Terminal, next to it. On a Mac, the button **Open the Terminal** opens it on the right machine. When you start another case or stop a lab, the windows from that button close if nothing runs in them. Your own windows stay open. The page needs Python 3, listens only on this computer, and stops by itself after 8 hours without use. To stop it earlier, type `./page.sh stop`.
+That opens a page in your browser with all chapters and your progress. Each case has a complaint, then a few tasks, one at a time, with hints if you are stuck. The page checks your work, explains what happened, shows other ways to do it, and opens the next case. You type the commands in the Terminal, next to it. On a Mac, the button **Open the Terminal** opens it on the right machine. When you start another case or stop a lab, the windows from that button close if nothing runs in them. Your own windows stay open. The page needs Python 3, listens only on this computer, and stops by itself after 8 hours without use. To stop it earlier, type `./page.sh stop`.
+
+The other ways go from step by step to the most efficient, and say when each is useful. Compare them with what you typed. They only appear when a case is solved.
+
+Some cases have a recording of network traffic. The button **Open in Wireshark** gets it from the lab, wherever that runs, and opens it on this computer. [Wireshark](https://www.wireshark.org) is free. You can do every case without it too, with `tcpdump` in the lab.
 
 Your progress is in a small file called `.progress` in each lab. Git leaves it out, and `remove` keeps it. To start a lab from zero, delete that file.
 
@@ -37,7 +41,7 @@ Everything works in the Terminal alone too, and counts for the same progress:
 ./ch02-attacks/lab.sh
 ```
 
-That lists the cases and the commands. Add `case 1` to start the first one. Each lab's own page says how much disk and memory it uses, and what it leaves behind. Chapters 3 and 5 can also be opened as a map in EVE-NG.
+That lists the cases and the commands. Add `case 1` to start the first one, `ways` to see other ways after you solved it, and `wireshark` to open its recording. Each lab's own page says how much disk and memory it uses, and what it leaves behind. Chapters 3 and 5 can also be opened as a map in EVE-NG.
 
 ## Which exam?
 

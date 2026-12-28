@@ -13,3 +13,13 @@ nano nano add-people.sh | add-people.sh
 < Solved
 known set -e
 known id NAME
+way One connection per server
+window admin
+nano nano add-people.sh | add-people.sh
+- for person
+- ^\t(done)$
+= adduser => ssh $server "for person in $(echo $(cat people.txt)); do id \$person >/dev/null 2>&1 || adduser -D \$person; done"
+> ./add-people.sh
+< Done
+> ./add-people.sh
+< Done

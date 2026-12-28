@@ -39,3 +39,22 @@ The list and the update belong together: one change, one plan. "Update the allow
 **In a real job:** fingerprints get old with every update. So companies often allow by the maker's **signature** instead. Then new versions keep working, and changed ones still don't.
 
 **On the exam:** an **allow list** names what may run, and stops the rest. A deny list names what may not, and lets the rest run. "Approved programs stopped after an update" points to an allow list with hashes.
+
+## Ways
+
+### Compare yourself
+
+When you want to see what somebody added.
+
+- On **web1**, make the fingerprints, and compare them with `vendor/fingerprints.txt`: `cd /opt/tools && sha256sum *`
+- See what is different: `diff /root/vendor/report /opt/tools/report`
+- Put the maker's file back: `cp /root/vendor/report /opt/tools/report`
+- Make the new list: `cd /opt/tools && sha256sum * > /etc/allowed.sha256`
+
+### Let the maker's list decide
+
+Faster, and safer. The new list comes from the maker, and not from what happens to be on this computer.
+
+- On **web1**, check every program against the maker's list. `FAILED` means that it isn't theirs: `cd /opt/tools && sha256sum -c /root/vendor/fingerprints.txt`
+- Put the maker's file back: `cp /root/vendor/report /opt/tools/report`
+- Use the maker's list: `cp /root/vendor/fingerprints.txt /etc/allowed.sha256`

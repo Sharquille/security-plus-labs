@@ -38,3 +38,30 @@ Think one step further: other people could read this password for a while. So in
 **In a real job:** search for passwords in files on purpose, before somebody else does. Bigger companies keep them in a safe for programs, a secrets manager.
 
 **On the exam:** `600` means that the owner reads and writes, and nobody else does anything. `644` lets everybody read. Read is 4, write is 2, and run is 1. Add them up for each group of three.
+
+## Ways
+
+### The website owns its file
+
+The simplest repair.
+
+- On **server**, give the file to the website: `chown shop /etc/shop.conf`
+- Nobody else may read it: `chmod 600 /etc/shop.conf`
+- Look for copies: `find / -name '*shop.conf*' 2>/dev/null`
+- Delete the copy, with its full name in place of FILE: `rm FILE`
+
+### The website may only read it
+
+Better in a real job. A website that is hacked can't change its own settings, because the file stays with `root`.
+
+- On **server**, let the group `shop` read it, and nobody else: `chown root:shop /etc/shop.conf && chmod 640 /etc/shop.conf`
+- Look for copies: `find / -name '*shop.conf*' 2>/dev/null`
+- Delete the copy, with its full name in place of FILE: `rm FILE`
+
+### Search for the password itself
+
+When a copy may have a very different name. This looks inside the files.
+
+- On **server**, list every file that has this password: `grep -rlF "$(grep '^password' /etc/shop.conf)" /etc /home /opt /srv /tmp /var 2>/dev/null`
+- Delete the copy, with its full name in place of FILE: `rm FILE`
+- Protect the real one: `chown shop /etc/shop.conf && chmod 600 /etc/shop.conf`

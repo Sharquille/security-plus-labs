@@ -2,6 +2,7 @@
 
 sections: 6.3, 7.3
 objectives: 4.5 IDS/IPS; 4.4 Alert tuning
+recording: sensor shop.pcap
 new exam: 4.1, 4.4
 
 ## Complaint
@@ -9,6 +10,8 @@ new exam: 4.1, 4.4
 "Our new alarm for the website goes off all night. It's always our own `monitor`, which only asks if the shop is awake. Everybody ignores the alarm now. Can you just switch it off for that address, or completely?"
 
 ## Your job
+
+The recording also opens in Wireshark, if you have it on your own computer. In a second window, type: `./lab.sh wireshark`
 
 1. Go to the sensor, in this window. The line will then start with `sensor:~#`: `./lab.sh shell sensor`
 2. Play last night's recording through the alarm. 10.6.0.30 is `monitor`, and 10.6.0.40 is a visitor: `try-rule`
@@ -33,3 +36,33 @@ Leaving out one address would have been quicker, and worse. If somebody takes ov
 **In a real job:** after each change, play an old attack through the rule, as you did here. A rule that is quiet because it is broken looks just like a rule that works.
 
 **On the exam:** an alarm without an attack is a **false positive**. An attack without an alarm is a false negative. The attack you saw is **directory traversal**. An IDS only warns, and an IPS also stops the traffic.
+
+## Ways
+
+### Look, then write
+
+When you don't know the attack yet.
+
+- On **sensor**, see what was asked: `tcpdump -n -q -A -r shop.pcap | grep -o 'GET [^ ]*' | sort | uniq -c`
+- Change the word after `content:` into `../`: `nano shop.rules`
+- Try it: `try-rule`
+
+### Without an editor
+
+When several sensors have the same rule.
+
+- On **sensor**, put the other word in, and try it: `sed -i 's#content:"/files"#content:"../"#' shop.rules && try-rule`
+
+### Look in Wireshark first
+
+When you want to see whole requests, with everything that the visitor sent.
+
+- On your own computer, open the recording: `./lab.sh wireshark`
+- Type this in the filter bar on top, and press Enter. If only the attack is left, these are the right characters for the rule too: `http.request.uri contains "../"`
+- On **sensor**, put them in the rule, and try it: `sed -i 's#content:"/files"#content:"../"#' shop.rules && try-rule`
+
+### Also find the attack in disguise
+
+In a real job. A web address can have `%2f` in place of `/`, and then the simple rule sees nothing.
+
+- On **sensor**, use a pattern that fits both, and try it: `sed -i 's#content:"/files"#pcre:"/\\.\\.(\\/|%2f)/i"#' shop.rules && try-rule`

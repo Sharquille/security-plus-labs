@@ -39,3 +39,24 @@ You did what a certificate authority and its customer do every day: a private ke
 **In a real job:** a certificate can be new, valid and signed, and still be wrong. Check four things: name, dates, issuer, and whether it was revoked.
 
 **On the exam:** today's browsers check the **subject alternative name (SAN)**, and no longer the common name (CN).
+
+## Ways
+
+### Every machine does its own part
+
+When different people manage the shop and the authority. Each one only does their own work.
+
+- On **client**, read the certificate: `openssl s_client -connect shop:443 </dev/null 2>/dev/null | openssl x509 -noout -subject -issuer -dates -ext subjectAltName`
+- On **shop**, make the request, with the right name: `openssl req -new -key /etc/nginx/shop.key -subj "/O=Lab/CN=shop" -addext "subjectAltName=DNS:shop" -out shop.csr`
+- Send it: `scp shop.csr ca:`
+- On **ca**, sign it: `openssl ca -config ca.cnf -in shop.csr -out shop.crt`
+- Send it back: `scp shop.crt shop:/etc/nginx/shop.crt`
+- On **shop**, load it: `nginx -s reload`
+
+### Everything from the authority
+
+When you manage both. You stay on one machine, and the private key never leaves the shop.
+
+- On **ca**, let the shop make a request, and save it here: `ssh shop 'openssl req -new -key /etc/nginx/shop.key -subj "/O=Lab/CN=shop" -addext "subjectAltName=DNS:shop"' > shop.csr`
+- See what you are going to sign, because `-batch` in the next line asks nothing: `openssl req -in shop.csr -noout -text | grep DNS`
+- Sign it, send it, and load it: `openssl ca -batch -config ca.cnf -in shop.csr -out shop.crt && scp shop.crt shop:/etc/nginx/shop.crt && ssh shop nginx -s reload`

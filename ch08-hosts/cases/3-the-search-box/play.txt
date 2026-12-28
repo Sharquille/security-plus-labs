@@ -15,3 +15,10 @@ nano nano /srv/shop/shop.py | /srv/shop/shop.py
 > exit
 > ./lab.sh check
 < Solved
+way Search the whole program first
+window server
+> grep -nE 'execute\(.*" *\+' /srv/shop/shop.py
+< \A(?P<NUMBER>\d+):.*products.*\n[^\n]*\Z
+nano nano +{NUMBER} /srv/shop/shop.py | /srv/shop/shop.py
+= return.*FROM products => return db.execute("SELECT name, price FROM products WHERE name LIKE ?", ("%" + words + "%",)).fetchall()
+> restart-shop

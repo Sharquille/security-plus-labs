@@ -9,3 +9,4 @@ screen less signin.log
 > exit
 > ./lab.sh check {NAME}
 < Solved
+find (\A| )(?P<NAME>[a-z]+) from 203\.

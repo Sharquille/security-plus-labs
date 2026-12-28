@@ -35,3 +35,29 @@ Her files are still there, and still belong to her account. That is the reason t
 **In a real job:** a leaver has more than one door: keys, phone, VPN, cloud services, shared passwords. Good companies have one list for it, start it on the last day, and end open sessions too.
 
 **On the exam:** "left the company, but keep the data" means **disable** the account. The whole process is **deprovisioning**. A contractor whose last day you already know gets an end date on the first day.
+
+## Ways
+
+### Look, then close
+
+When you want to know how she still got in.
+
+- On **server**, see which keys open her account: `cat /home/mia/.ssh/authorized_keys`
+- See if the account has an end date: `chage -l mia`
+- Lock the password, and end the account: `usermod --lock --expiredate 1 mia`
+
+### Only an end date
+
+When somebody comes back later, for example after a long leave. The password and the key stay as they are, but neither works.
+
+- On **server**, end the account on day 1, which is 2 January 1970: `chage -E 1 mia`
+- See the result: `chage -l mia`
+- Later, `-1` in place of `1` opens the account again.
+
+### Also look who is signed in now
+
+On somebody's last day. An end date stops new sign-ins, but not one that is open already.
+
+- On **server**, lock the password, and end the account: `usermod --lock --expiredate 1 mia`
+- See if anything of hers still runs: `ps -o user,pid,args | grep '^mia'`
+- If nothing appears, she isn't signed in. Otherwise, end those programs by their number, with `kill`.

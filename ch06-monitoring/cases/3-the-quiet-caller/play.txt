@@ -11,3 +11,5 @@ screen less flows.csv
 work ADDRESS = echo {FROM}
 > ./lab.sh check {ADDRESS}
 < Solved
+find \A(?P<ADDRESS>10\.6\.0\.\d+)$
+find \A\s*\d+ (?P<ADDRESS>10\.6\.0\.\d+) to \S+, every 300 seconds

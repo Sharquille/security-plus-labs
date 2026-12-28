@@ -33,3 +33,26 @@ So the order is: narrow rules first, wide rules below them, and at the bottom "e
 **In a real job:** test a block from the blocked side, as you did with `curl`. And know that an attacker can change address in a minute, so a block wins time, no more.
 
 **On the exam:** "a rule was added but has no effect" is nearly always about **order**. The list itself is an access control list (ACL). Each line is one entry.
+
+## Ways
+
+### By number
+
+When you look at the rules first, and change them by hand.
+
+- On **fw**, see the order: `iptables -L FORWARD -n --line-numbers`
+- Put the block on top: `iptables -I FORWARD 1 -s 10.5.1.66 -j DROP`
+- Delete the old one, with its number in place of NUMBER: `iptables -D FORWARD NUMBER`
+
+### By the rule itself
+
+In a script. A number changes when somebody adds a rule, but the rule stays the same.
+
+- On **fw**, take the old one away, and put it on top: `iptables -D FORWARD -s 10.5.1.66 -j DROP; iptables -I FORWARD 1 -s 10.5.1.66 -j DROP`
+
+### Before all other work
+
+During a flood of traffic. The table `raw` comes first, so the firewall spends almost no time on these packets. It also protects the firewall itself.
+
+- On **fw**, throw them away as they come in: `iptables -t raw -I PREROUTING -s 10.5.1.66 -j DROP`
+- See how many were stopped, in the column `pkts`: `iptables -t raw -L PREROUTING -n -v`

@@ -12,3 +12,15 @@ nano nano check.sh | check.sh
 > ./lab.sh check
 < Solved
 known ssh $server cat FILE
+way See what is different, then repair all
+window admin
+nano nano check.sh | check.sh
+= # compare here => ssh $server cat /etc/nginx/nginx.conf | cmp -s - baseline/nginx.conf || echo $server
+> for server in $(./check.sh); do echo "$server:"; ssh $server cat /etc/nginx/nginx.conf | diff baseline/nginx.conf -; done
+< ^web[123]:[\s\S]*server_tokens
+> for server in $(./check.sh); do scp baseline/nginx.conf $server:/etc/nginx/nginx.conf && ssh $server nginx -s reload; done
+way Compare fingerprints
+window admin
+nano nano check.sh | check.sh
+= # compare here => [ "$(ssh $server 'sha256sum < /etc/nginx/nginx.conf')" = "$(sha256sum < baseline/nginx.conf)" ] || echo $server
+> for server in $(./check.sh); do scp baseline/nginx.conf $server:/etc/nginx/nginx.conf && ssh $server nginx -s reload; done

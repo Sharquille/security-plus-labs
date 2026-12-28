@@ -36,3 +36,22 @@ You needed the list of **real** senders first. Without the newsletter company, t
 **In a real job:** start with `p=none` and read the reports for some weeks. They show who sends in your name. Then go to `quarantine`, and then to `reject`.
 
 **On the exam:** **SPF** lists the addresses that may send. **DKIM** signs the mail. **DMARC** says what to do when they fail: none, quarantine or reject. All three need records in DNS. None of them helps against a lookalike domain.
+
+## Ways
+
+### With the editor
+
+When you want to see all records together.
+
+- On **dns**, open the records: `nano /etc/dnsmasq.conf`
+- The new SPF line: `txt-record=cornershop.example,"v=spf1 ip4:198.51.100.25 ip4:198.51.100.80 -all"`
+- In the DMARC line, `p=none` becomes `p=reject`.
+- Load them: `restart-dns`
+
+### Look from outside, then change two words
+
+When you check a company that you don't know. Everybody may ask for these records, so you don't have to sign in anywhere.
+
+- On **partner**, ask for both rules: `dig +short TXT cornershop.example; dig +short TXT _dmarc.cornershop.example`
+- On **dns**, add the newsletter's address, make both rules strict, and load them: `sed -i 's/ +all/ ip4:198.51.100.80 -all/; s/p=none/p=reject/' /etc/dnsmasq.conf && restart-dns`
+- On **partner**, judge the mails again: `judge mail/*.eml`

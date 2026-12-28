@@ -34,3 +34,21 @@ Very old phones can't reach the shop now. Somebody has to decide that on purpose
 **In a real job:** a finding is closed when the second scan is clean, not when somebody says so. Keep both scans: together they are the evidence.
 
 **On the exam:** find, rank, repair, **rescan**, report. When a repair isn't possible, you need an **exception** with an end date, and a **compensating control**, such as a separate network.
+
+## Ways
+
+### On the shop itself
+
+For one server. You see the other settings around it.
+
+- On **shop**, open the settings: `nano /etc/nginx/nginx.conf`
+- Take `TLSv1` and `TLSv1.1` out of the line with `ssl_protocols`.
+- Check them, and load them: `nginx -t && nginx -s reload`
+
+### From where you scan
+
+When ten web servers have the same fault. You repair and scan from one place.
+
+- On **scanner**, see the line: `ssh shop grep -n ssl_protocols /etc/nginx/nginx.conf`
+- Take the two old versions out, check, and load: `ssh shop "sed -i 's/TLSv1 TLSv1.1 //' /etc/nginx/nginx.conf && nginx -t && nginx -s reload"`
+- Scan again: `nmap --script ssl-enum-ciphers -p 443 shop`

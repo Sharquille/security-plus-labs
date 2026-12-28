@@ -2,6 +2,7 @@
 
 sections: 3.1, 3.4
 objectives: 1.4 Encryption; 1.4 Transport/communication
+recording: client wire.pcap
 new exam: 1.3, 2.5
 
 ## Complaint
@@ -9,6 +10,8 @@ new exam: 1.3, 2.5
 Two people signed in to the shop, one after the other. A third person recorded everything that went over the network. The shop's owner asks: "They only saw scrambled data, right?"
 
 ## Your job
+
+The recording also opens in Wireshark, if you have it on your own computer. In a second window, type: `./lab.sh wireshark`
 
 1. Go to the client, in this window. The line will then start with `client:~#`: `./lab.sh shell client`
 2. The recording is `wire.pcap`. Read what was sent. The arrow keys move, and `q` leaves: `tcpdump -A -r wire.pcap | less`
@@ -27,3 +30,31 @@ Both people sent the same kind of message. Only the one on port 443 was protecte
 **In a real job:** a scan report says "sign-in page over HTTP". Now you can show why that matters, in one command.
 
 **On the exam:** "protect data while it moves" points to TLS or a VPN. Full-disk encryption protects data at rest, so it is the wrong answer there.
+
+## Ways
+
+### Look through everything
+
+When you don't know yet what you are looking for.
+
+- On **client**, read it page by page. `/password` jumps to the first match, and `q` leaves: `tcpdump -A -r wire.pcap | less`
+
+### Only what isn't encrypted
+
+When you know that port 80 is HTTP, and that HTTP hides nothing.
+
+- On **client**, leave out all other ports: `tcpdump -A -r wire.pcap port 80`
+
+### Search for the password
+
+For a long recording, or when you don't know which port was used.
+
+- On **client**, show only this piece of each line, from all traffic: `tcpdump -A -r wire.pcap 2>/dev/null | grep -o 'password=.*'`
+
+### In Wireshark
+
+When you want to click through it, or show it to somebody.
+
+- On your own computer, open the recording: `./lab.sh wireshark`
+- Type this in the filter bar on top, and press Enter. Only forms that were sent without encryption are left: `http.request.method == "POST"`
+- Click that line. Then open `HTML Form URL Encoded` in the part below it.

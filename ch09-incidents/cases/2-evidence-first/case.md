@@ -41,3 +41,25 @@ The fingerprint proves that the file the police get is the one you copied. The l
 **In a real job:** containing the attack and saving the evidence pull in different directions. Often the answer is to take the machine off the network, but leave it **on**.
 
 **On the exam:** "who held the drive between Tuesday and Thursday?" is the **chain of custody**. Work on a copy, never on the original. A notice from a lawyer to keep everything is a **legal hold**.
+
+## Ways
+
+### Copy, compare, end
+
+The way to learn it. You see every step.
+
+- On **server**, find the number of the program: `netstat -tlnp`
+- Copy it while it runs, with the number in place of PID: `cp /proc/PID/exe /root/program.bin`
+- Make its fingerprint: `sha256sum program.bin`
+- Send it: `scp program.bin analyst:evidence/`
+- On **analyst**, write down the fingerprint and the time, and add your name: `sha256sum evidence/program.bin > evidence/custody.txt; date >> evidence/custody.txt; nano evidence/custody.txt`
+- On **server**, end it: `kill PID`
+
+### Write nothing on the server
+
+Better in a real case. The server's disk is evidence too, and every new file can overwrite something that was deleted.
+
+- On **server**, send the program straight to the analyst, without a copy here: `ssh analyst 'cat > evidence/program.bin' < /proc/$(pgrep updater)/exe`
+- Make its fingerprint on this side: `sha256sum < /proc/$(pgrep updater)/exe`
+- Make it on the other side too, and write down when and who, with your name in place of YOURNAME: `ssh analyst 'cd evidence && sha256sum program.bin > custody.txt && echo "Collected by YOURNAME, $(date)" >> custody.txt && cat custody.txt'`
+- If both fingerprints are the same, end the program: `pkill updater`
