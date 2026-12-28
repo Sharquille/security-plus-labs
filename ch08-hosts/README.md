@@ -17,7 +17,7 @@ That lists the cases and the few commands there are. Add `case 1` to start the f
 | 3. The search box that says too much | SQL injection, and its repair | 8.8, 8.9 |
 | 4. Somebody else's order | Checking who may see what | 8.8 |
 
-Wireless networks (8.4 to 8.6) have no case, because they need a radio.
+Wireless networks (8.4 to 8.6) are in [this chapter's lab on Wi-Fi](../ch08-wifi/README.md).
 
 Add `read` instead of `case 1` for a short text about what the next version of the exam adds to this chapter. It isn't on your exam.
 

@@ -11,14 +11,14 @@ new exam: 4.1, 4.5
 ## Your job
 
 1. Go to Ana's laptop, in this window. The line will then start with `laptop:~#`: `./lab.sh shell laptop`
-2. Give the server the **public** half of Ana's key pair, which is in the folder `keys`. It asks for Ana's password one last time. The screen stays empty while you type it. You can ignore the lines with `expr`: `ssh-copy-id -i keys/ana.pub ana@server`
-3. Make sure that Ana now gets in without a password. `-i` says which key to use, and `exit` brings you back: `ssh -i keys/ana ana@server`
-4. Go to the server as administrator. Stay signed in there until you know that the later tasks work: `ssh server`
-5. The program that lets people in is `sshd`. See what it allows now: `sshd -T | grep -i -E 'password|interactive'`
-6. Make it refuse passwords from everybody, in a file of its own. That takes two lines, because there are two ways to ask for a password. The first: `PasswordAuthentication no`. The second: `KbdInteractiveAuthentication no`. Ctrl+O and Enter saves, and Ctrl+X leaves: `nano /etc/ssh/sshd_config.d/keys-only.conf`
-7. Check your settings for mistakes, then let the server read them: `sshd -t && pkill -HUP -o sshd`
+2. Give the server the **public** half of Ana's key pair, `keys/ana.pub`. `ssh-copy-id` does it, with the key after `-i`, and then `ana@server`. It asks for Ana's password one last time. The screen stays empty while you type it. You can ignore the lines with `expr`: `ssh-copy-id -i keys/ana.pub ana@server`
+3. Make sure that Ana now gets in without a password. Sign in with `ssh`, as `ana@server`. `-i` says which key to use, here her private half, `keys/ana`. `exit` brings you back: `ssh -i keys/ana ana@server`
+4. Go to the machine `server` with `ssh`, as administrator. Stay signed in there until you know that the later tasks work: `ssh server`
+5. The program that lets people in is `sshd`. With `-T` it shows all its settings. Send them to `grep`, and look for `password` and `interactive`. `-i` ignores capitals, and `-E` lets you look for two words, with a `|` between them: `sshd -T | grep -i -E 'password|interactive'`
+6. Make it refuse passwords from everybody, in a file of its own, `/etc/ssh/sshd_config.d/keys-only.conf`. Open it with `nano`. It needs two lines, because there are two ways to ask for a password. The first: `PasswordAuthentication no`. The second: `KbdInteractiveAuthentication no`. Ctrl+O and Enter saves, and Ctrl+X leaves: `nano /etc/ssh/sshd_config.d/keys-only.conf`
+7. Check your settings for mistakes with `sshd -t`, and then let the server read them. `pkill -HUP` sends that message to a program, and `-o` picks the oldest `sshd`, so your own session stays. `&&` between the two means "only if that went well": `sshd -t && pkill -HUP -o sshd`
 8. Open a **second** Terminal window, and go to Ana's laptop there: `./lab.sh shell laptop`
-9. See if Ana can still sign in with her key. If not, repair it in the first window: `ssh -i keys/ana ana@server`
+9. See if Ana can still sign in with her key, as in task 3. If not, repair it in the first window: `ssh -i keys/ana ana@server`
 10. Type `exit` in both windows, until your own computer's name is back. Then see if it worked: `./lab.sh check`
 
 ## Hints

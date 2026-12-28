@@ -11,14 +11,14 @@ new exam: 2.5, 4.1
 ## Your job
 
 1. Go to a visitor's computer, in this window. The line will then start with `visitor:~#`: `./lab.sh shell visitor`
-2. Search for tea, as a customer would: `curl -G http://server/search --data-urlencode "q=tea"`
-3. Now search for this, as an attacker would: `curl -G http://server/search --data-urlencode "q=x' UNION SELECT name, card FROM customers --"`
-4. Go to the server: `ssh server`
-5. Find the mistake in the website's program. Look at the function `search`: it glues the visitor's words into the middle of a command for the database: `nano /srv/shop/shop.py`
-6. In `search`, replace the line that starts with `return` by this one, with the same four spaces in front. The `?` keeps the command and the visitor's words **apart**. Ctrl+O and Enter saves, and Ctrl+X leaves: `return db.execute("SELECT name, price FROM products WHERE name LIKE ?", ("%" + words + "%",)).fetchall()`
+2. Search the shop, `http://server/search`, for tea, as a customer would. `curl` gets a page. `-G` with `--data-urlencode` puts your search in the address, as `q=tea`: `curl -G http://server/search --data-urlencode "q=tea"`
+3. Now search with the same `curl` as an attacker would, for something that isn't a word but a piece of a database command. It closes the shop's own quotation mark, and adds a second question: `UNION SELECT` with the names and cards of the customers: `curl -G http://server/search --data-urlencode "q=x' UNION SELECT name, card FROM customers --"`
+4. Go to the machine `server` with `ssh`: `ssh server`
+5. Find the mistake in the website's program, `/srv/shop/shop.py`. Open it with `nano`, and look at the function `search`: it glues the visitor's words into the middle of a command for the database: `nano /srv/shop/shop.py`
+6. In `search`, replace the line that starts with `return`, with the same four spaces in front. Put a `?` in the command where the visitor's words go, and give the words after it, separately. That keeps the command and the words **apart**. Ctrl+O and Enter saves, and Ctrl+X leaves: `return db.execute("SELECT name, price FROM products WHERE name LIKE ?", ("%" + words + "%",)).fetchall()`
 7. Start the website again: `restart-shop`
-8. Type `exit` once, and try the attack again. No card may appear: `curl -G http://server/search --data-urlencode "q=x' UNION SELECT name, card FROM customers --"`
-9. Customers must still find their tea: `curl -G http://server/search --data-urlencode "q=tea"`
+8. Type `exit` once, and try the attack again, as in task 3. No card may appear: `curl -G http://server/search --data-urlencode "q=x' UNION SELECT name, card FROM customers --"`
+9. Customers must still find their tea. Search for it, as in task 2: `curl -G http://server/search --data-urlencode "q=tea"`
 10. Type `exit` until your own computer's name is back. Then see if it worked: `./lab.sh check`
 
 ## Hints

@@ -11,12 +11,12 @@ new exam: 3.4, 4.7
 ## Your job
 
 1. Go to the server, in this window. The line will then start with `server:~#`: `./lab.sh shell server`
-2. Look at the damage, and at the backups: `ls -l /srv/shop /backup`
-3. The attacker left a key behind, to come back later. Remove only that one from the list of trusted keys. Ctrl+K deletes a line, Ctrl+O and Enter saves, and Ctrl+X leaves: `nano /root/.ssh/authorized_keys`
-4. Find the **newest backup that is still good**. See what is in each one, starting with the newest, 2026-12-26, in place of DATE: `tar -tzf /backup/DATE.tar.gz`
-5. Remove the locked files and the note, on the server: `rm /srv/shop/*`
-6. Put the good files back, with the good date in place of DATE. `-x` unpacks, and `-C` says where: `tar -xzf /backup/DATE.tar.gz -C /srv/shop`
-7. See if the orders can be read again: `tail /srv/shop/orders.csv`
+2. Look at the damage in `/srv/shop`, and at the backups in `/backup`, with `ls -l`: `ls -l /srv/shop /backup`
+3. The attacker left a key behind, to come back later. Remove only that one from the list of trusted keys, `/root/.ssh/authorized_keys`. Open it with `nano`. Ctrl+K deletes a line, Ctrl+O and Enter saves, and Ctrl+X leaves: `nano /root/.ssh/authorized_keys`
+4. Find the **newest backup that is still good**. `tar -tzf` shows what is in one without unpacking it. See each one in `/backup`, starting with the newest, `2026-12-26.tar.gz`. Then use the date of the one before, in place of DATE: `tar -tzf /backup/DATE.tar.gz`
+5. Remove the locked files and the note from `/srv/shop`, on the server. `rm` does it, and `*` means everything in that folder: `rm /srv/shop/*`
+6. Put the good files back, with the good date in place of DATE. `tar -xzf` unpacks a backup, and `-C` says where: `/srv/shop`: `tar -xzf /backup/DATE.tar.gz -C /srv/shop`
+7. See if the orders can be read again. `tail` shows the end of a file, here `/srv/shop/orders.csv`: `tail /srv/shop/orders.csv`
 8. Type `exit` until your own computer's name is back. Then see if it worked: `./lab.sh check`
 
 ## Hints

@@ -16,9 +16,9 @@ Every computer sends its internet traffic to the gateway, here 10.6.0.1. To find
 The recording also opens in Wireshark, if you have it on your own computer. In a second window, type: `./lab.sh wireshark`
 
 1. Go to the sensor, in this window. The line will then start with `sensor:~#`: `./lab.sh shell sensor`
-2. Read the recording of those questions and answers. The arrow keys move, and `q` leaves: `tcpdump -n -e -r arp.pcap | less`
-3. Which machines say that they are 10.6.0.1? There should be only one. Answers have the words `is-at`, and `grep` shows only the lines with certain words: `tcpdump -n -r arp.pcap | grep '10.6.0.1 is-at'`
-4. Two different MAC addresses follow `is-at`. Count them: `tcpdump -n -r arp.pcap | grep '10.6.0.1 is-at' | grep -o 'is-at [0-9a-f:]*' | sort | uniq -c`
+2. Read the recording of those questions and answers, `arp.pcap`. `tcpdump` reads it with `-r`, `-n` shows plain numbers, and `-e` adds the MAC addresses. Send it to `less` with a `|`: the arrow keys move, and `q` leaves: `tcpdump -n -e -r arp.pcap | less`
+3. Which machines say that they are 10.6.0.1? There should be only one. Answers have the words `is-at`, so send what `tcpdump` shows to `grep`, and look for `10.6.0.1 is-at`: `tcpdump -n -r arp.pcap | grep '10.6.0.1 is-at'`
+4. Two different MAC addresses follow `is-at`. Count them. `grep -o` keeps only the piece that fits, here `is-at` and the address after it. Then `sort` puts the same ones together, and `uniq -c` counts them: `tcpdump -n -r arp.pcap | grep '10.6.0.1 is-at' | grep -o 'is-at [0-9a-f:]*' | sort | uniq -c`
 5. Type `exit`, so you are back on your own computer. Then give the MAC address that doesn't belong there, in place of MAC: `./lab.sh check MAC`
 
 ## Hints

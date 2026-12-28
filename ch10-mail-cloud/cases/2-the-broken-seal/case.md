@@ -13,13 +13,13 @@ new exam: 1.3, 4.1
 Forwarded mail comes from another address, so SPF fails. Then only the signature, DKIM, can save it.
 
 1. Go to the partner's computer, in this window. The line will then start with `partner:~#`: `./lab.sh shell partner`
-2. See what happens to each mail. One is from last week, one from today, and one is a fake: `judge mail/*.eml`
-3. Every signature says which key made it. Ask the DNS server for the key called `june`: `dig +short TXT june._domainkey.cornershop.example`
-4. The new key is called `december`. Ask for that one too, and compare the answers: `dig +short TXT december._domainkey.cornershop.example`
-5. Go to the DNS server: `ssh dns`
-6. Publish the key that is missing. It is long, so don't type it. This adds a line like the one for `june` to the server's records, with the new name and the new key: `echo "txt-record=december._domainkey.cornershop.example,\"v=DKIM1; k=rsa; p=$(cat december.pub)\"" >> /etc/dnsmasq.conf`
+2. See what happens to each mail in the folder `mail`. One is from last week, one from today, and one is a fake. The lab's program `judge` tells you, for the mails that you name. `mail/*.eml` means all of them: `judge mail/*.eml`
+3. Every signature says which key made it. Ask the DNS server for the key called `june`. `dig` asks, `+short` keeps the answer short, and `TXT` is the kind of record. The name is `june._domainkey.cornershop.example`: `dig +short TXT june._domainkey.cornershop.example`
+4. The new key is called `december`. Ask for that one too, in the same way, and compare the answers: `dig +short TXT december._domainkey.cornershop.example`
+5. Go to the DNS server, the machine `dns`, with `ssh`: `ssh dns`
+6. Publish the key that is missing. It is long, so don't type it: `echo` can add the line to `/etc/dnsmasq.conf` with a `>>`, and `$(cat december.pub)` puts the key in it. The line looks like the one for `june`, with the new name and the new key: `echo "txt-record=december._domainkey.cornershop.example,\"v=DKIM1; k=rsa; p=$(cat december.pub)\"" >> /etc/dnsmasq.conf`
 7. Load it: `restart-dns`
-8. Type `exit` once, so you are back at the partner's computer, and judge the mails again. Only the fake may be refused: `judge mail/*.eml`
+8. Type `exit` once, so you are back at the partner's computer, and judge the mails again, as in task 2. Only the fake may be refused: `judge mail/*.eml`
 9. Type `exit` until your own computer's name is back. Then see if it worked: `./lab.sh check`
 
 ## Hints

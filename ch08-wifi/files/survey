@@ -1,0 +1,12 @@
+#!/bin/sh
+# Lists the networks in reach, strongest first, like a Wi-Fi analyzer.
+of() { sed -n "s/^$1=//p" "/tmp/$ap"; }
+{
+	for ap in ap twin; do
+		ssh "$ap" 'cat /run/signal /run/wifi.conf 2>/dev/null' >"/tmp/$ap" && [ -s "/tmp/$ap" ] || continue
+		case $(of wpa_key_mgmt) in SAE) kind=WPA3-Personal ;; WPA-PSK) kind=WPA2-Personal ;; *SHA256) kind=WPA3-Enterprise ;; *) kind=WPA2-Enterprise ;; esac
+		echo "$(head -1 "/tmp/$ap") $(of bssid) $(of channel) $kind $(of ssid)"
+	done
+	echo "-74 02:55:10:00:00:01 1 WPA2-Personal Bakery"
+	echo "-81 02:77:42:00:00:01 11 Open StationHotspot"
+} | sort -rn | awk 'BEGIN { print "BSSID              CHANNEL  SIGNAL   SECURITY         NAME" } { printf "%s  %-7s  %s dBm  %-15s  %s\n", $2, $3, $1, $4, $5 }'

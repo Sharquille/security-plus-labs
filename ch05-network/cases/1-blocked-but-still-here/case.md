@@ -11,12 +11,12 @@ new exam: 4.1
 ## Your job
 
 1. Go to the attacker's machine, in this window. The line will then start with `attacker:~#`: `./lab.sh shell attacker`
-2. See that the website still answers them: `curl -m 3 http://web`
+2. See that the website, `http://web`, still answers them. `curl` gets a page, and `-m 3` gives up after three seconds: `curl -m 3 http://web`
 3. Type `exit`, and go to the firewall. The line will then start with `fw:~#`: `./lab.sh shell fw`
-4. Read the rules for traffic that passes through. A firewall reads them from top to bottom, and **stops at the first one that fits**. Find the one that the attacker meets first: `iptables -L FORWARD -n --line-numbers`
-5. Put the block on top, so it comes first. `-I` means insert, and `1` is the place. Use the attacker's address in place of ADDRESS: `iptables -I FORWARD 1 -s ADDRESS -j DROP`
-6. Look again at the numbers. The old block is still at the bottom, and does nothing: `iptables -L FORWARD -n --line-numbers`
-7. Delete that one, with its number in place of NUMBER: `iptables -D FORWARD NUMBER`
+4. Read the rules for traffic that passes through, the list `FORWARD`. `iptables` shows it with `-L`. Add `-n` for plain numbers, and `--line-numbers` for a number in front of each rule. A firewall reads them from top to bottom, and **stops at the first one that fits**. Find the one that the attacker meets first: `iptables -L FORWARD -n --line-numbers`
+5. Put the block on top, so it comes first. `iptables -I` means insert. Then come the list, `FORWARD`, and the place, 1. `-s` is where the traffic comes from, with the attacker's address in place of ADDRESS, and `-j DROP` throws it away: `iptables -I FORWARD 1 -s ADDRESS -j DROP`
+6. Look again at the rules with their numbers, as in task 4. The old block is still at the bottom, and does nothing: `iptables -L FORWARD -n --line-numbers`
+7. Delete that one. `iptables -D` wants the list, `FORWARD`, and the rule's number, in place of NUMBER: `iptables -D FORWARD NUMBER`
 8. Type `exit`. Then see if it worked: `./lab.sh check`
 
 ## Hints

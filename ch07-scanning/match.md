@@ -1,0 +1,25 @@
+# Words that look alike
+
+- **Vulnerability scan**: looks for known weaknesses, but doesn't use them
+- **Penetration test**: really tries to get in, with permission
+- **Credentialed scan**: signs in first, so it sees more, such as missing updates
+- **Non-credentialed scan**: sees what a stranger on the network would see
+- **CVE**: the name of one known weakness, the same everywhere in the world
+- **CVSS**: a number from 0 to 10 for how bad a weakness can be
+- **Zero-day**: a weakness that has no update yet, because the maker didn't know it
+- **Known environment**: the testers get all drawings and passwords beforehand
+- **Unknown environment**: the testers only get the name of the company
+- **Partially known environment**: the testers get some information, such as a normal account
+- **Passive reconnaissance**: collecting what is public, without touching the target
+- **Active reconnaissance**: asking the target's own machines, so they can notice it
+- **Bug bounty**: a reward for outsiders who report a weakness
+- **Rules of engagement**: say what the testers may do, when, and to what
+- **Compensating control**: another protection, for when you can't repair the weakness itself
+- **Rescanning**: proves that a repair worked
+- **Dark web monitoring**: looks if your company's passwords are for sale
+- **SIEM**: brings the logs of all systems together, and finds what belongs together
+- **SOAR**: does the first steps after an alarm by itself
+- **NetFlow**: shows who talked to whom and how much, but not what they said
+- **Packet capture**: keeps everything that went over the network, with its content
+- **SNMP trap**: a message that a switch or printer sends when something is wrong
+- **Syslog**: the common way to send log lines to one place

@@ -1,0 +1,28 @@
+# Words that look alike
+
+- **SQL injection**: a visitor's words become part of a command for the database
+- **Cross-site scripting**: a visitor's words become a script that runs in another visitor's browser
+- **Cross-site request forgery**: a page makes your browser do something on another site where you are signed in
+- **Buffer overflow**: more data than fits in the memory runs over what is next to it
+- **Race condition**: two things happen at the same time, and the check is old when it is used
+- **Privilege escalation**: an account gets more rights than it was given
+- **Input validation**: refuses what doesn't look as it should, before the program uses it
+- **Static code analysis**: reads the program's text for mistakes, without running it
+- **Fuzzing**: sends random input to a running program, to see if it breaks
+- **Sandboxing**: runs a program in a closed space, where it can't harm the rest
+- **Code signing**: proves who made a program and that nobody changed it
+- **WPA3-Personal**: one password for everybody on the Wi-Fi, with SAE
+- **WPA3-Enterprise**: a login for each person on the Wi-Fi, with 802.1X
+- **WEP**: the oldest Wi-Fi protection, which can be broken in minutes
+- **WPS**: joins a device with a button or eight digits, which can be guessed
+- **Captive portal**: a page where hotel guests accept the terms before they get internet
+- **Evil twin**: a false access point with the same name as the real one
+- **Rogue access point**: put on the company's network by somebody without permission
+- **Deauthentication**: false messages that throw devices off the Wi-Fi
+- **Site survey**: walking through a building to measure the Wi-Fi signal
+- **Heat map**: a drawing of where the signal is strong and where it is weak
+- **EAP-TLS**: a certificate on both sides, and no password
+- **PEAP**: a certificate only on the server, and a password inside the tunnel
+- **RADIUS**: the login server behind the access points
+- **Bluejacking**: sends you unwanted messages over Bluetooth
+- **Bluesnarfing**: steals data from your device over Bluetooth

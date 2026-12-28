@@ -11,14 +11,14 @@ new exam: 4.7, 4.8
 ## Your job
 
 1. Go to the server, in this window. The line will then start with `server:~#`: `./lab.sh shell server`
-2. Find the program's number (PID), but don't end it yet. It listens on port 4444, and the number is in the last column, before the name: `netstat -tlnp`
-3. See which file it is, with your number in place of PID: `ls -l /proc/PID/exe`
-4. Save a copy of the program. Linux still lets you copy it while it runs. Use your number in place of PID: `cp /proc/PID/exe /root/program.bin`
-5. Make its fingerprint, so you can compare it later: `sha256sum program.bin`
-6. Send the copy to the analyst's computer, into the folder `evidence`: `scp program.bin analyst:evidence/`
-7. Go to the analyst's computer: `ssh analyst`
-8. Write down what it is, when you collected it, and who you are. This puts the fingerprint and the date in a file, and opens it, so you can add your name. Ctrl+O and Enter saves, and Ctrl+X leaves: `sha256sum evidence/program.bin > evidence/custody.txt; date >> evidence/custody.txt; nano evidence/custody.txt`
-9. Type `exit` once, so you are back on the server. Only now end the program, with its number in place of PID: `kill PID`
+2. Find the program's number (PID), but don't end it yet. It listens on port 4444. `netstat` shows it with `-tlnp`, and the number is in the last column, before the name: `netstat -tlnp`
+3. See which file it is. Linux keeps that in `/proc`, in a folder with the program's number, under the name `exe`. `ls -l` shows where it points to. Use your number in place of PID: `ls -l /proc/PID/exe`
+4. Save a copy of the program with `cp`, as `/root/program.bin`. Linux still lets you copy that `exe` while it runs. Use your number in place of PID: `cp /proc/PID/exe /root/program.bin`
+5. Make the copy's fingerprint with `sha256sum`, so you can compare it later: `sha256sum program.bin`
+6. Send the copy to the machine `analyst`, into the folder `evidence`, with `scp`. After the machine's name comes a colon, and then the folder: `scp program.bin analyst:evidence/`
+7. Go to the analyst's computer, `analyst`, with `ssh`: `ssh analyst`
+8. Write down what it is, when you collected it, and who you are, in `evidence/custody.txt`. Put the fingerprint in it with `sha256sum` and a `>`, add the time with `date` and a `>>`, and open it in `nano` to add your name. Ctrl+O and Enter saves, and Ctrl+X leaves: `sha256sum evidence/program.bin > evidence/custody.txt; date >> evidence/custody.txt; nano evidence/custody.txt`
+9. Type `exit` once, so you are back on the server. Only now end the program with `kill`, and its number in place of PID: `kill PID`
 10. Type `exit` until your own computer's name is back. Then see if it worked: `./lab.sh check`
 
 If you end the program too early, start the case again.

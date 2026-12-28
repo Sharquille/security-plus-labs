@@ -13,14 +13,14 @@ new exam: 2.5, 4.5
 After you sign in, the browser sends a secret code with every click. Ana's code is `a7f3`, and Ben's is `b2c9`.
 
 1. Go to a visitor's computer, in this window. The line will then start with `visitor:~#`: `./lab.sh shell visitor`
-2. Be Ben, and look at his own order, 1042: `curl -b session=b2c9 "http://server/order?number=1042"`
+2. Be Ben, and look at his own order, 1042. `curl` gets the page `http://server/order?number=1042`. After `-b` comes the cookie that says who you are: Ben's is `session=b2c9`. Put the address between quotation marks: `curl -b session=b2c9 "http://server/order?number=1042"`
 3. Still as Ben, ask for the order before his. Only the number changes: `curl -b session=b2c9 "http://server/order?number=1041"`
-4. Go to the server: `ssh server`
-5. Look at the function `order` in the website's program. It gets the name of who is asking, as `person`, but never uses it. So nobody asks if this person **may** see this order: `nano /srv/shop/shop.py`
-6. Ask the database for an order with this number **and** this person. In `order`, replace the line that starts with `return` by this one, with the same four spaces in front. Ctrl+O and Enter saves, and Ctrl+X leaves: `return db.execute("SELECT number, person, what FROM orders WHERE number = ? AND person = ?", (number, person)).fetchall()`
+4. Go to the machine `server` with `ssh`: `ssh server`
+5. Look at the function `order` in the website's program, `/srv/shop/shop.py`. Open it with `nano`. The function gets the name of who is asking, as `person`, but never uses it. So nobody asks if this person **may** see this order: `nano /srv/shop/shop.py`
+6. Ask the database for an order with this number **and** this person. In `order`, change the line that starts with `return`: add `AND person = ?` to the command, and `person` to the values after it. Keep the four spaces in front. Ctrl+O and Enter saves, and Ctrl+X leaves: `return db.execute("SELECT number, person, what FROM orders WHERE number = ? AND person = ?", (number, person)).fetchall()`
 7. Start the website again: `restart-shop`
-8. Type `exit` once, and be Ben again. He must still see his own order: `curl -b session=b2c9 "http://server/order?number=1042"`
-9. And he must no longer see the other one: `curl -b session=b2c9 "http://server/order?number=1041"`
+8. Type `exit` once, and be Ben again, as in task 2. He must still see his own order, 1042: `curl -b session=b2c9 "http://server/order?number=1042"`
+9. And he must no longer see the other one, 1041. Try it as in task 3: `curl -b session=b2c9 "http://server/order?number=1041"`
 10. Type `exit` until your own computer's name is back. Then see if it worked: `./lab.sh check`
 
 ## Hints

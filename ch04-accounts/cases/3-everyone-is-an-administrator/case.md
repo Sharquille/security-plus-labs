@@ -11,12 +11,12 @@ new exam: 3.2, 4.5
 ## Your job
 
 1. Go to the server, in this window. The line will then start with `server:~#`: `./lab.sh shell server`
-2. See what Ben, from support, may do now. `sudo` lets a person run a command as administrator: `sudo -l -U ben`
-3. The rule of the support team is in a file of its own. `ALL` at the end means every command. Open it: `nano /etc/sudoers.d/support`
-4. Put this line in its place. It allows only one program, as administrator and without a password. The editor warns that the file is read-only, but as administrator you can save it. Ctrl+O and Enter saves, and Ctrl+X leaves: `%support ALL=(root) NOPASSWD: /usr/local/bin/restart-shop`
-5. A mistake in that file stops `sudo` for everybody. `-c` only checks it: `visudo -c`
-6. Support can now start that one program as administrator. So nobody in support may change what it does. See who may write to it: `ls -l /usr/local/bin/restart-shop`
-7. Who can write to it, can put anything in it and run that as administrator. So take that right away from the support team. In place of WHO, type `u` for the owner, `g` for the group, or `o` for everybody else: `chmod WHO-w /usr/local/bin/restart-shop`
+2. See what Ben, from support, may do now. `sudo` lets a person run a command as administrator. `-l` lists what is allowed, and `-U` says for whom: `sudo -l -U ben`
+3. The rule of the support team is in a file of its own, `/etc/sudoers.d/support`. `ALL` at the end means every command. Open it with `nano`: `nano /etc/sudoers.d/support`
+4. Put a better rule in its place, that allows only one program, `/usr/local/bin/restart-shop`, as administrator and without a password. It has the same form as the old one, but ends with the program in place of `ALL`. The editor warns that the file is read-only, but as administrator you can save it. Ctrl+O and Enter saves, and Ctrl+X leaves: `%support ALL=(root) NOPASSWD: /usr/local/bin/restart-shop`
+5. A mistake in that file stops `sudo` for everybody. `visudo` looks for mistakes, and with `-c` it changes nothing: `visudo -c`
+6. Support can now start that one program as administrator. So nobody in support may change what it does. See who may write to it, with `ls -l`: `ls -l /usr/local/bin/restart-shop`
+7. Who can write to it, can put anything in it and run that as administrator. So take that right away from the support team with `chmod`. `-w` takes writing away. In front of it, type who loses it, in place of WHO: `u` for the owner, `g` for the group, or `o` for everybody else: `chmod WHO-w /usr/local/bin/restart-shop`
 8. Type `exit` until your own computer's name is back. Then see if it worked: `./lab.sh check`
 
 ## Hints

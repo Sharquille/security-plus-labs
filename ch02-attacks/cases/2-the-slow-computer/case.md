@@ -12,9 +12,9 @@ new exam: 2.5
 
 1. Go to the pc, in this window. The line will then start with `pc:~#`: `./lab.sh shell pc`
 2. Find the program that keeps the processor busy. The busiest is at the top. Write down the number in front of it (PID), and press `q` to leave: `top`
-3. The friend ended this program too, but it came back. So something starts it again. On Linux, **cron** starts programs at fixed times. Find the line in its list that starts this program: `crontab -l`
-4. Delete that line, and leave the others, because the shop's nightly backup must still run. In nano, go to the line with the arrow keys. Ctrl+K deletes it, Ctrl+O and Enter saves, and Ctrl+X leaves: `EDITOR=nano crontab -e`
-5. Now end the program, with its number from task 2 in place of NUMBER. If the number is gone, look in `top` again: `kill NUMBER`
+3. The friend ended this program too, but it came back. So something starts it again. On Linux, **cron** starts programs at fixed times. `crontab` shows its list with `-l`. Find the line that starts this program: `crontab -l`
+4. Delete that line, and leave the others, because the shop's nightly backup must still run. `crontab` opens its list with `-e`, and `EDITOR=nano` in front of it opens it in nano. There, go to the line with the arrow keys. Ctrl+K deletes it, Ctrl+O and Enter saves, and Ctrl+X leaves: `EDITOR=nano crontab -e`
+5. Now end the program with `kill`, and its number from task 2 in place of NUMBER. If the number is gone, look in `top` again: `kill NUMBER`
 6. Type `exit` until your own computer's name is back. Then see if it worked: `./lab.sh check`
 
 ## Hints

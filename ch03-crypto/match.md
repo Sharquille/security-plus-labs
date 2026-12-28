@@ -1,0 +1,21 @@
+# Words that look alike
+
+- **Symmetric encryption**: the same key locks and unlocks. It is fast, so it is used for large amounts of data
+- **Asymmetric encryption**: what one key of a pair locks, only the other key unlocks
+- **Hashing**: makes a short fingerprint that can't be turned back into the data
+- **Salting**: adds something random to a password before its fingerprint is made
+- **Key stretching**: makes each guess slow, by doing the same calculation thousands of times
+- **Digital signature**: proves who made a file and that nobody changed it
+- **Key exchange**: lets two computers agree on a secret while others listen
+- **Steganography**: hides a message inside a picture or a sound
+- **Tokenization**: replaces a card number by another value that is worthless outside the system
+- **Data masking**: shows only a part, such as the last four digits
+- **Certificate signing request**: what you send to an authority when you need a certificate
+- **Certificate revocation list**: a list of certificates that may no longer be trusted before their end date
+- **OCSP**: asks about one certificate, live, if it is still good
+- **Wildcard certificate**: is good for all names directly under one domain
+- **Self-signed certificate**: is signed by its own maker, so browsers don't trust it
+- **Root of trust**: the authority at the top, which everything below depends on
+- **Key escrow**: a copy of a key is kept by somebody else, for when the owner loses it
+- **TPM**: a chip in one computer that keeps its keys, such as those for disk encryption
+- **HSM**: a separate device that keeps and uses the keys of a whole company

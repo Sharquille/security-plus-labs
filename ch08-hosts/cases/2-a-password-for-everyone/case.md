@@ -11,12 +11,12 @@ new exam: 2.4, 3.2
 ## Your job
 
 1. Go to the server, in this window. The line will then start with `server:~#`: `./lab.sh shell server`
-2. The account `trainee` can do almost nothing. Look through its eyes: `su trainee -c 'cat /etc/shop.conf'`
-3. See the rights of that file, and whose it is: `ls -l /etc/shop.conf`
-4. The website runs as the account `shop`. Make it the owner of the file, so the website keeps working: `chown shop /etc/shop.conf`
-5. Take the rights away from everybody else. 6 means that the owner may read and write, and 0 means nothing: `chmod 600 /etc/shop.conf`
-6. Is that the only copy of the password? People often make a copy before they change something. Search the whole computer for files with a similar name: `find / -name '*shop.conf*' 2>/dev/null`
-7. Nobody needs that copy, so delete it, with its full name in place of FILE: `rm FILE`
+2. The account `trainee` can do almost nothing. Look through its eyes: `su trainee -c` runs the command after it as that account. Read the shop's settings, `/etc/shop.conf`, with `cat`: `su trainee -c 'cat /etc/shop.conf'`
+3. See the rights of that file, and whose it is, with `ls -l`: `ls -l /etc/shop.conf`
+4. The website runs as the account `shop`. Make it the owner of the file with `chown`, so the website keeps working. First comes the new owner, then the file: `chown shop /etc/shop.conf`
+5. Take the rights away from everybody else with `chmod`. It wants one digit each for the owner, the group and everybody else. 6 means read and write, and 0 means nothing: `chmod 600 /etc/shop.conf`
+6. Is that the only copy of the password? People often make a copy before they change something. Search the whole computer, that is `/`, for files with a similar name. `find` does it with `-name`, and a `*` in the name stands for anything. `2>/dev/null` hides its error messages: `find / -name '*shop.conf*' 2>/dev/null`
+7. Nobody needs that copy, so delete it with `rm`. Use its full name, with the folder, in place of FILE: `rm FILE`
 8. Type `exit`. Then see if it worked: `./lab.sh check`
 
 ## Hints

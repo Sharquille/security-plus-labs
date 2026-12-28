@@ -11,12 +11,12 @@ new exam: 4.5
 ## Your job
 
 1. Mia's own laptop is still here. Go to it, in this window. The line will then start with `laptop:~#`: `./lab.sh shell laptop`
-2. Try what Mia would do, without any password. `exit` brings you back to the laptop: `ssh -i keys/mia mia@server`
-3. Now go to the server as its administrator. The line will then start with `server:~#`: `ssh server`
-4. See what still lets her in. Every line in this file is a key that opens her account: `cat /home/mia/.ssh/authorized_keys`
-5. An account can also have an end date. See Mia's: `chage -l mia`
-6. End her account. A date in the past closes it for passwords and keys, and day 1 is 2 January 1970. `--lock` also locks her password: `usermod --lock --expiredate 1 mia`
-7. Type `exit` once, so you are back on the laptop, and try Mia's key again. Now the server asks for a password, and refuses every one. Ctrl+C stops it: `ssh -i keys/mia mia@server`
+2. Try what Mia would do, without any password. `ssh` signs in with the key after `-i`, here `keys/mia`, as `mia@server`. `exit` brings you back to the laptop: `ssh -i keys/mia mia@server`
+3. Now go to the machine `server` with `ssh`, as its administrator. The line will then start with `server:~#`: `ssh server`
+4. See what still lets her in. Every line in her file `/home/mia/.ssh/authorized_keys` is a key that opens her account. `cat` shows it: `cat /home/mia/.ssh/authorized_keys`
+5. An account can also have an end date. `chage` shows it with `-l`. See Mia's: `chage -l mia`
+6. End her account with `usermod`. `--expiredate` sets the last day. A date in the past closes it for passwords and keys, and day 1 is 2 January 1970. `--lock` also locks her password: `usermod --lock --expiredate 1 mia`
+7. Type `exit` once, so you are back on the laptop, and try Mia's key again, as in task 2. Now the server asks for a password, and refuses every one. Ctrl+C stops it: `ssh -i keys/mia mia@server`
 8. Type `exit` until your own computer's name is back. Then see if it worked: `./lab.sh check`
 
 ## Hints

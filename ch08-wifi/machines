@@ -1,0 +1,5 @@
+# machine  image   MB  cable=address
+laptop     laptop  64  lan=10.8.30.50
+ap         ap      64  lan=10.8.30.20
+radius     radius  96  lan=10.8.30.10
+twin       twin    96  lan=10.8.30.66

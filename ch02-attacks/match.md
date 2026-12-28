@@ -1,0 +1,21 @@
+# Words that look alike
+
+- **Phishing**: a mail to many people at once, which asks them to click or sign in
+- **Spear phishing**: a mail that is made for one person or team, with details that only fit them
+- **Vishing**: a phone call in which somebody pretends to be the bank or the help desk
+- **Smishing**: a text message on your phone with a link to a false page
+- **Pretexting**: a made-up story that gives somebody a reason to ask for what they want
+- **Watering hole**: infecting a website that the people of one company often visit
+- **Typosquatting**: owning a web address that is one letter different from a real one
+- **Business email compromise**: a false mail from the director or a supplier, about a payment
+- **Virus**: joins itself to a file, and spreads when somebody opens that file
+- **Worm**: spreads from computer to computer by itself, without anybody's help
+- **Trojan**: looks like a useful program, but does something else too
+- **Ransomware**: locks your files, and asks for money
+- **Rootkit**: hides deep in the system, so that normal programs can't see it
+- **Logic bomb**: waits for a date or an event, and only then does its damage
+- **Keylogger**: writes down everything that you type
+- **Nation-state**: an attacker with much money and patience, who works for a government
+- **Hacktivist**: attacks for a political idea, and wants attention
+- **Insider threat**: somebody who already has access, because they work there
+- **Unskilled attacker**: uses programs that others made, without understanding them

@@ -11,10 +11,10 @@ new exam: 2.5, 4.8
 ## Your job
 
 1. Go to the sensor, in this window. The line will then start with `sensor:~#`: `./lab.sh shell sensor`
-2. Look at last night's sign-ins. The arrow keys move, and `q` leaves: `less signin.log`
-3. Don't count mistakes per person. Count them per **address**. `grep` takes the lines with a mistake, `awk` the last word of each, and `uniq -c` counts them: `grep failed signin.log | awk '{ print $NF }' | sort | uniq -c`
-4. One address failed with many different names, once each. Look at its lines, with the address in place of ADDRESS: `grep ADDRESS signin.log`
-5. One of those lines says `accepted`. That is the account it got into: `grep ADDRESS signin.log | grep accepted`
+2. Look at last night's sign-ins, `signin.log`. `less` opens a file: the arrow keys move, and `q` leaves: `less signin.log`
+3. Don't count mistakes per person. Count them per **address**, in four small steps with a `|` between them. `grep` takes the lines with `failed`, `awk '{ print $NF }'` keeps the last word of each, `sort` puts the same ones together, and `uniq -c` counts them: `grep failed signin.log | awk '{ print $NF }' | sort | uniq -c`
+4. One address failed with many different names, once each. Look at the lines of that address, in place of ADDRESS, with `grep`: `grep ADDRESS signin.log`
+5. One of those lines says `accepted`. That is the account it got into. Send the lines to a second `grep` that looks for that word: `grep ADDRESS signin.log | grep accepted`
 6. Type `exit`, so you are back on your own computer. Then give the name of that account, in place of NAME: `./lab.sh check NAME`
 
 ## Hints

@@ -1,0 +1,31 @@
+> ./lab.sh shell laptop
+> survey
+< (?P<BSSID>\S+) .*-41 dBm.*CornerShop
+> cat access-points.txt
+! {BSSID}
+< 02:08:30:00:00:20
+> join ana.conf
+< at {BSSID}
+< Joined, with the account ana
+! 02:08:30:00:00:20
+> ssh twin tail /var/log/radius/radius.log
+< Login OK: \[ana/blue-teapot-19\]
+> ls /root/*.pem
+< /root/shop-ca.pem
+nano nano ana.conf | ana.conf
+= # ca_cert => ca_cert="/root/shop-ca.pem"
+> join ana.conf
+< at {BSSID}
+< Stopped before
+< at 02:08:30:00:00:20
+< Joined, with the account ana
+> exit
+> ./lab.sh check {BSSID}
+< Solved
+find ^(?P<BSSID>\S+) .*-41 dBm.*CornerShop
+way Compare the lists by eye
+window laptop
+> survey
+> cat access-points.txt
+nano nano ana.conf | ana.conf
+= # ca_cert => ca_cert="/root/shop-ca.pem"

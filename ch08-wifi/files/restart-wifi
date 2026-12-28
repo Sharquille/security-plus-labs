@@ -1,0 +1,7 @@
+#!/bin/sh
+# Lets the access point use what is in /etc/hostapd.conf. hostapd, the program of many real
+# access points, reads the file first, so a mistake in it is found here.
+wrong=$(timeout 2 hostapd /etc/hostapd.conf 2>&1 | grep -E '^Line|errors found|must|invalid' | head -3)
+[ -z "$wrong" ] || { printf 'The access point keeps its old settings, because of a mistake in the new ones:\n%s\n' "$wrong"; exit 1; }
+cp /etc/hostapd.conf /run/wifi.conf
+echo "The access point uses the new settings."

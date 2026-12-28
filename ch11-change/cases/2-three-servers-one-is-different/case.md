@@ -13,12 +13,12 @@ new exam: 4.6
 Let a script do the looking.
 
 1. Go to the administrator's computer, in this window. The line will then start with `admin:~#`: `./lab.sh shell admin`
-2. Read the agreed settings, the **baseline**: `cat baseline/nginx.conf`
-3. Finish the script that somebody started. It must show the name of each server whose settings differ from the baseline, and nothing else. It already goes past all three servers, and only the comparing is missing: `nano check.sh`
-4. Put this in place of the line that starts with `#`. It gets the settings of one server, compares them with the baseline, and shows the server's name if they differ. Ctrl+O and Enter saves, and Ctrl+X leaves: `ssh $server cat /etc/nginx/nginx.conf | cmp -s - baseline/nginx.conf || echo $server`
+2. Read the agreed settings, the **baseline**, in `baseline/nginx.conf`. `cat` shows a file: `cat baseline/nginx.conf`
+3. Finish the script that somebody started, `check.sh`. Open it with `nano`. It must show the name of each server whose settings differ from the baseline, and nothing else. It already goes past all three servers, and only the comparing is missing: `nano check.sh`
+4. Put the comparing in place of the line that starts with `#`. It needs three things: `ssh $server cat` gets the server's `/etc/nginx/nginx.conf`, `cmp -s` compares that with the baseline (`-` is what came through the `|`), and `|| echo $server` shows the name if they differ. Ctrl+O and Enter saves, and Ctrl+X leaves: `ssh $server cat /etc/nginx/nginx.conf | cmp -s - baseline/nginx.conf || echo $server`
 5. Run it: `./check.sh`
-6. Repair the server that it names. Send it the baseline, with the server's name in place of NAME: `scp baseline/nginx.conf NAME:/etc/nginx/nginx.conf`
-7. Let its web server load that: `ssh NAME nginx -s reload`
+6. Repair the server that it names. Send it the baseline with `scp`, as its `/etc/nginx/nginx.conf`. First comes the file, then the server, in place of NAME, a colon and the place: `scp baseline/nginx.conf NAME:/etc/nginx/nginx.conf`
+7. Let its web server load that. `ssh` runs the command that comes after the server's name, in place of NAME. The command is `nginx -s reload`: `ssh NAME nginx -s reload`
 8. Run your script once more. If it shows nothing, everything is as agreed: `./check.sh`
 9. Type `exit`. Then see if it worked: `./lab.sh check`
 

@@ -1,0 +1,34 @@
+#!/bin/sh
+# join <settings> joins the Wi-Fi with the settings in that file, as a laptop does. The lab has no
+# radio, so it asks each access point over the cable what it would send out. The login is
+# real: the access point passes it on to its login server, over RADIUS.
+[ -f "$1" ] || { echo "Give the name of a file with settings, such as: join ana.conf"; exit 2; }
+of() { sed -n "s/^[[:space:]]*$1=//p" | tail -1 | sed 's/^"\(.*\)"$/\1/'; }
+name=$(of ssid <"$1") only=$(of bssid <"$1") ca=$(of ca_cert <"$1")
+[ -z "$ca" ] || [ -f "$ca" ] || { echo "Not joined: these settings name a certificate, $ca, that isn't there."; exit 1; }
+found=$(for ap in ap twin; do ssh "$ap" 'cat /run/signal /run/wifi.conf 2>/dev/null' >"/tmp/$ap" && [ -s "/tmp/$ap" ] && echo "$(head -1 "/tmp/$ap") $ap"; done | sort -rn | cut -d ' ' -f 2)
+for ap in $found; do # the strongest first
+	radio=$(of bssid <"/tmp/$ap") kind=$(of wpa_key_mgmt <"/tmp/$ap")
+	[ "$(of ssid <"/tmp/$ap")" = "$name" ] && [ "${only:-$radio}" = "$radio" ] || continue
+	echo "Trying $name at $radio, signal $(head -1 "/tmp/$ap") dBm"
+	mine=$(of key_mgmt <"$1")
+	case $kind in
+	SAE | WPA-PSK)
+		if [ "$mine" != SAE ]; then echo "  It wants the shared password, and these settings have an account."
+		elif [ "$(of psk <"$1")" = "$(of wpa_passphrase <"/tmp/$ap")" ]; then echo "Joined, with the shared password."; exit 0
+		else echo "  The password is wrong."; fi
+		;;
+	WPA-EAP*)
+		if [ "$mine" = SAE ]; then echo "  It wants an account, and these settings only have a shared password."; continue; fi
+		said=$(ssh "$ap" "cat >/tmp/login; eapol_test -c /tmp/login -a '$(of auth_server_addr <"/tmp/$ap")' -p '$(of auth_server_port <"/tmp/$ap")' -s '$(of auth_server_shared_secret <"/tmp/$ap")' -M 02:08:30:00:00:50 -t 4 2>&1; rm /tmp/login" <"$1")
+		case $said in
+		*TLS-CERT-ERROR* | *"certificate verification failed"*) echo "  Stopped before the password was sent: the shop's authority didn't sign this login server's certificate." ;;
+		*SUCCESS) echo "Joined, with the account $(of identity <"$1")."; exit 0 ;;
+		*"code=3 (Access-Reject)"*) echo "  The login server refused the account $(of identity <"$1")." ;;
+		*) echo "  The login got no answer." ;;
+		esac
+		;;
+	esac
+done
+echo "Not joined."
+exit 1

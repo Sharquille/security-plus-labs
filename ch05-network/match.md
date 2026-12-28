@@ -1,0 +1,21 @@
+# Words that look alike
+
+- **Screened subnet**: a network between the internet and the inside, for servers that visitors need
+- **Jump server**: the one machine that administrators go through to reach all others
+- **Forward proxy**: gets websites for the people inside, and can refuse some of them
+- **Load balancer**: spreads visitors over several servers
+- **IDS**: sees an attack in the traffic and warns, but doesn't stop it
+- **IPS**: stands in the path of the traffic, and stops an attack
+- **Fail-open**: when it breaks, all traffic passes
+- **Fail-closed**: when it breaks, no traffic passes
+- **Layer 4 firewall**: decides by address and port
+- **Layer 7 firewall**: also looks at which app and which content it is
+- **Web application firewall**: protects one website against attacks such as SQL injection
+- **UTM**: one box with a firewall, virus scanning and filtering together, for a small office
+- **VPN**: an encrypted path over the internet to the company's network
+- **IPSec**: encrypts at the network layer, and often connects two offices
+- **SD-WAN**: chooses the best of several connections between offices, with software
+- **SASE**: network and security together as a service in the cloud, for people who work anywhere
+- **802.1X**: asks for a login before a network port or Wi-Fi lets a device in
+- **Air gap**: no connection to any other network at all
+- **NAC**: checks if a device is healthy before it may join the network

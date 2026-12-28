@@ -13,11 +13,11 @@ new exam: 1.2
 Monday's copy would also undo the changes that were good. One of those is a security repair.
 
 1. Go to the server, in this window. The line will then start with `web1:~#`: `./lab.sh shell web1`
-2. The settings are kept in Git, which remembers every change. Go to their folder: `cd /etc/nginx`
-3. See the history in short, newest first: `git log --oneline`
-4. See what each change did, and find the one that broke the website. Lines with `-` went away, and lines with `+` are new. The arrow keys move, and `q` leaves: `git log -p`
-5. Undo **only that one**, with its code in place of CODE. The history keeps both the mistake and its repair: `git revert --no-edit CODE`
-6. The web server nginx only reads its settings when you tell it to. `-t` checks them first, and `-s reload` loads them: `nginx -t && nginx -s reload`
+2. The settings are kept in Git, which remembers every change. Go to their folder, `/etc/nginx`, with `cd`: `cd /etc/nginx`
+3. See the history in short, newest first. That is `git log`, with `--oneline` for one line each: `git log --oneline`
+4. See what each change did, and find the one that broke the website. `git log -p` shows it. Lines with `-` went away, and lines with `+` are new. The arrow keys move, and `q` leaves: `git log -p`
+5. Undo **only that one** with `git revert`, and its code in place of CODE. `--no-edit` skips the question for a message. The history keeps both the mistake and its repair: `git revert --no-edit CODE`
+6. The web server only reads its settings when you tell it to. Its program is `nginx`: `-t` checks them first, and `-s reload` loads them. `&&` between the two means "only if that went well": `nginx -t && nginx -s reload`
 7. Type `exit`. Then see if it worked: `./lab.sh check`
 
 ## Hints

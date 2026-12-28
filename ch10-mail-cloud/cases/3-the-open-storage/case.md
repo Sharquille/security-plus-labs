@@ -13,14 +13,14 @@ new exam: 2.4, 3.1
 The storage here is a small program. It reads its rules the way Amazon's S3 writes them.
 
 1. Go to the partner's computer, in this window. It is a stranger on the internet. The line will then start with `partner:~#`: `./lab.sh shell partner`
-2. Get the logo, which everybody may see: `curl http://storage/public/logo.txt`
-3. You are still a stranger. Try to get the customer list in the same way, which only finance may see: `curl http://storage/private/customers.csv`
-4. Go to the storage: `ssh storage`
-5. Open the rules. The first one is meant for the logo. But its `Resource` ends with `shop-files/*`, and that is every file there is: `nano /srv/policy.json`
-6. Put this in place of that one line, so the rule is only for the folder with the logo. Use its name in place of FOLDER. A change works at once. Ctrl+O and Enter saves, and Ctrl+X leaves: `"Resource": "arn:aws:s3:::shop-files/FOLDER/*"`
-7. Type `exit` once, so you are the stranger again. The customer list must now be refused: `curl http://storage/private/customers.csv`
-8. The logo must still appear: `curl http://storage/public/logo.txt`
-9. Finance must still read the list. This is finance: `curl -H "X-Key: key-finance-31" http://storage/private/customers.csv`
+2. Get the logo, which everybody may see, from `http://storage/public/logo.txt`. `curl` gets it: `curl http://storage/public/logo.txt`
+3. You are still a stranger. Try to get the customer list in the same way, which only finance may see. It is in `private/customers.csv`: `curl http://storage/private/customers.csv`
+4. Go to the machine `storage` with `ssh`: `ssh storage`
+5. Open the rules, `/srv/policy.json`, with `nano`. The first one is meant for the logo. But its `Resource` ends with `shop-files/*`, and that is every file there is: `nano /srv/policy.json`
+6. Change that one line, so the rule is only for the folder with the logo. Put its name, in place of FOLDER, and a `/` between `shop-files/` and the `*`. A change works at once. Ctrl+O and Enter saves, and Ctrl+X leaves: `"Resource": "arn:aws:s3:::shop-files/FOLDER/*"`
+7. Type `exit` once, so you are the stranger again. Ask for the customer list, as in task 3. It must now be refused: `curl http://storage/private/customers.csv`
+8. The logo must still appear. Get it, as in task 2: `curl http://storage/public/logo.txt`
+9. Finance must still read the list. `curl` shows who you are with `-H`, and finance's key is `X-Key: key-finance-31`, between quotation marks. Get the list with it: `curl -H "X-Key: key-finance-31" http://storage/private/customers.csv`
 10. Type `exit` until your own computer's name is back. Then see if it worked: `./lab.sh check`
 
 ## Hints

@@ -13,6 +13,7 @@ One small practice lab for each finished chapter of CompTIA Security+ (SY0-701).
 | 6 | [Watching the network](ch06-monitoring/README.md) | 4 |
 | 7 | [Finding and repairing weaknesses](ch07-scanning/README.md) | 3 |
 | 8 | [Servers and web applications](ch08-hosts/README.md) | 4 |
+| 8 | [On Wi-Fi: who may join](ch08-wifi/README.md) | 3 |
 | 8 | [On Windows: the shared folder](ch08-windows/README.md) | 1 |
 | 9 | [When it went wrong](ch09-incidents/README.md) | 3 |
 | 9 | [On Windows: who did it?](ch09-windows/README.md) | 1 |
@@ -29,7 +30,9 @@ You need Docker 28 or newer, on this computer or on a server that you can reach 
 ./page.sh
 ```
 
-That opens a page in your browser with all chapters and your progress. Each case has a complaint, then a few tasks, one at a time. Each gives you the command and says what it does, and there are hints if it doesn't work. The page checks your work, explains what happened, shows other ways to do it, and opens the next case. You type the commands in the Terminal, next to it. On a Mac, the button **Open the Terminal** opens it on the right machine. When you start another case or stop a lab, the windows from that button close if nothing runs in them. Your own windows stay open. The page needs Python 3, listens only on this computer, and stops by itself after 8 hours without use. To stop it earlier, type `./page.sh stop`.
+That opens a page in your browser with all chapters and your progress. Each case has a complaint, then a few tasks, one at a time. Each says which program to use and what its options do, and you write the command yourself. Stuck? **Show what to type** gives the full command, and many tasks have a hint. The page counts both as help, so "solved without help" means that you can do it alone. The page checks your work, explains what happened, shows other ways to do it, and opens the next case. You type the commands in the Terminal, next to it. On a Mac, the button **Open the Terminal** opens it on the right machine. When you start another case or stop a lab, the windows from that button close if nothing runs in them. Your own windows stay open. The page needs Python 3, listens only on this computer, and stops by itself after 8 hours without use. To stop it earlier, type `./page.sh stop`.
+
+**Match the words**, under each chapter, has questions like those of the exam: which word belongs to which description? You get six words at a time, and other ones each time.
 
 The other ways go from step by step to the most efficient, and say when each is useful. Compare them with what you did. They only appear when a case is solved.
 
@@ -47,7 +50,7 @@ Everything works in the Terminal alone too, and counts for the same progress:
 ./ch02-attacks/lab.sh
 ```
 
-That lists the cases and the commands. Add `case 1` to start the first one, `ways` to see other ways after you solved it, and `wireshark` to open its recording. Each lab's own page says how much disk and memory it uses, and what it leaves behind. Chapters 3 and 5 can also be opened as a map in EVE-NG.
+That lists the cases and the commands. Add `case 1` to start the first one, `show 3` for the full command of task 3, `ways` to see other ways after you solved it, and `wireshark` to open its recording. Each lab's own page says how much disk and memory it uses, and what it leaves behind. Chapters 3 and 5 can also be opened as a map in EVE-NG.
 
 ## Which exam?
 
@@ -70,8 +73,10 @@ CompTIA doesn't publish what they are about. Schools name the kinds below, and t
 | Give people the right access, and no more | Chapter 4, chapter 8 case 2, chapters 4 and 8 on Windows |
 | Harden a server, and choose safe protocols | Chapter 8 case 1, chapter 3, chapter 3 on Windows |
 | Read a scan, and decide what comes first | Chapter 7 |
+| Set up safe Wi-Fi with RADIUS, and find a false access point | Chapter 8 on Wi-Fi |
+| Match words with descriptions | **Match the words**, under each chapter on the page |
 
-Two kinds have no case here yet: a wireless network with RADIUS, and matching words with descriptions. For the second, practise with cards or a practice exam.
+VPN has no case, because it needs more equipment than these small labs have. Its words are under chapter 5.
 
 ## Is it safe?
 

@@ -11,9 +11,9 @@ new exam: 4.8
 ## Your job
 
 1. Go to the analyst's computer, in this window. The line will then start with `analyst:~#`: `./lab.sh shell analyst`
-2. Three machines each kept a log. Look at the start of all three, and at how each one writes the time: `head -n 4 logs/*`
-3. The web server was attacked when a file was sent to `/upload`. Find that line, and the address it came from: `grep upload logs/web.log`
-4. Find the thief in all three logs, with that address in place of ADDRESS. Then put the steps in the right order: `grep ADDRESS logs/*`
+2. Three machines each kept a log, in the folder `logs`. Look at the start of all three, and at how each one writes the time. `head -n 4` shows the first four lines, and `*` means every file in the folder: `head -n 4 logs/*`
+3. The web server was attacked when a file was sent to `/upload`. Find that line in `logs/web.log` with `grep`, and the address it came from: `grep upload logs/web.log`
+4. Look for that address, in place of ADDRESS, in all three logs with `grep`. Then put the steps in the right order: `grep ADDRESS logs/*`
 5. How many minutes after that attack did the thief sign in? Type `exit`, so you are back on your own computer. Then give the number, in place of MINUTES: `./lab.sh check MINUTES`
 
 ## Hints

@@ -1,0 +1,37 @@
+> ./lab.sh shell laptop
+> join ana.conf
+< got no answer
+< Not joined
+> ssh radius
+> tail /var/log/radius/radius.log
+< unknown client (?P<ADDRESS>[\d.]+)
+nano nano /etc/raddb/clients.conf | /etc/raddb/clients.conf
+= ipaddr => ipaddr = {ADDRESS}
+> restart-radius
+< uses the new settings
+> exit
+> join ana.conf
+< Not joined
+> ssh radius tail -n 3 /var/log/radius/radius.log
+< Shared secret is incorrect
+! unknown client
+> ssh ap grep secret /etc/hostapd.conf
+< auth_server_shared_secret=(?P<SECRET>\S+)
+> ssh radius
+nano nano /etc/raddb/clients.conf | /etc/raddb/clients.conf
+= secret = => secret = {SECRET}
+> restart-radius
+< uses the new settings
+> exit
+> join ana.conf
+< Joined, with the account ana
+> exit
+> ./lab.sh check
+< Solved
+way One fault at a time
+window radius
+> tail /var/log/radius/radius.log
+nano nano /etc/raddb/clients.conf | /etc/raddb/clients.conf
+= ipaddr => ipaddr = {ADDRESS}
+= secret = => secret = {SECRET}
+> restart-radius

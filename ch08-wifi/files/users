@@ -1,0 +1,5 @@
+# The people who may join. Only a hash of each password is kept.
+ana  Crypt-Password := "$6$cornershop1$7oP12wWCD5d27oLJKwTxquixKr4xQ95zClZ8J9rgv5tpvmdqIVJqnaZ4xyfN/31KftOQy2neXT0K5MiiwkXxs/"
+ben  Crypt-Password := "$6$cornershop3$Oc9TRvDhom0M9pL3YO2XjhDV9aw8tygJCxNmqFHeFWx.8eBOzkgY.5fzmtjOETZLKe.1Ox5yW5OnKE8jJp3T6/"
+# Mia left on Friday
+mia  Auth-Type := Reject

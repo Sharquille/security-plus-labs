@@ -1,0 +1,40 @@
+> ./lab.sh shell laptop
+> join shared.conf
+< Joined, with the shared password
+> cat shared.conf
+< psk=
+! identity
+> ssh ap
+nano nano /etc/hostapd.conf | /etc/hostapd.conf
+- ^wpa_passphrase
+= ^wpa_key_mgmt => wpa_key_mgmt=WPA-EAP-SHA256
+= ^#ieee8021x => ieee8021x=1
+= ^#auth_server_addr => auth_server_addr=10.8.30.10
+= ^#auth_server_port => auth_server_port=1812
+= ^#auth_server_shared => auth_server_shared_secret=copper-kettle-7
+> restart-wifi
+< uses the new settings
+> exit
+> join shared.conf
+< Not joined
+> join ana.conf
+< Joined, with the account ana
+> join mia.conf
+< refused the account mia
+< Not joined
+> ssh radius tail /var/log/radius/radius.log
+< Login OK: \[ana
+< Login incorrect.*mia
+> exit
+> ./lab.sh check
+< Solved
+way In the editor
+window ap
+nano nano /etc/hostapd.conf | /etc/hostapd.conf
+- ^wpa_passphrase
+= ^wpa_key_mgmt => wpa_key_mgmt=WPA-EAP-SHA256
+= ^#ieee8021x => ieee8021x=1
+= ^#auth_server_addr => auth_server_addr=10.8.30.10
+= ^#auth_server_port => auth_server_port=1812
+= ^#auth_server_shared => auth_server_shared_secret=copper-kettle-7
+> restart-wifi

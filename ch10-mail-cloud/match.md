@@ -1,0 +1,26 @@
+# Words that look alike
+
+- **SPF**: a list in DNS of the servers that may send mail for your domain
+- **DKIM**: a signature on each mail, which can be checked with a key in DNS
+- **DMARC**: says what a receiver must do with mail that fails the checks
+- **Mail gateway**: looks at all mail before it reaches the people
+- **DLP**: stops secret data, such as card numbers, from leaving
+- **IaaS**: you rent machines in the cloud, and look after the system on them yourself
+- **PaaS**: you bring only your program and data, and the provider does the rest
+- **SaaS**: you use a finished program in the browser, and only manage your data and accounts
+- **Private cloud**: a cloud for one company only
+- **Hybrid cloud**: your own computers and a public cloud work together
+- **Shared responsibility**: the contract says what the provider protects, and what you must do
+- **CASB**: stands between your people and cloud programs, and applies the company's rules
+- **Hypervisor**: the program that runs virtual machines
+- **Virtual machine escape**: a program breaks out of its machine and reaches the one below
+- **Containerization**: packs a program with what it needs, and shares the system below it
+- **Serverless**: your code only runs when it is needed, and you see no machine at all
+- **Microservices**: one large program is split into small parts that talk to each other
+- **Resource reuse**: a new customer finds what the last one left in memory or on disk
+- **MDM**: lets the company manage phones, and erase a lost one
+- **BYOD**: people use their own phone for work
+- **COPE**: the company owns the phone, and private use is allowed
+- **CYOD**: people pick a phone from the company's list
+- **Jailbreaking**: takes away the protection that the phone's maker put in
+- **Sideloading**: installs an app from outside the official store
