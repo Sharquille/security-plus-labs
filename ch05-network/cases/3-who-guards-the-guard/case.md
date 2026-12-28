@@ -13,17 +13,18 @@ new exam: 3.2, 4.1
 1. Go to a visitor's machine on the internet, in this window. The line will then start with `visitor:~#`: `./lab.sh shell visitor`
 2. See which doors of the firewall answer you. 22 is SSH, 23 is Telnet: `for port in 22 23; do nc -z -w 2 fw $port && echo "$port is open"; done`
 3. Go to the firewall. Type `exit`, and then: `./lab.sh shell fw`
-4. End Telnet completely, because it sends passwords without encryption. The program is called `telnetd`, and `pkill` ends it.
-5. Read the rules for traffic to the firewall itself, with their numbers: `iptables -L INPUT -n --line-numbers`
-6. Change them with `iptables`: only the office (10.5.3.0/24) may sign in with SSH, and everything else is refused. The website must keep working.
+4. End Telnet completely, because it sends passwords without encryption. The program is called `telnetd`.
+5. Read the rules for traffic **to the firewall itself**. They are in another list than the traffic that passes through.
+6. Change them: only the office (10.5.3.0/24) may sign in with SSH, and everything else is refused. The website must keep working.
 7. Type `exit`. Then see if it worked: `./lab.sh check`
 
 ## Hints
 
-1. The rules in `FORWARD` are for traffic that passes through. Traffic **to the firewall itself** has its own list, `INPUT`. That is the one to change.
-2. End the Telnet program. In a real firewall you would also switch it off in the settings: `pkill telnetd`
-3. The rule for the office is already there. But at the top is one that lets everybody in, on every port. Delete that one, and keep the rule with `ESTABLISHED`, which only lets answers through. Delete it with its number in place of NUMBER: `iptables -D INPUT NUMBER`
-4. Is everything else refused? The first line must say `policy DROP`. If it says ACCEPT: `iptables -P INPUT DROP`
+1. Task 4: End it by its name. In a real firewall you would also switch it off in the settings: `pkill telnetd`
+2. Task 5: That list is called `INPUT`: `iptables -L INPUT -n --line-numbers`
+3. Task 6: The rule for the office is already there. But at the top is one that lets everybody in, on every port. Keep the rule with `ESTABLISHED`, which only lets answers through.
+4. Task 6: Delete the one at the top, with its number in place of NUMBER: `iptables -D INPUT NUMBER`
+5. Task 6: Is everything else refused? The first line must say `policy DROP`. If it says ACCEPT: `iptables -P INPUT DROP`
 
 ## Afterwards
 

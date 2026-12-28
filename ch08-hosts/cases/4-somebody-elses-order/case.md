@@ -14,18 +14,20 @@ After you sign in, the browser sends a secret code with every click. Ana's code 
 
 1. Go to a visitor's computer, in this window. The line will then start with `visitor:~#`: `./lab.sh shell visitor`
 2. Be Ben, and look at his own order, 1042: `curl -b session=b2c9 "http://server/order?number=1042"`
-3. Still as Ben, ask for the order before it: `curl -b session=b2c9 "http://server/order?number=1041"`
+3. Still as Ben, ask for the order before his.
 4. Go to the server: `ssh server`
 5. Repair the function `order`, so that people only see their own orders. Ctrl+O and Enter saves, and Ctrl+X leaves: `nano /srv/shop/shop.py`
 6. Start the website again: `restart-shop`
-7. Type `exit` until your own computer's name is back. Then see if it worked: `./lab.sh check`
+7. Type `exit` once, and be Ben again. He must still see his own order, and no longer the other one.
+8. Type `exit` until your own computer's name is back. Then see if it worked: `./lab.sh check`
 
 ## Hints
 
-1. The website knows **who** is asking. It never asks if this person **may** see this order.
-2. The function already gets the name, as `person`, but doesn't use it. Every order also has the name of its owner.
-3. So ask the database for an order with this number **and** this person. Replace the line that starts with `return` in `order` by this one, with the same four spaces in front: `return db.execute("SELECT number, person, what FROM orders WHERE number = ? AND person = ?", (number, person)).fetchall()`
-4. Ctrl+O and Enter saves, and Ctrl+X leaves. Then start it again: `restart-shop`
+1. Task 3: Only the number changes: `curl -b session=b2c9 "http://server/order?number=1041"`
+2. Task 5: The website knows **who** is asking. It never asks if this person **may** see this order.
+3. Task 5: The function already gets the name, as `person`, but doesn't use it. Every order also has the name of its owner.
+4. Task 5: So ask the database for an order with this number **and** this person. Replace the line that starts with `return` in `order` by this one, with the same four spaces in front: `return db.execute("SELECT number, person, what FROM orders WHERE number = ? AND person = ?", (number, person)).fetchall()`
+5. Task 7: These are the commands from tasks 2 and 3. If nothing changed, don't forget task 6.
 
 ## Afterwards
 

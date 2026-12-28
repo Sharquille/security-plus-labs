@@ -12,18 +12,21 @@ new exam: 2.4, 4.3
 
 1. Go to the scanner, in this window. The line will then start with `scanner:~#`: `./lab.sh shell scanner`
 2. Look at the most used 1,000 ports of the three machines: `nmap shop files till`
-3. Look at all ports, and find the one that isn't on the list. A machine has 65,535 of them, so the first scan saw a small part: `nmap -p- shop files till`
+3. That was only a small part: a machine has 65,535 ports. Look at all of them, and find the one that isn't on the list.
 4. Go from the scanner to that machine, with its name in place of NAME: `ssh NAME`
-5. See which program is behind that port: `netstat -tlnp`
-6. End that program with `pkill`, and delete its file with `rm`.
+5. Find out which program is behind that port, and where its file is. `netstat` shows who listens, and `ps` shows what runs.
+6. End that program, and delete its file.
 7. Type `exit` until your own computer's name is back. Then give the port, in place of PORT: `./lab.sh check PORT`
 
 ## Hints
 
-1. On the list are 22 (SSH) on every machine, and 80 and 443 (the website) on `shop`. What else does the scan show?
-2. Ask that port what it is, with the name and number that you found: `nmap -sV -p PORT NAME`
-3. On the machine itself, this shows the program's file: `ps | grep sync`
-4. End it and delete it: `pkill -f old-sync`, then `rm /opt/old-sync`
+1. Task 3: `-p-` means every port: `nmap -p- shop files till`
+2. Task 3: On the list are 22 (SSH) on every machine, and 80 and 443 (the website) on `shop`. What else does the scan show?
+3. Task 3: Ask that port what it is, with the name and number that you found: `nmap -sV -p PORT NAME`
+4. Task 5: The port is in the fourth column, and the program in the last: `netstat -tlnp`
+5. Task 5: This shows the program's file: `ps | grep sync`
+6. Task 6: End it by its name: `pkill -f old-sync`
+7. Task 6: Then delete it, on that machine: `rm /opt/old-sync`
 
 ## Afterwards
 

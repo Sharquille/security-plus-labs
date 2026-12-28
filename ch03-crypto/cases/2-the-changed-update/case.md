@@ -12,15 +12,16 @@ Three websites offer the same update: north, south and west. One download was da
 
 1. Go to the client, in this window. The line will then start with `client:~#`: `./lab.sh shell client`
 2. Look at what each site offers: the update, its checksum in `SHA256SUMS`, and the vendor's signature of that checksum in `SHA256SUMS.sig`: `ls updates/*`
-3. Go into the folder of each site, one after the other. Does the update match its checksum? Ask `sha256sum -c`.
-4. In each folder, also ask if the checksum really comes from the vendor. The signature tells you, with `openssl dgst`.
+3. Go into the folder of each site. Does the update match its checksum? `sha256sum` can check that.
+4. In each folder, also find out if the checksum really comes from the vendor. The signature and the vendor's public key tell you. The tool is `openssl dgst`.
 5. Which site was changed on purpose? Type `exit`, so you are back on your own computer. Then give your answer, with north, south or west in place of SITE: `./lab.sh check SITE`
 
 ## Hints
 
-1. Check a hash from inside a folder, with north, south or west in place of SITE: `cd ~/updates/SITE && sha256sum -c SHA256SUMS`
-2. One site fails that check. That is damage: whoever changes a file on purpose also writes a new checksum.
-3. Check the signature in the same folder. `Verified OK` means that it is the vendor's: `openssl dgst -sha256 -verify ~/vendor.pub -signature SHA256SUMS.sig SHA256SUMS`
+1. Task 3: Use north, south or west in place of SITE: `cd ~/updates/SITE && sha256sum -c SHA256SUMS`
+2. Task 4: Do this in the folder of each site. `Verified OK` means that it is the vendor's: `openssl dgst -sha256 -verify ~/vendor.pub -signature SHA256SUMS.sig SHA256SUMS`
+3. Task 5: At one site, the update doesn't match its checksum. Is that damage, or somebody who hoped you wouldn't notice?
+4. Task 5: Whoever changes a file on purpose also writes a new checksum. But nobody can make the vendor's signature without the vendor's private key.
 
 ## Afterwards
 

@@ -13,23 +13,29 @@ new exam: 1.3
 It can't wait: whoever has the key can pretend to be the shop.
 
 1. Go to the authority, in this window. The line will then start with `ca:~#`: `./lab.sh shell ca`
-2. Revoke the stolen certificate, `issued/shop.crt`, with `openssl ca`. The authority's settings are in `ca.cnf`.
-3. Make a new list of revoked certificates, `ca.crl`. That is also a job for `openssl ca`.
-4. Copy the list to the machine `client`, with `scp`.
+2. Revoke the stolen certificate, `issued/shop.crt`, with `openssl ca`, and give the reason. The authority's settings are in `ca.cnf`.
+3. Make a new list of revoked certificates, `ca.crl`, also with `openssl ca`. Look into it with `openssl crl`: the stolen certificate must be in there.
+4. Customers can only refuse the stolen certificate if they have that list. Copy it to the machine `client`.
 5. Go to the shop: `ssh shop`
 6. Make a **new key** there, and a request for a certificate, with `openssl req`. The new key goes in the place of the old one, `/etc/nginx/shop.key`.
-7. Send the request to `ca` with `scp`. Then type `exit`, so you are back there, and sign it with `openssl ca`.
-8. Send the new certificate to the shop with `scp`, as `/etc/nginx/shop.crt`. Then go there once more: `ssh shop`
-9. Let the web server load it: `nginx -s reload`
+7. Send the request to `ca`. Then type `exit`, so you are back there, and sign it.
+8. Send the new certificate to the shop, as `/etc/nginx/shop.crt`. Then go there once more: `ssh shop`
+9. Let the web server nginx load it.
 10. Type `exit` until your own computer's name is back. Then see if it worked: `./lab.sh check`
 
 ## Hints
 
-1. Revoke it with its reason: `openssl ca -config ca.cnf -revoke issued/shop.crt -crl_reason keyCompromise`
-2. Make the new list, look at it, and send it: `openssl ca -config ca.cnf -gencrl -out ca.crl`, `openssl crl -in ca.crl -noout -text`, `scp ca.crl client:`
-3. On `shop`, make a new key and a request in one go: `openssl req -newkey rsa:2048 -nodes -subj "/O=Lab/CN=shop" -addext "subjectAltName=DNS:shop" -keyout /etc/nginx/shop.key -out shop.csr`
-4. On `shop`, send it: `scp shop.csr ca:`. Then on `ca`, sign it: `openssl ca -config ca.cnf -in shop.csr -out shop.crt` (answer `y` twice), and send it back: `scp shop.crt shop:/etc/nginx/shop.crt`
-5. On `shop`: `nginx -s reload`
+1. Task 2: The option is `-revoke`, and the reason is called `keyCompromise`.
+2. Task 2: The whole command: `openssl ca -config ca.cnf -revoke issued/shop.crt -crl_reason keyCompromise`
+3. Task 3: `crl` stands for certificate revocation list. Make it: `openssl ca -config ca.cnf -gencrl -out ca.crl`
+4. Task 3: Read it: `openssl crl -in ca.crl -noout -text`
+5. Task 4: `scp` copies to another machine: `scp ca.crl client:`
+6. Task 6: `-newkey` makes a new key, and `-keyout` says where it goes.
+7. Task 6: A new key and a request in one go: `openssl req -newkey rsa:2048 -nodes -subj "/O=Lab/CN=shop" -addext "subjectAltName=DNS:shop" -keyout /etc/nginx/shop.key -out shop.csr`
+8. Task 7: On `shop`, send it: `scp shop.csr ca:`
+9. Task 7: On `ca`, sign it, and answer `y` twice: `openssl ca -config ca.cnf -in shop.csr -out shop.crt`
+10. Task 8: From `ca` to the shop: `scp shop.crt shop:/etc/nginx/shop.crt`
+11. Task 9: The same as after every change to its files: `nginx -s reload`
 
 ## Afterwards
 

@@ -12,14 +12,15 @@ new exam: 2.5, 4.8
 
 1. Go to the sensor, in this window. The line will then start with `sensor:~#`: `./lab.sh shell sensor`
 2. Look at last night's sign-ins. The arrow keys move, and `q` leaves: `less signin.log`
-3. Find the address that really attacked. It got into one account. `grep` shows only the lines with a certain word, and `sort` and `uniq -c` count them.
+3. Find the address that really attacked, and the one account it got into. `grep`, `sort` and `uniq -c` can count the lines for you.
 4. Type `exit`, so you are back on your own computer. Then give the name of that account, in place of NAME: `./lab.sh check NAME`
 
 ## Hints
 
-1. Don't count mistakes per person. Count them per **address**: `grep failed signin.log | awk '{ print $NF }' | sort | uniq -c`
-2. One address failed with many different names, once each. See its lines, with the address in place of ADDRESS: `grep ADDRESS signin.log`
-3. Among those lines is one that says `accepted`: `grep ADDRESS signin.log | grep accepted`
+1. Task 3: Don't count mistakes per person. Count them per **address**, the last word of each line.
+2. Task 3: This counts them: `grep failed signin.log | awk '{ print $NF }' | sort | uniq -c`
+3. Task 3: One address failed with many different names, once each. See its lines, with the address in place of ADDRESS: `grep ADDRESS signin.log`
+4. Task 3: Among those lines is one that says `accepted`: `grep ADDRESS signin.log | grep accepted`
 
 ## Afterwards
 

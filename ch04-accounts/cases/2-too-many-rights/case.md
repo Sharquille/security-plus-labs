@@ -11,19 +11,22 @@ Ben moved from finance to support in October. He writes: "I can't open the suppo
 ## Your job
 
 1. Go to the server, in this window. The line will then start with `server:~#`: `./lab.sh shell server`
-2. See which groups Ben is in: `id ben`
-3. See which group each folder belongs to: `ls -l /srv`
-4. Take Ben out of the group that he no longer needs, with `gpasswd`.
-5. Add him to the group that he needs now, with `usermod`. He must also keep the shop folder, which everybody uses.
-6. Look through Ben's eyes. He should see the support answers: `su ben -c 'cat /srv/support/answers.txt'`
-7. And he should no longer see what everybody earns: `su ben -c 'cat /srv/payroll/salaries.csv'`
-8. Type `exit` until your own computer's name is back. Then see if it worked: `./lab.sh check`
+2. See which groups Ben is in, with `id`, and which group each folder in `/srv` belongs to, with `ls -l`.
+3. Take Ben out of the group that he no longer needs. The tool is `gpasswd`.
+4. Add him to the group that he needs now, with `usermod`. He must also keep the shop folder, which everybody uses.
+5. Look through Ben's eyes. He should see the support answers: `su ben -c 'cat /srv/support/answers.txt'`
+6. See in the same way that he can no longer read `/srv/payroll/salaries.csv`.
+7. Type `exit` until your own computer's name is back. Then see if it worked: `./lab.sh check`
 
 ## Hints
 
-1. The folders are fine, so don't change them. Rights come with the **group**. Ben is still in `finance`, and never got into `support`.
-2. Take him out of one group: `gpasswd -d ben finance`
-3. Add him to the other. The `-a` matters: without it, `-G` replaces all his groups, and he loses `shop`: `usermod -aG support ben`
+1. Task 2: Ben's groups: `id ben`
+2. Task 2: The folders, with the group in the fourth column: `ls -l /srv`
+3. Task 3: The folders are fine, so don't change them. Rights come with the **group**. Ben moved from finance to support, but one of his groups didn't.
+4. Task 3: `-d` takes a person out of a group: `gpasswd -d ben finance`
+5. Task 4: Look out: `-G` alone replaces all his groups, and then he loses `shop`. `-a` means "add".
+6. Task 4: The whole command: `usermod -aG support ben`
+7. Task 6: `Permission denied` is the right answer here: `su ben -c 'cat /srv/payroll/salaries.csv'`
 
 ## Afterwards
 

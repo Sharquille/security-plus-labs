@@ -17,10 +17,10 @@ new exam: 2.5, 4.4, 4.8
 
 ## Hints
 
-1. The biggest sender is only the nightly backup: `grep 10.6.0.52 flows.csv`. The one you look for sends very little.
-2. Count how often each pair talks: `cut -d , -f 2,3 flows.csv | sort | uniq -c | sort -rn | head -5`
-3. Several pairs talk often. Now look at the **times** of each, with the two addresses in place of FROM and TO: `grep FROM,TO flows.csv | head -12`
-4. Look at the minutes and seconds. For one pair, the difference is always 5 minutes, give or take a second. For the others, it jumps.
+1. Task 3: The biggest sender is only the nightly backup. The one you look for sends very little. See for yourself: `grep 10.6.0.52 flows.csv`
+2. Task 3: Count how often each pair talks: `cut -d , -f 2,3 flows.csv | sort | uniq -c | sort -rn | head -5`
+3. Task 3: Several pairs talk often. Now look at the **times** of each, with the two addresses in place of FROM and TO: `grep FROM,TO flows.csv | head -12`
+4. Task 3: Look at the minutes and seconds. For one pair, the difference is always 5 minutes, give or take a second. For the others, it jumps.
 
 ## Afterwards
 

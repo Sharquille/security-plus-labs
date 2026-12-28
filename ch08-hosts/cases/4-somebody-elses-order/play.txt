@@ -10,6 +10,8 @@ nano nano /srv/shop/shop.py | /srv/shop/shop.py
 > exit
 > curl -b session=b2c9 "http://server/order?number=1041"
 ! Hill Street
+> curl -b session=b2c9 "http://server/order?number=1042"
+< Lake Road
 > exit
 > ./lab.sh check
 < Solved

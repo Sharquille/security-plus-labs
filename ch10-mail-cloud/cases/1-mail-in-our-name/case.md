@@ -16,16 +16,16 @@ new exam: 4.1
 4. Go to the DNS server, where the shop publishes its rules: `ssh dns`
 5. Change SPF, so that only the real senders pass. Change DMARC, so that other mail is refused. Ctrl+O and Enter saves, and Ctrl+X leaves: `nano /etc/dnsmasq.conf`
 6. Load the new rules: `restart-dns`
-7. Type `exit` once, so you are back at the partner's computer, and judge the mails again: `judge mail/*.eml`
+7. Type `exit` once, so you are back at the partner's computer, and judge the mails again. Only the thief's may be refused.
 8. Type `exit` until your own computer's name is back. Then see if it worked: `./lab.sh check`
 
 ## Hints
 
-1. The SPF record ends with `+all`. The `+` means "pass", and `all` means everybody. So the whole internet may send mail for the shop.
-2. The end must be `-all`: everybody else fails. In front of it goes one `ip4:` for each real sender. The note has two of them.
-3. The whole SPF line becomes: `txt-record=cornershop.example,"v=spf1 ip4:198.51.100.25 ip4:198.51.100.80 -all"`
-4. In the DMARC line, `p=none` means "do nothing, only tell us". Make it `p=reject`.
-5. Ctrl+O and Enter saves, and Ctrl+X leaves. Then: `restart-dns`
+1. Task 5: The SPF record ends with `+all`. The `+` means "pass", and `all` means everybody. So the whole internet may send mail for the shop.
+2. Task 5: The end must be `-all`: everybody else fails. In front of it goes one `ip4:` for each real sender. The note has two of them.
+3. Task 5: The whole SPF line becomes: `txt-record=cornershop.example,"v=spf1 ip4:198.51.100.25 ip4:198.51.100.80 -all"`
+4. Task 5: In the DMARC line, `p=none` means "do nothing, only tell us". Make it `p=reject`.
+5. Task 7: It is the command from task 2. If the shop's own mail is refused too, an address is missing in SPF.
 
 ## Afterwards
 

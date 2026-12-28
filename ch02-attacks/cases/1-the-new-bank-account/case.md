@@ -12,15 +12,16 @@ Finance writes: "Our tea supplier has a new bank account. Their mail comes from 
 
 1. Go to the pc, in this window. The line will then start with `pc:~#`: `./lab.sh shell pc`
 2. Read last month's mail from the supplier, with everything a mail program normally hides. The arrow keys move, and `q` leaves: `less mail/november.eml`
-3. Read today's mail in the same way, and look for what is different: `less mail/today.eml`
+3. Now read today's mail, `mail/today.eml`, in the same way. Find what is different in the hidden lines at the top.
 4. Which IP address really handed today's mail to our mail server? Type `exit`, so you are back on your own computer. Then give the address, in place of ADDRESS: `./lab.sh check ADDRESS`
 
 ## Hints
 
-1. Put the hidden lines side by side: `diff mail/november.eml mail/today.eml`
-2. Every mail server on the way adds a `Received:` line **on top**. So the top one was written last, by our own server. The sender can invent the lines below it.
-3. Show only those lines of today's mail: `grep -A 1 Received: mail/today.eml`
-4. The answer is the number between the square brackets in the first `Received:` line, the one with `by mail.cornershop.example`.
+1. Task 3: The same command opens the other mail: `less mail/today.eml`
+2. Task 3: This puts the two mails side by side, and shows only what differs: `diff mail/november.eml mail/today.eml`
+3. Task 4: Every mail server on the way adds a `Received:` line **on top**. So the top one was written last, by our own server. The sender can invent the lines below it.
+4. Task 4: Show only those lines of today's mail: `grep -A 1 Received: mail/today.eml`
+5. Task 4: The answer is the number between the square brackets in the first `Received:` line, the one with `by mail.cornershop.example`.
 
 ## Afterwards
 

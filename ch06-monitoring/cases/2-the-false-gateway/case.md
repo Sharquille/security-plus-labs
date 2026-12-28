@@ -19,9 +19,9 @@ Every computer sends its internet traffic to the gateway, here 10.6.0.1. To find
 
 ## Hints
 
-1. Answers have the words `is-at`. Show only the answers about the gateway: `tcpdump -n -r arp.pcap | grep '10.6.0.1 is-at'`
-2. Two different MAC addresses follow `is-at`. Count them: `tcpdump -n -r arp.pcap | grep '10.6.0.1 is-at' | grep -o 'is-at [0-9a-f:]*' | sort | uniq -c`
-3. The real gateway answers when somebody asks. The false one keeps shouting without being asked, so it has many more answers.
+1. Task 3: Answers have the words `is-at`. Show only the answers about the gateway: `tcpdump -n -r arp.pcap | grep '10.6.0.1 is-at'`
+2. Task 3: Two different MAC addresses follow `is-at`. Count them: `tcpdump -n -r arp.pcap | grep '10.6.0.1 is-at' | grep -o 'is-at [0-9a-f:]*' | sort | uniq -c`
+3. Task 4: The real gateway answers when somebody asks. The false one keeps shouting without being asked, so it has many more answers.
 
 ## Afterwards
 

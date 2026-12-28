@@ -14,14 +14,16 @@ The card company writes: "Your shop accepts TLS 1.0 and 1.1. Those are too old a
 2. See for yourself which versions the shop accepts: `nmap --script ssl-enum-ciphers -p 443 shop`
 3. Go to the shop: `ssh shop`
 4. Make its web server allow only TLS 1.2 and 1.3. This file has its settings. Ctrl+O and Enter saves, and Ctrl+X leaves: `nano /etc/nginx/nginx.conf`
-5. The web server only reads its settings when you tell it to. Check them, then load them: `nginx -t && nginx -s reload`
-6. Type `exit` once, so you are back on the scanner, and scan again: `nmap --script ssl-enum-ciphers -p 443 shop`
+5. The web server nginx only reads its settings when you tell it to. Let it check them first, and then load them.
+6. Type `exit` once, so you are back on the scanner, and scan again as in task 2. TLS 1.0 and 1.1 must be gone.
 7. Type `exit` until your own computer's name is back. Then see if it worked: `./lab.sh check`
 
 ## Hints
 
-1. In the scan, look for the lines `TLSv1.0:` and `TLSv1.1:`. They must disappear.
-2. In the file, find the line that starts with `ssl_protocols`. Delete `TLSv1` and `TLSv1.1` from it, and keep the semicolon at the end.
+1. Task 4: Find the line that starts with `ssl_protocols`.
+2. Task 4: Delete `TLSv1` and `TLSv1.1` from that line, and keep the semicolon at the end.
+3. Task 5: `-t` tests the settings, and `-s reload` loads them: `nginx -t && nginx -s reload`
+4. Task 6: Look for the lines `TLSv1.0:` and `TLSv1.1:`. If they are still there, the web server didn't load your change.
 
 ## Afterwards
 

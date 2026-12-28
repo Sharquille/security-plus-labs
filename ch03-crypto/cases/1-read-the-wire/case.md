@@ -16,9 +16,9 @@ Two people signed in to the shop, one after the other. A third person recorded e
 
 ## Hints
 
-1. In `less`, type `/password` and press Enter to jump to the first match.
-2. Port 80 is HTTP, without encryption. Port 443 is HTTPS, with it. Look at one port at a time: `tcpdump -A -r wire.pcap port 80`
-3. The line you want looks like `name=ana&password=...`. The password is the part after the last `=`.
+1. Task 2: In `less`, type `/password` and press Enter to jump to the first match.
+2. Task 3: Port 80 is HTTP, without encryption. Port 443 is HTTPS, with it. Look at one port at a time: `tcpdump -A -r wire.pcap port 80`
+3. Task 3: The line you want looks like `name=ana&password=...`. The password is the part after the last `=`.
 
 ## Afterwards
 

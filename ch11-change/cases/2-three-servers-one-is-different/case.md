@@ -16,18 +16,18 @@ Let a script do the looking.
 2. Read the agreed settings, the **baseline**: `cat baseline/nginx.conf`
 3. Finish the script that somebody started. It must show the name of each server whose `/etc/nginx/nginx.conf` differs from the baseline, and nothing else. Ctrl+O and Enter saves, and Ctrl+X leaves: `nano check.sh`
 4. Run it: `./check.sh`
-5. Repair the server that it names: send it the baseline with `scp`, and let its web server load it with `ssh`.
-6. Type `exit`. Then see if it worked: `./lab.sh check`
+5. Repair the server that it names: give it the baseline, and let its web server load it. You can do both from here, with `scp` and `ssh`.
+6. Run your script once more. If it shows nothing, everything is as agreed.
+7. Type `exit`. Then see if it worked: `./lab.sh check`
 
 ## Hints
 
-1. The script already goes past all three servers. In each round, `$server` is the name of one. Only the comparing is missing.
-2. `ssh $server cat FILE` shows a file from that server. `cmp -s` compares two files silently. `||` means "if not, then".
-3. Put this in place of the line that starts with `#`: `ssh $server cat /etc/nginx/nginx.conf | cmp -s - baseline/nginx.conf || echo $server`
-4. Ctrl+O and Enter saves, and Ctrl+X leaves. Run it: `./check.sh`
-5. Repair the server, with its name in place of NAME: `scp baseline/nginx.conf NAME:/etc/nginx/nginx.conf`
-6. Let its web server load that: `ssh NAME nginx -s reload`
-7. Run the script once more. If it shows nothing, everything is as agreed.
+1. Task 3: The script already goes past all three servers. In each round, `$server` is the name of one. Only the comparing is missing.
+2. Task 3: `ssh $server cat FILE` shows a file from that server. `cmp -s` compares two files silently. `||` means "if not, then".
+3. Task 3: Put this in place of the line that starts with `#`: `ssh $server cat /etc/nginx/nginx.conf | cmp -s - baseline/nginx.conf || echo $server`
+4. Task 5: Send it the baseline, with the server's name in place of NAME: `scp baseline/nginx.conf NAME:/etc/nginx/nginx.conf`
+5. Task 5: Let its web server load that: `ssh NAME nginx -s reload`
+6. Task 6: If it still names a server, that one doesn't have the baseline yet. Go back to task 5.
 
 ## Afterwards
 

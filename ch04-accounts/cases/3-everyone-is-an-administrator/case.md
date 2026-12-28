@@ -13,16 +13,17 @@ new exam: 3.2, 4.5
 1. Go to the server, in this window. The line will then start with `server:~#`: `./lab.sh shell server`
 2. See what Ben, from support, may do now. `sudo` lets a person run a command as administrator: `sudo -l -U ben`
 3. Change that rule: the support team may run `/usr/local/bin/restart-shop` as administrator, without a password, and nothing else. The rule is in a file of its own. Ctrl+O and Enter saves, and Ctrl+X leaves: `nano /etc/sudoers.d/support`
-4. Check it for mistakes, because a broken file stops `sudo` for everybody: `visudo -c`
-5. Support can now start that one program as administrator. Make sure that nobody in support can change what it does. See who may write to it: `ls -l /usr/local/bin/restart-shop`
-6. Take that right away from support, with `chmod`.
-7. Type `exit` until your own computer's name is back. Then see if it worked: `./lab.sh check`
+4. A mistake in that file stops `sudo` for everybody. Let `visudo` check it.
+5. Support can now start that one program as administrator. So nobody in support may change what it does. Find out who may write to it, and correct that.
+6. Type `exit` until your own computer's name is back. Then see if it worked: `./lab.sh check`
 
 ## Hints
 
-1. In the rule, the last word is the list of allowed commands. `ALL` means everything. Put the one command there instead. The editor warns that the file is read-only, but as administrator you can save it.
-2. The line becomes: `%support ALL=(root) NOPASSWD: /usr/local/bin/restart-shop`
-3. In `ls -l`, the second three letters are for the group. The group `support` may, so they could put anything in it and run that as administrator. Take that right away: `chmod g-w /usr/local/bin/restart-shop`
+1. Task 3: In the rule, the last word is the list of allowed commands. `ALL` means everything. Put the one command there instead. The editor warns that the file is read-only, but as administrator you can save it.
+2. Task 3: The line becomes: `%support ALL=(root) NOPASSWD: /usr/local/bin/restart-shop`
+3. Task 4: `-c` means that it only checks: `visudo -c`
+4. Task 5: See its rights: `ls -l /usr/local/bin/restart-shop`
+5. Task 5: The second three letters are for the group. The group `support` may write, so they could put anything in it and run that as administrator. Take that right away: `chmod g-w /usr/local/bin/restart-shop`
 
 ## Afterwards
 

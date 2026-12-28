@@ -14,20 +14,21 @@ Forwarded mail comes from another address, so SPF fails. Then only the signature
 
 1. Go to the partner's computer, in this window. The line will then start with `partner:~#`: `./lab.sh shell partner`
 2. See what happens to each mail. One is from last week, one from today, and one is a fake: `judge mail/*.eml`
-3. Ask the DNS server for the key called `june`. Every signature says which key made it: `dig +short TXT june._domainkey.cornershop.example`
-4. Ask for the other key, `december`: `dig +short TXT december._domainkey.cornershop.example`
+3. Every signature says which key made it. Ask the DNS server for the key called `june`: `dig +short TXT june._domainkey.cornershop.example`
+4. The new key is called `december`. Ask for that one too, and compare the answers.
 5. Go to the DNS server: `ssh dns`
-6. Publish the key that is missing. The public keys are in the folder where you arrive, and the DNS server's records are in `/etc/dnsmasq.conf`.
+6. Publish what is missing. The public keys are in the folder where you arrive, and the DNS server's records are in `/etc/dnsmasq.conf`.
 7. Load it: `restart-dns`
-8. Type `exit` once, so you are back at the partner's computer, and judge the mails again. Only the fake may be refused: `judge mail/*.eml`
+8. Type `exit` once, so you are back at the partner's computer, and judge the mails again. Only the fake may be refused.
 9. Type `exit` until your own computer's name is back. Then see if it worked: `./lab.sh check`
 
 ## Hints
 
-1. The answer for `december` is empty. The mail team signs with the new private key, but nobody published the **public** key that goes with it. So nobody can check the signature.
-2. A record for it looks like the one for `june`, with another name and another key. The key is in `december.pub`.
-3. The key is long, so don't type it. This adds the whole line to the file: `echo "txt-record=december._domainkey.cornershop.example,\"v=DKIM1; k=rsa; p=$(cat december.pub)\"" >> /etc/dnsmasq.conf`
-4. Keep the line for `june`. Mail that was signed with it may still be on its way. Then: `restart-dns`
+1. Task 4: Only the name changes: `dig +short TXT december._domainkey.cornershop.example`
+2. Task 4: The answer is empty. The mail team signs with the new private key, but nobody published the **public** key that goes with it. So nobody can check the signature.
+3. Task 6: A record for it looks like the one for `june`, with another name and another key. Keep the line for `june`: mail that was signed with it may still be on its way.
+4. Task 6: The key is long, so don't type it. This adds the whole line to the file: `echo "txt-record=december._domainkey.cornershop.example,\"v=DKIM1; k=rsa; p=$(cat december.pub)\"" >> /etc/dnsmasq.conf`
+5. Task 8: It is the command from task 2. If today's mail is still refused, look at your new line once more, and don't forget task 7.
 
 ## Afterwards
 

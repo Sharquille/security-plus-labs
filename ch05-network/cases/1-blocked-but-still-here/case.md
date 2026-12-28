@@ -14,15 +14,15 @@ new exam: 4.1
 2. See that the website still answers them, then type `exit`: `curl -m 3 http://web`
 3. Go to the firewall. The line will then start with `fw:~#`: `./lab.sh shell fw`
 4. Read the rules for traffic that passes through, with their numbers: `iptables -L FORWARD -n --line-numbers`
-5. Follow the attacker through the rules, from top to bottom, and see why the block does nothing. Then change the rules with `iptables`, so that it works. Other visitors must still reach the website.
+5. Follow the attacker through the rules, and find out why the block does nothing. Then change the rules with `iptables`, so that it works. Other visitors must still reach the website.
 6. Type `exit`. Then see if it worked: `./lab.sh check`
 
 ## Hints
 
-1. A firewall reads its rules from top to bottom, and **stops at the first one that fits**. Which rule does the attacker meet first?
-2. Rule 2 lets everybody reach the website on port 80. The block comes after it, so it is never reached.
-3. Put the block on top. `-I` means insert, and `1` is the place: `iptables -I FORWARD 1 -s 10.5.1.66 -j DROP`
-4. Look again at the numbers. The old rule at the bottom does nothing, so delete it, with its number in place of NUMBER: `iptables -D FORWARD NUMBER`
+1. Task 5: A firewall reads its rules from top to bottom, and **stops at the first one that fits**. Which rule does the attacker meet first?
+2. Task 5: Rule 2 lets everybody reach the website on port 80. The block comes after it, so it is never reached.
+3. Task 5: Put the block on top. `-I` means insert, and `1` is the place: `iptables -I FORWARD 1 -s 10.5.1.66 -j DROP`
+4. Task 5: Look again at the numbers. The old rule at the bottom does nothing, so delete it, with its number in place of NUMBER: `iptables -D FORWARD NUMBER`
 
 ## Afterwards
 

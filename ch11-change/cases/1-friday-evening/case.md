@@ -14,18 +14,18 @@ Monday's copy would also undo the changes that were good. One of those is a secu
 
 1. Go to the server, in this window. The line will then start with `web1:~#`: `./lab.sh shell web1`
 2. The settings are kept in Git, which remembers every change. Go to their folder: `cd /etc/nginx`
-3. See who changed what: `git log --oneline`
-4. Find the change that broke the website. This shows what each one did. The arrow keys move, and `q` leaves: `git log -p`
-5. Undo **only that one**, with `git revert`.
-6. Check the settings, and load them: `nginx -t && nginx -s reload`
-7. Type `exit`. Then see if it worked: `./lab.sh check`
+3. Find the change that broke the website. `git log` shows the history, and with `-p` also what each change did.
+4. Undo **only that one**, with `git revert`. The history must keep both the mistake and its repair.
+5. Let the web server nginx check its settings, and then load them.
+6. Type `exit`. Then see if it worked: `./lab.sh check`
 
 ## Hints
 
-1. The newest change is on top. Lines with `-` went away, and lines with `+` are new.
-2. Visitors use port 80. Which change moved the website to another port?
-3. Every change has a short code in front of it. Undo the bad one, with its code in place of CODE: `git revert --no-edit CODE`
-4. Look at the list again. The bad change is still there, and above it is a new one that undoes it: `git log --oneline`
+1. Task 3: The history in short, newest first: `git log --oneline`
+2. Task 3: With what each change did. Lines with `-` went away, and lines with `+` are new. The arrow keys move, and `q` leaves: `git log -p`
+3. Task 3: Visitors use port 80. Which change moved the website to another port?
+4. Task 4: Every change has a short code in front of it. Use the code of the bad one in place of CODE: `git revert --no-edit CODE`
+5. Task 5: `-t` tests the settings, and `-s reload` loads them: `nginx -t && nginx -s reload`
 
 ## Afterwards
 

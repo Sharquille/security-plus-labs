@@ -1,8 +1,6 @@
 > ./lab.sh shell server
 > ls -l /srv/shop /backup
 < READ-ME\.txt
-> cat /root/.ssh/authorized_keys
-< help@quick-support
 nano nano /root/.ssh/authorized_keys | /root/.ssh/authorized_keys
 - quick-support
 work DATE = echo 2026-12-22
