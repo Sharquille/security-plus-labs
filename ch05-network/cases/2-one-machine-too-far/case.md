@@ -13,10 +13,11 @@ new exam: 3.2, 4.1
 The website only needs two things: visitors reach it on port 80, and it reaches the database on the machine `office`, on port 5432.
 
 1. Go to the website's machine, in this window. The line will then start with `web:~#`: `./lab.sh shell web`
-2. Imagine that an attacker took over this machine. See how far they get: `ssh office hostname`. Then type `exit`.
+2. Imagine that an attacker took over this machine. See how far they get, and type `exit` afterwards: `ssh office hostname`
 3. Go to the firewall. The line will then start with `fw:~#`: `./lab.sh shell fw`
-4. Read the rules, and take away what the website doesn't need: `iptables -L FORWARD -n --line-numbers`
-5. Type `exit`. Then see if it worked: `./lab.sh check`
+4. Read the rules, with their numbers: `iptables -L FORWARD -n --line-numbers`
+5. Which rules allow more than those two things? Delete them, with `iptables -D`.
+6. Type `exit`. Then see if it worked: `./lab.sh check`
 
 ## Hints
 

@@ -1,0 +1,17 @@
+> ./lab.sh shell partner
+> curl http://storage/public/logo.txt
+> curl http://storage/private/customers.csv
+! denied
+> ssh storage
+nano nano /srv/policy.json | /srv/policy.json
+= shop-files/\*" => "Resource": "arn:aws:s3:::shop-files/public/*"
+> exit
+> curl http://storage/private/customers.csv
+< Access denied
+> curl http://storage/public/logo.txt
+! denied
+> curl -H "X-Key: key-finance-31" http://storage/private/customers.csv
+! denied
+> exit
+> ./lab.sh check
+< Solved

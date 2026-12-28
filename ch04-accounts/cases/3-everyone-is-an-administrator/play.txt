@@ -1,0 +1,13 @@
+> ./lab.sh shell server
+> sudo -l -U ben
+< ALL
+nano nano /etc/sudoers.d/support | /etc/sudoers.d/support
+= support => %support ALL=(root) NOPASSWD: /usr/local/bin/restart-shop
+> visudo -c
+< parsed OK
+> ls -l /usr/local/bin/restart-shop
+< rwxrwxr-x .*support
+> chmod g-w /usr/local/bin/restart-shop
+> exit
+> ./lab.sh check
+< Solved

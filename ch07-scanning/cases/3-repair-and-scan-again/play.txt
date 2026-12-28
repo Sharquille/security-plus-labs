@@ -1,0 +1,15 @@
+> ./lab.sh shell scanner
+> nmap --script ssl-enum-ciphers -p 443 shop
+< TLSv1\.0:
+< TLSv1\.1:
+> ssh shop
+nano nano /etc/nginx/nginx.conf | /etc/nginx/nginx.conf
+= ssl_protocols => ssl_protocols TLSv1.2 TLSv1.3;
+> nginx -t && nginx -s reload
+< successful
+> exit
+> nmap --script ssl-enum-ciphers -p 443 shop
+! TLSv1\.[01]:
+> exit
+> ./lab.sh check
+< Solved

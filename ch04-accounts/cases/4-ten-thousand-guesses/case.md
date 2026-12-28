@@ -13,18 +13,19 @@ new exam: 4.1, 4.5
 1. Go to Ana's laptop, in this window. The line will then start with `laptop:~#`: `./lab.sh shell laptop`
 2. Give the server the **public** half of Ana's key pair, which is in the folder `keys`. It asks for Ana's password one last time. The screen stays empty while you type it. You can ignore the lines with `expr`: `ssh-copy-id -i keys/ana.pub ana@server`
 3. Make sure that the key works. `exit` brings you back: `ssh -i keys/ana ana@server`
-4. Go to the server as administrator, and make it refuse passwords from everybody. Stay signed in there until you know that the next two tasks work: `ssh server`
-5. Open a **second** Terminal window, and go to Ana's laptop there: `./lab.sh shell laptop`
-6. See if Ana can still sign in with her key. If not, repair it in the first window: `ssh -i keys/ana ana@server`
-7. Type `exit` in both windows, until your own computer's name is back. Then see if it worked: `./lab.sh check`
+4. Go to the server as administrator. Stay signed in there until you know that the later tasks work: `ssh server`
+5. Make it refuse passwords from everybody. Put the new settings in a file of their own. Ctrl+O and Enter saves, and Ctrl+X leaves: `nano /etc/ssh/sshd_config.d/keys-only.conf`
+6. Check your settings for mistakes, then let the server read them: `sshd -t && pkill -HUP -o sshd`
+7. Open a **second** Terminal window, and go to Ana's laptop there: `./lab.sh shell laptop`
+8. See if Ana can still sign in with her key. If not, repair it in the first window: `ssh -i keys/ana ana@server`
+9. Type `exit` in both windows, until your own computer's name is back. Then see if it worked: `./lab.sh check`
 
 ## Hints
 
 1. The program that lets people in is `sshd`. See what it allows now: `sshd -T | grep -i -E 'password|interactive'`
-2. Put your settings in a file of their own: `nano /etc/ssh/sshd_config.d/keys-only.conf`
-3. It needs these two lines, because there are two ways to ask for a password: `PasswordAuthentication no` and `KbdInteractiveAuthentication no`. Ctrl+O and Enter saves, and Ctrl+X leaves.
-4. Check for mistakes, then let the program read its settings again: `sshd -t && pkill -HUP -o sshd`
-5. The window where you are still signed in is your way back if you made a mistake. That is how you avoid locking yourself out.
+2. There are two ways to ask for a password, so your file needs two lines. The first one is: `PasswordAuthentication no`
+3. The second one is: `KbdInteractiveAuthentication no`
+4. The window where you are still signed in is your way back if you made a mistake. That is how you avoid locking yourself out.
 
 ## Afterwards
 

@@ -1,0 +1,15 @@
+> ./lab.sh shell visitor
+> curl -G http://server/search --data-urlencode "q=tea"
+< Green tea
+> curl -G http://server/search --data-urlencode "q=x' UNION SELECT name, card FROM customers --"
+< 4000
+> ssh server
+nano nano /srv/shop/shop.py | /srv/shop/shop.py
+= return.*FROM products => return db.execute("SELECT name, price FROM products WHERE name LIKE ?", ("%" + words + "%",)).fetchall()
+> restart-shop
+> exit
+> curl -G http://server/search --data-urlencode "q=x' UNION SELECT name, card FROM customers --"
+! 4000
+> exit
+> ./lab.sh check
+< Solved

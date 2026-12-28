@@ -13,12 +13,15 @@ new exam: 1.3
 It can't wait: whoever has the key can pretend to be the shop.
 
 1. Go to the authority, in this window. The line will then start with `ca:~#`: `./lab.sh shell ca`
-2. Revoke the stolen certificate. It is `issued/shop.crt`.
-3. Make a new list of revoked certificates, `ca.crl`, and copy it to the machine `client`.
-4. Go to the shop, and make a **new key** there, with a request for a certificate: `ssh shop`
-5. Send the request to `ca`. Type `exit`, so you are back there, and sign it.
-6. Send the new certificate to the shop. Go there once more, and let the web server load it: `ssh shop`
-7. Type `exit` until your own computer's name is back. Then see if it worked: `./lab.sh check`
+2. Revoke the stolen certificate, `issued/shop.crt`, with `openssl ca`. The authority's settings are in `ca.cnf`.
+3. Make a new list of revoked certificates, `ca.crl`. That is also a job for `openssl ca`.
+4. Copy the list to the machine `client`, with `scp`.
+5. Go to the shop: `ssh shop`
+6. Make a **new key** there, and a request for a certificate, with `openssl req`. The new key goes in the place of the old one, `/etc/nginx/shop.key`.
+7. Send the request to `ca` with `scp`. Then type `exit`, so you are back there, and sign it with `openssl ca`.
+8. Send the new certificate to the shop with `scp`, as `/etc/nginx/shop.crt`. Then go there once more: `ssh shop`
+9. Let the web server load it: `nginx -s reload`
+10. Type `exit` until your own computer's name is back. Then see if it worked: `./lab.sh check`
 
 ## Hints
 

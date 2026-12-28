@@ -12,7 +12,7 @@ new exam: 4.8
 
 1. Go to the analyst's computer, in this window. The line will then start with `analyst:~#`: `./lab.sh shell analyst`
 2. Three machines each kept a log. Look at the start of all three, and at how each one writes the time: `head -n 4 logs/*`
-3. Put the thief's steps in the right order. The web server was attacked when a file was sent to `/upload`.
+3. Find the thief in all three logs with `grep`, and put the steps in the right order. The web server was attacked when a file was sent to `/upload`.
 4. How many minutes after that attack did the thief sign in? Type `exit`, so you are back on your own computer. Then give the number, in place of MINUTES: `./lab.sh check MINUTES`
 
 ## Hints

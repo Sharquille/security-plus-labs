@@ -1,0 +1,19 @@
+> ./lab.sh shell web1
+> for name in till labels report; do run-allowed $name; done
+< labels works
+< till: not on the list
+< report: not on the list
+> cat vendor/fingerprints.txt
+> cd /opt/tools && sha256sum *
+> diff /root/vendor/report /opt/tools/report
+< stranger
+> cp /root/vendor/report /opt/tools/report
+> cd /opt/tools && sha256sum * > /etc/allowed.sha256
+> cat /etc/allowed.sha256
+> for name in till labels report; do run-allowed $name; done
+< till works
+< labels works
+< report works
+> exit
+> ./lab.sh check
+< Solved

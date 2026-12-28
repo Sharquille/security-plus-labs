@@ -12,15 +12,17 @@ new exam: 3.4, 4.7
 
 1. Go to the server, in this window. The line will then start with `server:~#`: `./lab.sh shell server`
 2. Look at the damage, and at the backups: `ls -l /srv/shop /backup`
-3. See who can sign in as administrator. The attacker left a key behind. Find it in the list of trusted keys, and remove only that one: `cat /root/.ssh/authorized_keys`
-4. Find the **newest backup that is still good**.
-5. Remove the locked files and the note from `/srv/shop`, and put the good files back.
-6. Type `exit` until your own computer's name is back. Then see if it worked: `./lab.sh check`
+3. See who can sign in as administrator. This is the list of trusted keys: `cat /root/.ssh/authorized_keys`
+4. The attacker left a key behind. Remove only that one. Ctrl+K deletes a line, Ctrl+O and Enter saves, and Ctrl+X leaves: `nano /root/.ssh/authorized_keys`
+5. Find the **newest backup that is still good**. `tar -tzf` shows what is in a backup, without unpacking it.
+6. Remove the locked files and the note from `/srv/shop`, with `rm`.
+7. Put the good files back in `/srv/shop`, with `tar`.
+8. Type `exit` until your own computer's name is back. Then see if it worked: `./lab.sh check`
 
 ## Hints
 
-1. Do this on the server, never on your own computer. The name at the end of each key says whose it is. `ch09-incidents` belongs to the lab. Delete the other line. Ctrl+K deletes it, Ctrl+O and Enter saves, and Ctrl+X leaves: `nano /root/.ssh/authorized_keys`
-2. Look into a backup without unpacking it. Do this for each one, starting with the newest: `tar -tzf /backup/2026-12-26.tar.gz`
+1. Do this on the server, never on your own computer. The name at the end of each key says whose it is. `ch09-incidents` belongs to the lab. Delete the other line.
+2. Look into a backup without unpacking it. Do this for each one, starting with the newest, 2026-12-26, in place of DATE: `tar -tzf /backup/DATE.tar.gz`
 3. A backup with `.locked` files was made **after** the attack. You need the newest one without them.
 4. On the server, clear the folder: `rm /srv/shop/*`
 5. Unpack the good one, with its date in place of DATE: `tar -xzf /backup/DATE.tar.gz -C /srv/shop`

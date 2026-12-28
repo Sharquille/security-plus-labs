@@ -1,0 +1,18 @@
+> ./lab.sh shell partner
+> judge mail/*.eml
+< refused
+> dig +short TXT june._domainkey.cornershop.example
+< DKIM1
+> dig +short TXT december._domainkey.cornershop.example
+! DKIM1
+> ssh dns
+> echo "txt-record=december._domainkey.cornershop.example,\"v=DKIM1; k=rsa; p=$(cat december.pub)\"" >> /etc/dnsmasq.conf
+> restart-dns
+> exit
+> dig +short TXT december._domainkey.cornershop.example
+< DKIM1
+> judge mail/*.eml
+< delivered
+> exit
+> ./lab.sh check
+< Solved

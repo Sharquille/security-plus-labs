@@ -14,16 +14,17 @@ The server needs its website (port 80) and SSH (port 22). Nothing else.
 
 1. Go to the server, in this window. The line will then start with `server:~#`: `./lab.sh shell server`
 2. See which programs wait for visitors, and on which port. The line with 127.0.0.11 belongs to Docker, so ignore it: `netstat -tlnp`
-3. End the two that nobody needs, and remove their packages, so that a restart can't bring them back.
-4. Type `exit`. Then see if it worked: `./lab.sh check`
+3. End the two that nobody needs, with `pkill`.
+4. Remove their packages with `apk`, so that a restart can't bring them back. On Ubuntu that would be `apt`.
+5. Look again. Only 22 and 80 may be left: `netstat -tlnp`
+6. Type `exit`. Then see if it worked: `./lab.sh check`
 
 ## Hints
 
 1. Ports 80 and 22 stay. That leaves 21 and 23. Do you know them? 21 is FTP, and 23 is Telnet. Both send passwords without encryption.
 2. End the programs. Their names are in the last column of the list: `pkill vsftpd; pkill telnetd`
 3. Which package does a file come from? Ask for both: `apk info --who-owns /usr/sbin/vsftpd /usr/sbin/telnetd`
-4. Remove both packages. On Ubuntu it would be `apt remove`: `apk del vsftpd busybox-extras`
-5. Look again. Only 22 and 80 may be left: `netstat -tlnp`
+4. Remove both packages: `apk del vsftpd busybox-extras`
 
 ## Afterwards
 

@@ -1,0 +1,12 @@
+> ./lab.sh shell scanner
+> cat rule.txt
+screen less findings.csv
+< number,machine
+> sort -t , -k 4 -rn findings.csv | head -3
+< test room
+> grep ',yes,internet$' findings.csv
+> grep ',yes,internet$' findings.csv | sort -t , -k 4 -rn
+< \A(?P<NUMBER>LAB-\d+)
+> exit
+> ./lab.sh check {NUMBER}
+< Solved

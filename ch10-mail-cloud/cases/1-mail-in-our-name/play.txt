@@ -1,0 +1,14 @@
+> ./lab.sh shell partner
+> judge mail/*.eml
+> cat who-sends.txt
+> ssh dns
+nano nano /etc/dnsmasq.conf | /etc/dnsmasq.conf
+= v=spf1 => txt-record=cornershop.example,"v=spf1 ip4:198.51.100.25 ip4:198.51.100.80 -all"
+= p=none => txt-record=_dmarc.cornershop.example,"v=DMARC1; p=reject"
+> restart-dns
+> exit
+> judge mail/*.eml
+< refused
+> exit
+> ./lab.sh check
+< Solved

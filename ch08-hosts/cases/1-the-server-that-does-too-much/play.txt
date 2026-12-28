@@ -1,0 +1,14 @@
+> ./lab.sh shell server
+> netstat -tlnp
+< :21 .*vsftpd
+< :23 .*telnetd
+> pkill vsftpd; pkill telnetd
+> apk info --who-owns /usr/sbin/vsftpd /usr/sbin/telnetd
+< busybox-extras
+> apk del vsftpd busybox-extras
+< Purging|OK
+> netstat -tlnp
+! :2[13] 
+> exit
+> ./lab.sh check
+< Solved

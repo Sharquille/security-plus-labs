@@ -1,0 +1,26 @@
+> ./lab.sh shell laptop
+> ssh-copy-id -i keys/ana.pub ana@server
+< assword:
+& tea-and-cake-42
+< added: 1
+> ssh -i keys/ana ana@server
+< server:
+> exit
+> ssh server
+> sshd -T | grep -i -E 'password|interactive'
+< (?i)passwordauthentication yes
+nano nano /etc/ssh/sshd_config.d/keys-only.conf | /etc/ssh/sshd_config.d/keys-only.conf
++ PasswordAuthentication no
++ KbdInteractiveAuthentication no
+> sshd -t && pkill -HUP -o sshd
+window 2
+> ./lab.sh shell laptop
+> ssh -i keys/ana ana@server
+< server:
+> exit
+> exit
+window 1
+> exit
+> exit
+> ./lab.sh check
+< Solved

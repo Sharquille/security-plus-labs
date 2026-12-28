@@ -1,0 +1,17 @@
+> ./lab.sh shell server
+> netstat -tlnp
+< :4444 .* (?P<PID>\d+)/
+> ls -l /proc/{PID}/exe
+< \(deleted\)
+> cp /proc/{PID}/exe /root/program.bin
+> sha256sum program.bin
+< (?P<HASH>\w{64})
+> scp program.bin analyst:evidence/
+> ssh analyst
+nano sha256sum evidence/program.bin > evidence/custody.txt; date >> evidence/custody.txt; nano evidence/custody.txt | evidence/custody.txt
++ Collected by Sam
+> exit
+> kill {PID}
+> exit
+> ./lab.sh check
+< Solved

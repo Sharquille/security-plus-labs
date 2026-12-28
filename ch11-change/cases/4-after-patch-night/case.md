@@ -16,8 +16,8 @@ new exam: 1.2, 4.1
 2. Try the three programs: `for name in till labels report; do run-allowed $name; done`
 3. See the fingerprints that the maker published. The maker's files are in the same folder: `cat vendor/fingerprints.txt`
 4. Compare them with the fingerprints of what is really installed: `cd /opt/tools && sha256sum *`
-5. Is a program something else than the maker made? Then put the maker's file in its place.
-6. Write the new list, with only what the maker made. It is the file `/etc/allowed.sha256`.
+5. Is a program something else than the maker made? `diff` shows what is different. Put the maker's file in its place, with `cp`.
+6. Make the new list with `sha256sum`, with only what the maker made. It is the file `/etc/allowed.sha256`.
 7. Try the three programs again. Each one should say that it works: `for name in till labels report; do run-allowed $name; done`
 8. Type `exit`. Then see if it worked: `./lab.sh check`
 

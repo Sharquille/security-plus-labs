@@ -13,10 +13,13 @@ new exam: 4.7, 4.8
 1. Go to the server, in this window. The line will then start with `server:~#`: `./lab.sh shell server`
 2. Find the program's number (PID), but don't end it yet. The number is in the last column: `netstat -tlnp`
 3. See which file it is, with the number in place of PID: `ls -l /proc/PID/exe`
-4. Save a copy of the program, and send it to the analyst's computer, into the folder `evidence`.
-5. On the analyst's computer, write a file `evidence/custody.txt` with who collected it, when, and its SHA-256 fingerprint.
-6. Type `exit` once, so you are back on the server. Only now end the program.
-7. Type `exit` until your own computer's name is back. Then see if it worked: `./lab.sh check`
+4. Save a copy of the program with `cp`. Then send it to the analyst's computer with `scp`, into the folder `evidence`.
+5. Go to the analyst's computer: `ssh analyst`
+6. Write a file `evidence/custody.txt` there, with who collected it, when, and its SHA-256 fingerprint. `sha256sum` makes the fingerprint, and `nano` opens the file.
+7. Type `exit` once, so you are back on the server. Only now end the program, with `kill`.
+8. Type `exit` until your own computer's name is back. Then see if it worked: `./lab.sh check`
+
+If you end the program too early, start the case again.
 
 If you end the program too early, start the case again.
 
@@ -25,9 +28,8 @@ If you end the program too early, start the case again.
 1. `(deleted)` means that the program removed its own file from the disk. It now exists **only while it runs**. End it, and the evidence is gone.
 2. Linux still lets you copy it, through the running program. Use your number in place of PID: `cp /proc/PID/exe /root/program.bin`
 3. Make its fingerprint, then send it: `sha256sum program.bin` and `scp program.bin analyst:evidence/`
-4. Go to the analyst's computer: `ssh analyst`
-5. Write the fingerprint, the date and your name into the file. This makes the first line, and `nano` lets you add the rest. Ctrl+O and Enter saves, and Ctrl+X leaves: `sha256sum evidence/program.bin > evidence/custody.txt; date >> evidence/custody.txt; nano evidence/custody.txt`
-6. Compare it with the fingerprint from the server. If they are the same, type `exit`, and end the program there: `kill PID`
+4. On the analyst's computer, write the fingerprint, the date and your name into the file. This makes the first line, and `nano` lets you add the rest. Ctrl+O and Enter saves, and Ctrl+X leaves: `sha256sum evidence/program.bin > evidence/custody.txt; date >> evidence/custody.txt; nano evidence/custody.txt`
+5. Compare it with the fingerprint from the server. If they are the same, type `exit`, and end the program there: `kill PID`
 
 ## Afterwards
 

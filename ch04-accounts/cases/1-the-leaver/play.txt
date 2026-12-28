@@ -1,0 +1,22 @@
+> ./lab.sh shell laptop
+> ssh -i keys/mia mia@server
+< server:
+> exit
+< laptop:
+> ssh server
+> cat /home/mia/.ssh/authorized_keys
+< ssh-ed25519
+> chage -l mia
+< Account expires\s*: never
+> usermod --lock --expiredate 1 mia
+> exit
+> ssh -i keys/mia mia@server
+< assword:
+& nonsense
+< assword:
+stop
+< laptop:
+> exit
+> ./lab.sh check
+< Solved
+known userdel -r

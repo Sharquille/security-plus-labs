@@ -12,16 +12,16 @@ The card company writes: "Your shop accepts TLS 1.0 and 1.1. Those are too old a
 
 1. Go to the scanner, in this window. The line will then start with `scanner:~#`: `./lab.sh shell scanner`
 2. See for yourself which versions the shop accepts: `nmap --script ssl-enum-ciphers -p 443 shop`
-3. Go to the shop, and make its web server allow only TLS 1.2 and 1.3: `ssh shop`
-4. Type `exit` once, so you are back on the scanner, and scan again: `nmap --script ssl-enum-ciphers -p 443 shop`
-5. Type `exit` until your own computer's name is back. Then see if it worked: `./lab.sh check`
+3. Go to the shop: `ssh shop`
+4. Make its web server allow only TLS 1.2 and 1.3. This file has its settings. Ctrl+O and Enter saves, and Ctrl+X leaves: `nano /etc/nginx/nginx.conf`
+5. The web server only reads its settings when you tell it to. Check them, then load them: `nginx -t && nginx -s reload`
+6. Type `exit` once, so you are back on the scanner, and scan again: `nmap --script ssl-enum-ciphers -p 443 shop`
+7. Type `exit` until your own computer's name is back. Then see if it worked: `./lab.sh check`
 
 ## Hints
 
 1. In the scan, look for the lines `TLSv1.0:` and `TLSv1.1:`. They must disappear.
-2. On the shop, the web server's settings are in one file. Ctrl+O and Enter saves, and Ctrl+X leaves: `nano /etc/nginx/nginx.conf`
-3. Find the line that starts with `ssl_protocols`. Delete `TLSv1` and `TLSv1.1` from it, and keep the semicolon at the end.
-4. The program only reads its settings when you tell it to. Check them, then load them: `nginx -t && nginx -s reload`
+2. In the file, find the line that starts with `ssl_protocols`. Delete `TLSv1` and `TLSv1.1` from it, and keep the semicolon at the end.
 
 ## Afterwards
 

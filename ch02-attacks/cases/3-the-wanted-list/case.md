@@ -11,10 +11,12 @@ The security team sends every branch a list: "These three files steal passwords.
 ## Your job
 
 1. Go to the pc, in this window. The line will then start with `pc:~#`: `./lab.sh shell pc`
-2. Read the list, then look at the files: `cat wanted.txt` and `ls downloads`
-3. One of the wanted files is here under another name. Find it by its fingerprint, not by its name.
-4. Put it away safely: move it to the folder `quarantine`, and take away every right to open or start it. Leave the other files alone.
-5. Type `exit` until your own computer's name is back. Then see if it worked: `./lab.sh check`
+2. Read the security team's list: `cat wanted.txt`
+3. See which files are here: `ls downloads`
+4. One of the wanted files is here under another name. Make a fingerprint of each file with `sha256sum`, and find the one that is on the list.
+5. Move that file to the folder `quarantine`, with `mv`. Leave the other files alone.
+6. Take away every right to open or start it, with `chmod`.
+7. Type `exit` until your own computer's name is back. Then see if it worked: `./lab.sh check`
 
 ## Hints
 

@@ -15,17 +15,18 @@ Ana's password is still `tea-and-cake-42`. It isn't written down on the laptop.
 1. Go to Ana's laptop, in this window. The line will then start with `laptop:~#`: `./lab.sh shell laptop`
 2. Do what the finder would do, and see how far you get. `exit` brings you back: `ssh -i keys/ana ana@server`
 3. Think first: who has the second key, if the laptop is on the bus again? Choose a second proof that the finder doesn't have.
-4. Go to the server as administrator, and make it ask for both proofs when Ana signs in. Nothing changes for the others: `ssh server`
-5. Type `exit` once, so you are back on the laptop. Sign in as Ana with both proofs: `ssh -i keys/ana ana@server`
-6. Type `exit` until your own computer's name is back. Then see if it worked: `./lab.sh check`
+4. Go to the server as administrator: `ssh server`
+5. Make it ask for both proofs when Ana signs in. Nothing changes for the others. Put the rule in a file of its own. Ctrl+O and Enter saves, and Ctrl+X leaves: `nano /etc/ssh/sshd_config.d/ana.conf`
+6. Check it for mistakes, then let the server read it: `sshd -t && pkill -HUP -o sshd`
+7. Type `exit` once, so you are back on the laptop. Sign in as Ana with both proofs: `ssh -i keys/ana ana@server`
+8. Type `exit` until your own computer's name is back. Then see if it worked: `./lab.sh check`
 
 ## Hints
 
 1. Two keys on one laptop are lost together. Something that Ana **knows** isn't on the bus.
-2. The program that lets people in is `sshd`. On the server, put the new rule in a file of its own. Ctrl+O and Enter saves, and Ctrl+X leaves: `nano /etc/ssh/sshd_config.d/ana.conf`
-3. The first line says for whom the rules are: `Match User ana`
-4. The next two lines allow a password again, but only after the key. The comma means "and then": `PasswordAuthentication yes` and `AuthenticationMethods publickey,password`
-5. Check for mistakes, then let the program read its settings again: `sshd -t && pkill -HUP -o sshd`
+2. The first line of your file says for whom the rules are: `Match User ana`
+3. The second line allows a password again: `PasswordAuthentication yes`
+4. The third line asks for the key **and then** the password. That is what the comma means: `AuthenticationMethods publickey,password`
 
 ## Afterwards
 

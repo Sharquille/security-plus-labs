@@ -1,0 +1,13 @@
+> ./lab.sh shell pc
+screen less mail/november.eml
+< 198\.51\.100\.7
+screen less mail/today.eml
+< spf=fail
+> diff mail/november.eml mail/today.eml
+< Reply-To
+> grep -A 1 Received: mail/today.eml
+< \A.*\[(?P<ADDRESS>[\d.]+)\]\)\n by mail\.cornershop\.example
+known by mail.cornershop.example
+> exit
+> ./lab.sh check {ADDRESS}
+< Solved

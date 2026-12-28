@@ -1,0 +1,13 @@
+> ./lab.sh shell server
+> su trainee -c 'cat /etc/shop.conf'
+< password = 
+> ls -l /etc/shop.conf
+< -rw-r--r-- .*root
+> chown shop /etc/shop.conf
+> chmod 600 /etc/shop.conf
+> find / -name '*shop.conf*' 2>/dev/null
+< (?P<FILE>/var/old/shop\.conf\S*)
+> rm {FILE}
+> exit
+> ./lab.sh check
+< Solved

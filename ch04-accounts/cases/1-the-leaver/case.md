@@ -13,15 +13,16 @@ new exam: 4.5
 1. Mia's own laptop is still here. Go to it, in this window. The line will then start with `laptop:~#`: `./lab.sh shell laptop`
 2. Try what Mia would do, without any password. `exit` brings you back to the laptop: `ssh -i keys/mia mia@server`
 3. Now go to the server as its administrator. The line will then start with `server:~#`: `ssh server`
-4. End Mia's account, so that neither a password nor a key works. Don't delete her files.
-5. Type `exit` until your own computer's name is back. Then see if it worked: `./lab.sh check`
+4. See what still lets her in. This is the list of keys that open her account: `cat /home/mia/.ssh/authorized_keys`
+5. End Mia's account with `usermod`, so that neither a password nor a key works. Don't delete her files.
+6. Type `exit` once, so you are back on the laptop, and try Mia's key again. Now the server asks for a password, and refuses every one. Ctrl+C stops it: `ssh -i keys/mia mia@server`
+7. Type `exit` until your own computer's name is back. Then see if it worked: `./lab.sh check`
 
 ## Hints
 
-1. Mia didn't need her password. She has a **key** on her laptop, and the server still trusts it: `cat /home/mia/.ssh/authorized_keys`
+1. Mia didn't need her password. She has a **key** on her laptop, and the server still trusts it. So a new password changes nothing.
 2. `userdel -r` would delete her files too, so that isn't the one. An account can also have an end date. See Mia's: `chage -l mia`
 3. An end date in the past closes the account for everything. Day 1 is 2 January 1970. Do that, and lock the password in the same command: `usermod --lock --expiredate 1 mia`
-4. Go back to the laptop with `exit`, and try Mia's key again. Now the server asks for a password, and refuses every one. Ctrl+C stops it.
 
 ## Afterwards
 

@@ -1,0 +1,17 @@
+> ./lab.sh shell visitor
+> for port in 22 23; do nc -z -w 2 fw $port && echo "$port is open"; done
+< 22 is open\n23 is open
+> exit
+> ./lab.sh shell fw
+> iptables -L INPUT -n --line-numbers
+< policy ACCEPT
+< ^(?P<NUMBER>1) +ACCEPT +(tcp|6) .*0\.0\.0\.0/0 +0\.0\.0\.0/0
+known policy DROP
+> pkill telnetd
+> iptables -D INPUT {NUMBER}
+> iptables -P INPUT DROP
+> iptables -L INPUT -n --line-numbers
+< policy DROP
+> exit
+> ./lab.sh check
+< Solved

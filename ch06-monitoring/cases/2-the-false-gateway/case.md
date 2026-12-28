@@ -13,8 +13,8 @@ new exam: 2.5, 4.8
 Every computer sends its internet traffic to the gateway, here 10.6.0.1. To find it, it asks the network: "who has 10.6.0.1?" The answer is a hardware address (MAC).
 
 1. Go to the sensor, in this window. The line will then start with `sensor:~#`: `./lab.sh shell sensor`
-2. Read the recording of those questions and answers: `tcpdump -n -e -r arp.pcap | less`. The arrow keys move, and `q` leaves.
-3. Which machines say that they are 10.6.0.1? There should be only one, and it was there first.
+2. Read the recording of those questions and answers. The arrow keys move, and `q` leaves: `tcpdump -n -e -r arp.pcap | less`
+3. Which machines say that they are 10.6.0.1? There should be only one, and it was there first. `grep` shows only the lines with certain words.
 4. Type `exit`, so you are back on your own computer. Then give the MAC address that doesn't belong there, in place of MAC: `./lab.sh check MAC`
 
 ## Hints

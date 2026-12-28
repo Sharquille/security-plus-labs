@@ -11,16 +11,19 @@ Ben moved from finance to support in October. He writes: "I can't open the suppo
 ## Your job
 
 1. Go to the server, in this window. The line will then start with `server:~#`: `./lab.sh shell server`
-2. See which groups Ben is in, and which group each folder belongs to: `id ben` and `ls -l /srv`
-3. Give Ben exactly what support needs: the support folder, and the shop folder that everybody uses. Take away what he no longer needs.
-4. Type `exit` until your own computer's name is back. Then see if it worked: `./lab.sh check`
+2. See which groups Ben is in: `id ben`
+3. See which group each folder belongs to: `ls -l /srv`
+4. Take Ben out of the group that he no longer needs, with `gpasswd`.
+5. Add him to the group that he needs now, with `usermod`. He must also keep the shop folder, which everybody uses.
+6. Look through Ben's eyes. He should see the support answers: `su ben -c 'cat /srv/support/answers.txt'`
+7. And he should no longer see what everybody earns: `su ben -c 'cat /srv/payroll/salaries.csv'`
+8. Type `exit` until your own computer's name is back. Then see if it worked: `./lab.sh check`
 
 ## Hints
 
 1. The folders are fine, so don't change them. Rights come with the **group**. Ben is still in `finance`, and never got into `support`.
 2. Take him out of one group: `gpasswd -d ben finance`
 3. Add him to the other. The `-a` matters: without it, `-G` replaces all his groups, and he loses `shop`: `usermod -aG support ben`
-4. Look through Ben's eyes: `su ben -c 'cat /srv/support/answers.txt'` should work, and `su ben -c 'cat /srv/payroll/salaries.csv'` should not.
 
 ## Afterwards
 

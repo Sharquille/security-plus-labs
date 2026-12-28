@@ -1,0 +1,12 @@
+> ./lab.sh shell pc
+> cat wanted.txt
+< password-viewer\.exe
+> ls downloads
+> sha256sum downloads/*
+> sha256sum downloads/* | grep -f fingerprints.txt
+< \A\w{64}  downloads/(?P<NAME>\S+)\n[^\n]*\Z
+> mv downloads/{NAME} quarantine/
+> chmod 000 quarantine/{NAME}
+> exit
+> ./lab.sh check
+< Solved

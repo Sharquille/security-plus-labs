@@ -13,7 +13,7 @@ new exam: 2.1, 4.3
 1. Go to the scanner, in this window. The line will then start with `scanner:~#`: `./lab.sh shell scanner`
 2. The company has a rule for what goes first. Read it: `cat rule.txt`
 3. Then read the findings. The arrow keys move, and `q` leaves: `less findings.csv`
-4. Which finding goes first? Type `exit`, so you are back on your own computer. Then give its number, in place of LAB-000: `./lab.sh check LAB-000`
+4. Which finding goes first? Type `exit`, so you are back on your own computer. Then give its number, such as LAB-123, in place of NUMBER: `./lab.sh check NUMBER`
 
 ## Hints
 

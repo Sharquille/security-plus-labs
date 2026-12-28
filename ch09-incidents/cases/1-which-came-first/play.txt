@@ -1,0 +1,12 @@
+> ./lab.sh shell analyst
+> head -n 4 logs/*
+< \+0000
+< -0500
+> grep upload logs/web.log
+< \A(?P<ADDRESS>[\d.]+) .*2026:(?P<HOURS>\d\d):(?P<START>\d\d):
+> grep {ADDRESS} logs/*
+< signin\.log:2026-12-26 (?P<LATER>\d\d):(?P<END>\d\d):
+work MINUTES = echo $(( (1{LATER} - 100 + 5 - 24) * 60 + 1{END} - 100 - (1{HOURS} - 100) * 60 - (1{START} - 100) ))
+> exit
+> ./lab.sh check {MINUTES}
+< Solved

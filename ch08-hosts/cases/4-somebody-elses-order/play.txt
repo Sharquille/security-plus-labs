@@ -1,0 +1,15 @@
+> ./lab.sh shell visitor
+> curl -b session=b2c9 "http://server/order?number=1042"
+< Lake Road
+> curl -b session=b2c9 "http://server/order?number=1041"
+< Hill Street
+> ssh server
+nano nano /srv/shop/shop.py | /srv/shop/shop.py
+= return.*FROM orders => return db.execute("SELECT number, person, what FROM orders WHERE number = ? AND person = ?", (number, person)).fetchall()
+> restart-shop
+> exit
+> curl -b session=b2c9 "http://server/order?number=1041"
+! Hill Street
+> exit
+> ./lab.sh check
+< Solved

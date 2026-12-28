@@ -14,7 +14,8 @@ new exam: 4.1, 4.4
 2. Play last night's recording through the alarm. 10.6.0.30 is `monitor`, and 10.6.0.40 is a visitor: `try-rule`
 3. See what the two really asked for: `tcpdump -n -q -A -r shop.pcap | grep -o 'GET [^ ]*' | sort | uniq -c`
 4. Change the rule, so that it goes off for the attack, and stays quiet for normal questions. Don't use addresses: the next attack comes from somewhere else. Ctrl+O and Enter saves, and Ctrl+X leaves: `nano shop.rules`
-5. Try it again with `try-rule`. When only the visitor is left, type `exit`. Then see if it worked: `./lab.sh check`
+5. Try it again. Only the visitor may be left: `try-rule`
+6. Type `exit`. Then see if it worked: `./lab.sh check`
 
 ## Hints
 

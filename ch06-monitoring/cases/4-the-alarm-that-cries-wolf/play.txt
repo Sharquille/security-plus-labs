@@ -1,0 +1,14 @@
+> ./lab.sh shell sensor
+> try-rule
+< 10\.6\.0\.30
+< 10\.6\.0\.40
+> tcpdump -n -q -A -r shop.pcap | grep -o 'GET [^ ]*' | sort | uniq -c
+< \.\./
+nano nano shop.rules | shop.rules
+= content => alert http any any -> any any (msg:"Attack on the shop"; http.uri.raw; content:"../"; sid:1000001; rev:1;)
+> try-rule
+< 10\.6\.0\.40
+! 10\.6\.0\.30
+> exit
+> ./lab.sh check
+< Solved

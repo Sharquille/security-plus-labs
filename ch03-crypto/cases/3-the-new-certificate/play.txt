@@ -1,0 +1,23 @@
+> ./lab.sh shell client
+> curl https://shop
+< curl: \(60\)
+> openssl s_client -connect shop:443 </dev/null 2>/dev/null | openssl x509 -noout -subject -issuer -dates -ext subjectAltName
+< DNS:shop-new
+> ssh shop
+< shop:
+> openssl req -new -key /etc/nginx/shop.key -subj "/O=Lab/CN=shop" -addext "subjectAltName=DNS:shop" -out shop.csr
+> scp shop.csr ca:
+> ssh ca
+< ca:
+> openssl ca -config ca.cnf -in shop.csr -out shop.crt
+& y
+& y
+> scp shop.crt shop:/etc/nginx/shop.crt
+> exit
+< shop:
+> nginx -s reload
+> exit
+< client:
+> exit
+> ./lab.sh check
+< Solved

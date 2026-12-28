@@ -1,0 +1,15 @@
+> ./lab.sh shell admin
+> ./add-people.sh
+< ana.* in use|exists
+> cat add-people.sh people.txt
+nano nano add-people.sh | add-people.sh
+= adduser => ssh $server "id $person >/dev/null 2>&1 || adduser -D $person"
+> ./add-people.sh
+< Done
+> ./add-people.sh
+< Done
+> exit
+> ./lab.sh check
+< Solved
+known set -e
+known id NAME

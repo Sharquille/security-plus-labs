@@ -1,0 +1,11 @@
+> ./lab.sh shell sensor
+screen less signin.log
+< failed sign-in
+> grep failed signin.log | awk '{ print $NF }' | sort | uniq -c
+< ^ +2\d (?P<ADDRESS>203\S+)
+> grep {ADDRESS} signin.log
+> grep {ADDRESS} signin.log | grep accepted
+< accepted sign-in for (?P<NAME>\w+)
+> exit
+> ./lab.sh check {NAME}
+< Solved

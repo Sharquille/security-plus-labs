@@ -1,0 +1,14 @@
+> ./lab.sh shell web1
+> cd /etc/nginx
+> git log --oneline
+< (?P<CODE>\w{7,}) Quick change
+screen git log -p
+< listen 8080
+> git revert --no-edit {CODE}
+> git log --oneline
+< Revert "Quick change
+> nginx -t && nginx -s reload
+< successful
+> exit
+> ./lab.sh check
+< Solved

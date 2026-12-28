@@ -1,0 +1,14 @@
+> ./lab.sh shell web
+> ssh office hostname
+< office
+> exit
+> ./lab.sh shell fw
+> iptables -L FORWARD -n --line-numbers
+< ^(?P<NUMBER>\d+) +ACCEPT +(all|0) .*10\.5\.2\.0/24 +10\.5\.3\.0/24
+> iptables -D FORWARD {NUMBER}
+> iptables -L FORWARD -n --line-numbers
+< ^(?P<NUMBER>\d+) +ACCEPT +(all|0) .*0\.0\.0\.0/0 +10\.5\.2\.20
+> iptables -D FORWARD {NUMBER}
+> exit
+> ./lab.sh check
+< Solved

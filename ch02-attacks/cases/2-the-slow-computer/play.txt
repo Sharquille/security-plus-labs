@@ -1,0 +1,25 @@
+> ./lab.sh shell pc
+screen top
+< ^ *(?P<NUMBER>\d+) .*/var/tmp/\.font-cache/fontd
+# The friend only ended it. It must come back.
+> kill {NUMBER}
+minute
+screen top
+< ^ *(?P<NUMBER>\d+) .*/var/tmp/\.font-cache/fontd
+> crontab -l
+< ^\* \* \* \* \* .*font-cache
+< backup\.sh
+nano EDITOR=nano crontab -e | /etc/crontabs/root
+- font-cache
+> crontab -l
+! font-cache
+< backup\.sh
+> kill {NUMBER}
+> pkill -f font-cache
+# Now it must stay away.
+minute
+screen top
+! font-cache
+> exit
+> ./lab.sh check
+< Solved

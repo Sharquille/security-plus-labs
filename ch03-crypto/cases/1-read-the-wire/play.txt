@@ -1,0 +1,9 @@
+> ./lab.sh shell client
+screen tcpdump -A -r wire.pcap | less
+< HTTP
+> tcpdump -A -r wire.pcap port 80
+< name=ana&password=(?P<PASSWORD>[a-z0-9]{8})
+! name=ben
+> exit
+> ./lab.sh check {PASSWORD}
+< Solved

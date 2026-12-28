@@ -1,0 +1,10 @@
+> ./lab.sh shell sensor
+screen tcpdump -n -e -r arp.pcap | less
+< is-at
+> tcpdump -n -r arp.pcap | grep '10.6.0.1 is-at'
+> tcpdump -n -r arp.pcap | grep '10.6.0.1 is-at' | grep -o 'is-at [0-9a-f:]*' | sort | uniq -c
+< is-at (?P<MAC>02:5e\S+)
+< ^ +10 is-at 02:42
+> exit
+> ./lab.sh check {MAC}
+< Solved

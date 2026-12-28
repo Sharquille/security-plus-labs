@@ -1,0 +1,14 @@
+> ./lab.sh shell server
+> id ben
+< finance
+> ls -l /srv
+< support
+> gpasswd -d ben finance
+> usermod -aG support ben
+> su ben -c 'cat /srv/support/answers.txt'
+! denied
+> su ben -c 'cat /srv/payroll/salaries.csv'
+< denied
+> exit
+> ./lab.sh check
+< Solved

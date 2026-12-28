@@ -1,0 +1,19 @@
+> ./lab.sh shell laptop
+> ssh -i keys/ana ana@server
+< server:
+> exit
+> ssh server
+nano nano /etc/ssh/sshd_config.d/ana.conf | /etc/ssh/sshd_config.d/ana.conf
++ Match User ana
++ PasswordAuthentication yes
++ AuthenticationMethods publickey,password
+> sshd -t && pkill -HUP -o sshd
+> exit
+> ssh -i keys/ana ana@server
+< assword:
+& tea-and-cake-42
+< server:
+> exit
+> exit
+> ./lab.sh check
+< Solved

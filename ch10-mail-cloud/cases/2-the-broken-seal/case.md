@@ -16,9 +16,11 @@ Forwarded mail comes from another address, so SPF fails. Then only the signature
 2. See what happens to each mail. One is from last week, one from today, and one is a fake: `judge mail/*.eml`
 3. Ask the DNS server for the key called `june`. Every signature says which key made it: `dig +short TXT june._domainkey.cornershop.example`
 4. Ask for the other key, `december`: `dig +short TXT december._domainkey.cornershop.example`
-5. Go to the DNS server, and publish what is missing. The public keys are in the folder where you arrive: `ssh dns`
-6. Load it: `restart-dns`
-7. Type `exit` until your own computer's name is back. Then see if it worked: `./lab.sh check`
+5. Go to the DNS server: `ssh dns`
+6. Publish the key that is missing. The public keys are in the folder where you arrive, and the DNS server's records are in `/etc/dnsmasq.conf`.
+7. Load it: `restart-dns`
+8. Type `exit` once, so you are back at the partner's computer, and judge the mails again. Only the fake may be refused: `judge mail/*.eml`
+9. Type `exit` until your own computer's name is back. Then see if it worked: `./lab.sh check`
 
 ## Hints
 

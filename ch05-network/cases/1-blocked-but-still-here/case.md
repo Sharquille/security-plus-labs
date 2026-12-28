@@ -14,7 +14,7 @@ new exam: 4.1
 2. See that the website still answers them, then type `exit`: `curl -m 3 http://web`
 3. Go to the firewall. The line will then start with `fw:~#`: `./lab.sh shell fw`
 4. Read the rules for traffic that passes through, with their numbers: `iptables -L FORWARD -n --line-numbers`
-5. Make the block work. Other visitors must still reach the website.
+5. Follow the attacker through the rules, from top to bottom, and see why the block does nothing. Then change the rules with `iptables`, so that it works. Other visitors must still reach the website.
 6. Type `exit`. Then see if it worked: `./lab.sh check`
 
 ## Hints

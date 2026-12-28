@@ -16,7 +16,7 @@ Let a script do the looking.
 2. Read the agreed settings, the **baseline**: `cat baseline/nginx.conf`
 3. Finish the script that somebody started. It must show the name of each server whose `/etc/nginx/nginx.conf` differs from the baseline, and nothing else. Ctrl+O and Enter saves, and Ctrl+X leaves: `nano check.sh`
 4. Run it: `./check.sh`
-5. Repair the server that it names: put the baseline there, and let the web server load it.
+5. Repair the server that it names: send it the baseline with `scp`, and let its web server load it with `ssh`.
 6. Type `exit`. Then see if it worked: `./lab.sh check`
 
 ## Hints
@@ -25,8 +25,9 @@ Let a script do the looking.
 2. `ssh $server cat FILE` shows a file from that server. `cmp -s` compares two files silently. `||` means "if not, then".
 3. Put this in place of the line that starts with `#`: `ssh $server cat /etc/nginx/nginx.conf | cmp -s - baseline/nginx.conf || echo $server`
 4. Ctrl+O and Enter saves, and Ctrl+X leaves. Run it: `./check.sh`
-5. Repair the server, with its name in place of NAME: `scp baseline/nginx.conf NAME:/etc/nginx/nginx.conf`, then `ssh NAME nginx -s reload`
-6. Run the script once more. If it shows nothing, everything is as agreed.
+5. Repair the server, with its name in place of NAME: `scp baseline/nginx.conf NAME:/etc/nginx/nginx.conf`
+6. Let its web server load that: `ssh NAME nginx -s reload`
+7. Run the script once more. If it shows nothing, everything is as agreed.
 
 ## Afterwards
 

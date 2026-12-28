@@ -1,0 +1,13 @@
+> ./lab.sh shell sensor
+screen less flows.csv
+< time,from,to
+> grep 10.6.0.52 flows.csv
+< 10\.6\.0\.52
+> cut -d , -f 2,3 flows.csv | sort | uniq -c | sort -rn | head -5
+< (?P<FROM>10\.6\.0\.\d+),(?P<TO>198\S+)
+> grep {FROM},{TO} flows.csv | head -12
+< ^00:0
+> exit
+work ADDRESS = echo {FROM}
+> ./lab.sh check {ADDRESS}
+< Solved

@@ -1,0 +1,14 @@
+> ./lab.sh shell admin
+> cat baseline/nginx.conf
+nano nano check.sh | check.sh
+= # compare here => ssh $server cat /etc/nginx/nginx.conf | cmp -s - baseline/nginx.conf || echo $server
+> ./check.sh
+< \A(?P<NAME>web[123])\n
+> scp baseline/nginx.conf {NAME}:/etc/nginx/nginx.conf
+> ssh {NAME} nginx -s reload
+> ./check.sh
+! web
+> exit
+> ./lab.sh check
+< Solved
+known ssh $server cat FILE

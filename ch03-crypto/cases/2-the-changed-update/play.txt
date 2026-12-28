@@ -1,0 +1,23 @@
+> ./lab.sh shell client
+> ls updates/*
+< SHA256SUMS\.sig
+work SITE = echo north
+> cd ~/updates/{SITE} && sha256sum -c SHA256SUMS
+when FAILED => DAMAGED {SITE}
+> openssl dgst -sha256 -verify ~/vendor.pub -signature SHA256SUMS.sig SHA256SUMS
+unless Verified OK => CHANGED {SITE}
+work SITE = echo south
+> cd ~/updates/{SITE} && sha256sum -c SHA256SUMS
+when FAILED => DAMAGED {SITE}
+> openssl dgst -sha256 -verify ~/vendor.pub -signature SHA256SUMS.sig SHA256SUMS
+unless Verified OK => CHANGED {SITE}
+work SITE = echo west
+> cd ~/updates/{SITE} && sha256sum -c SHA256SUMS
+when FAILED => DAMAGED {SITE}
+> openssl dgst -sha256 -verify ~/vendor.pub -signature SHA256SUMS.sig SHA256SUMS
+unless Verified OK => CHANGED {SITE}
+# Both faults are there, and in different places.
+work SITE = [ "{DAMAGED}" != "{CHANGED}" ] && echo {CHANGED}
+> exit
+> ./lab.sh check {SITE}
+< Solved

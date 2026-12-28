@@ -1,0 +1,18 @@
+> ./lab.sh shell scanner
+> nmap shop files till
+< 443/tcp
+> nmap -p- shop files till
+< for (?P<NAME>files|till) (?:(?!Nmap scan)[\s\S])*?^(?P<PORT>[345]\d{4})/tcp
+> nmap -sV -p {PORT} {NAME}
+< open
+> ssh {NAME}
+> netstat -tlnp
+< :{PORT} 
+> ps | grep sync
+< /opt/old-sync
+> pkill -f old-sync
+> rm /opt/old-sync
+> exit
+> exit
+> ./lab.sh check {PORT}
+< Solved
