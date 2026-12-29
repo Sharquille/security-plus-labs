@@ -32,6 +32,8 @@ You need Docker 28 or newer, on this computer or on a server that you can reach 
 
 That opens a page in your browser with all chapters and your progress. Each case has a complaint, then a few tasks, one at a time. Each says which program to use and what its options do, and you write the command yourself. Stuck? **Show what to type** gives the full command, and many tasks have a hint. The page counts both as help, so "solved without help" means that you can do it alone. The page checks your work, explains what happened, shows other ways to do it, and opens the next case. You type the commands in the Terminal, next to it. On a Mac, the button **Open the Terminal** opens it on the right machine. When you start another case or stop a lab, the windows from that button close if nothing runs in them. Your own windows stay open. The page needs Python 3, listens only on this computer, and stops by itself after 8 hours without use. To stop it earlier, type `./page.sh stop`.
 
+Want to look something up yourself? On a lab's machine, `man ssh` opens the manual of `ssh`. In there, `/word` and Enter searches, `n` goes to the next match, and `q` closes it. A command of two words gets a dash: `man git-log`. For a small program without a manual, such as `grep`, `man grep` shows its short help. None of this counts as help. The Windows labs don't have it.
+
 **Match the words**, under each chapter, has questions like those of the exam: which word belongs to which description? You get six words at a time, and other ones each time.
 
 The other ways go from step by step to the most efficient, and say when each is useful. Compare them with what you did. They only appear when a case is solved.

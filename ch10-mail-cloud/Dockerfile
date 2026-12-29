@@ -1,6 +1,7 @@
 # One target for each kind of machine. lab.sh builds them.
 FROM alpine:3.25.1@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e AS base
-RUN apk add --no-cache curl nano openssh && : >/etc/motd
+# mandoc and the -doc packages are the manuals that `man` opens. man3 is only for programmers.
+RUN apk add --no-cache curl curl-doc mandoc nano nano-doc openssh openssh-doc && rm -r /usr/share/man/man3* && : >/etc/motd
 # Every machine has the same key, so `ssh server` works from all of them. It only
 # opens this lab, which has no way in or out. The lab's name is in it, so two labs
 # that are built at the same moment don't mix their keys.
@@ -22,7 +23,7 @@ RUN apk add --no-cache openssl && for name in june december; do \
 
 # Another company, which gets the shop's mail.
 FROM base AS partner
-RUN apk add --no-cache bind-tools libspf2-tools py3-dkimpy py3-dnspython
+RUN apk add --no-cache bind-doc bind-tools libspf2-tools py3-dkimpy py3-dnspython
 COPY --from=keys /root/june.key /root/december.key /opt/
 COPY files/judge /usr/local/bin/judge
 COPY files/write-mail /opt/write-mail
@@ -30,7 +31,7 @@ COPY files/partner.sh /services.sh
 RUN chmod +x /usr/local/bin/judge /opt/write-mail
 
 FROM base AS dns
-RUN apk add --no-cache dnsmasq
+RUN apk add --no-cache dnsmasq dnsmasq-doc
 COPY --from=keys /root/june.pub /root/december.pub /root/
 COPY files/dns.sh /services.sh
 
