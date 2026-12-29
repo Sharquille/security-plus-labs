@@ -32,7 +32,14 @@ You need Docker 28 or newer, on this computer or on a server that you can reach 
 
 That opens a page in your browser with all chapters and your progress. Each case has a complaint, then a few tasks, one at a time. Each says which program to use and what its options do, and you write the command yourself. Stuck? **Show what to type** gives the full command, and many tasks have a hint. The page counts both as help, so "solved without help" means that you can do it alone. The page checks your work, explains what happened, shows other ways to do it, and opens the next case. You type the commands in the Terminal, next to it. On a Mac, the button **Open the Terminal** opens it on the right machine. When you start another case or stop a lab, the windows from that button close if nothing runs in them. Your own windows stay open. The page needs Python 3, listens only on this computer, and stops by itself after 8 hours without use. To stop it earlier, type `./page.sh stop`.
 
-Want to look something up yourself? On a lab's machine, `man ssh` opens the manual of `ssh`. In there, `/word` and Enter searches, `n` goes to the next match, and `q` closes it. A command of two words gets a dash: `man git-log`. For a small program without a manual, such as `grep`, `man grep` shows its short help. None of this counts as help. The Windows labs don't have it.
+You can look up a command yourself, and that doesn't count as help. Try it once with `ssh`, on a lab's machine:
+
+1. Type `man ssh`, and press Enter. The manual opens. Read on with the arrow keys.
+2. To find a word, type a slash and the word, such as `/port`, and press Enter. The line with that word moves to the top.
+3. Press `n` to go to the next place with that word.
+4. Press `q` to close the manual.
+
+If a command is two words, such as `git log`, put a dash between them: `man git-log`. Small programs, such as `grep`, only have a short text, and there is nothing to close. The Windows labs don't have manuals.
 
 **Match the words**, under each chapter, has questions like those of the exam: which word belongs to which description? You get six words at a time, and other ones each time.
 
