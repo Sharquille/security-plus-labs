@@ -1,6 +1,6 @@
 # Chapter 9: when it went wrong
 
-After this lab you can build a timeline from clocks that don't agree, save evidence before it disappears, and bring back files without paying.
+After this lab you can build a timeline from clocks that don't agree, save evidence before it disappears, bring back files without paying, and follow an intruder through the logs of six Windows computers.
 
 ## Start
 
@@ -17,6 +17,9 @@ That lists the cases and the few commands there are. Add `case 1` to start the f
 | 1. Which came first? | A timeline from several logs | 9.1, 9.2 |
 | 2. The program on port 4444 | Saving evidence, and who had it | 9.1, 9.3 |
 | 3. Pay, or restore? | Choosing a good backup, and closing the way in | 9.1, 9.5 |
+| 4. Only the file server | Following an intruder back through Windows logs | 9.1, 9.2, 9.3 |
+
+Case 4 needs no Windows. The lab makes its logs as tables, with the event numbers and types of sign-in that Windows uses. The people and addresses are invented. For the real Event Viewer, see [this chapter's lab on Windows](../ch09-windows/README.md).
 
 Spare locations and spare power (9.4) have no case, because they are buildings and contracts.
 

@@ -2,7 +2,7 @@
 
 You read about certificates, firewalls and phishing. Here you get a broken one and repair it.
 
-These are 44 small practice cases for CompTIA Security+ (SY0-701). Each starts with a complaint, such as a website that browsers refuse or an account that should be closed. You look at the evidence, repair the fault on a real machine, and the lab checks your work.
+These are 45 small practice cases for CompTIA Security+ (SY0-701). Each starts with a complaint, such as a website that browsers refuse or an account that should be closed. You look at the evidence, repair the fault on a real machine, and the lab checks your work.
 
 | Chapter | Lab | Cases |
 | --- | --- | --- |
@@ -17,7 +17,7 @@ These are 44 small practice cases for CompTIA Security+ (SY0-701). Each starts w
 | 8 | [Servers and web applications](ch08-hosts/README.md) | 4 |
 | 8 | [On Wi-Fi: who may join](ch08-wifi/README.md) | 3 |
 | 8 | [On Windows: the shared folder](ch08-windows/README.md) | 1 |
-| 9 | [When it went wrong](ch09-incidents/README.md) | 3 |
+| 9 | [When it went wrong](ch09-incidents/README.md) | 4 |
 | 9 | [On Windows: who did it?](ch09-windows/README.md) | 1 |
 | 10 | [Mail and the cloud](ch10-mail-cloud/README.md) | 3 |
 | 11 | [Changing things safely](ch11-change/README.md) | 4 |

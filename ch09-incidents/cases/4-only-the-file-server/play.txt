@@ -1,0 +1,26 @@
+> ./lab.sh shell analyst
+> head -n 3 windows/*.csv
+< time,event,account,type,address,service
+< windows/OFFICE-5\.csv
+> grep ,7045, windows/FILES.csv
+< 2026-12-21T10:16:02Z,7045,tom-admin,,,PrinterSupport
+< 2026-12-28T03:\S+,7045,(?P<NAME>[a-z-]+),,,PSEXESVC
+> grep {NAME} windows/FILES.csv
+< 2026-12-24T01:\S+,4624,backup-svc,3,10\.9\.0\.40,
+< 2026-12-28T03:\S+,4624,backup-svc,3,(?P<ADDRESS>10\.9\.0\.3\d),
+> grep {NAME},3,{ADDRESS} windows/*.csv
+< windows/FILES\.csv:2026-12-28T03:
+< windows/OFFICE-\d\.csv:2026-12-28T03:
+> grep {ADDRESS} windows/computers.txt
+< (?P<COMPUTER>OFFICE-\d)
+> grep ,10, windows/{COMPUTER}.csv
+< 4624,(?P<ACCOUNT>[a-z]+),10,(?P<OUTSIDE>203[\d.]+),
+> grep {OUTSIDE} windows/{COMPUTER}.csv
+< (,4625,[\s\S]*){8},4624,
+> exit
+> ./lab.sh check {ACCOUNT}
+< Solved
+find 2026-12-28T03:\S+,7045,(?P<NAME>[a-z-]+),
+find 2026-12-28T03:\S+,4624,backup-svc,3,(?P<ADDRESS>10\.9\.0\.3\d),
+find (?P<COMPUTER>OFFICE-\d)
+find 4624,(?P<ACCOUNT>[a-z]+),10,203
