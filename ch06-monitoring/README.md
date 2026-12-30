@@ -29,7 +29,7 @@ Physical threats (6.1) have no case, because they are doors and cameras. Attacks
 
 Docker 28 or newer, about 160 MB of disk, and never more than 448 MB of memory.
 
-Is Docker on another computer, which you reach with `ssh`? Then type `LAB_SERVER=name ./lab.sh case 1`, with that computer's name. If you leave the name out, and there is no Docker here, the lab tries a server called `eve-ng`.
+Is Docker on another computer, which you reach with `ssh`? Then type `LAB_SERVER=name ./lab.sh case 1`, with that computer's name.
 
 ## What it leaves behind
 

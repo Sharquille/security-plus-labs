@@ -24,21 +24,13 @@ Scanning for open ports (5.8) is in chapter 7, case 1. Signing in to the network
 
 `./lab.sh read` shows a short text about what the next version of the exam adds to this chapter. It isn't on your exam.
 
-## See it in EVE-NG
-
-You don't need this. It shows the machines and cables on a map.
-
-1. In EVE-NG's main list, choose Import and pick `eve/ch05-network.zip` from this folder.
-2. Open the lab. Choose More actions, then Start all nodes.
-3. Use the page or the same commands as above. They find the machines in EVE-NG by themselves, and each case starts clean.
-
-To type on a machine in EVE-NG, click it and press Enter once.
+This lab also has [a live map of its machines](eve/README.md), for people who have EVE-NG Pro. Without it you miss only the map. Every case works the same in Docker.
 
 ## What it needs
 
 Docker 28 or newer, about 40 MB of disk, and never more than 320 MB of memory.
 
-Is Docker on another computer, which you reach with `ssh`? Then type `LAB_SERVER=name ./lab.sh case 1`, with that computer's name. If you leave the name out, and there is no Docker here, the lab tries a server called `eve-ng`.
+Is Docker on another computer, which you reach with `ssh`? Then type `LAB_SERVER=name ./lab.sh case 1`, with that computer's name.
 
 ## What it leaves behind
 

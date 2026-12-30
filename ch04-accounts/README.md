@@ -30,7 +30,7 @@ Active Directory and Group Policy (4.4) are in [this chapter's lab on Windows](.
 
 Docker 28 or newer, about 40 MB of disk, and never more than 128 MB of memory.
 
-Is Docker on another computer, which you reach with `ssh`? Then type `LAB_SERVER=name ./lab.sh case 1`, with that computer's name. If you leave the name out, and there is no Docker here, the lab tries a server called `eve-ng`.
+Is Docker on another computer, which you reach with `ssh`? Then type `LAB_SERVER=name ./lab.sh case 1`, with that computer's name.
 
 ## What it leaves behind
 

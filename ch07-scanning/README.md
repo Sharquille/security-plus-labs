@@ -28,7 +28,7 @@ Alerts (7.3) are in chapter 6's lab, case 4. Penetration tests (7.4) have no cas
 
 Docker 28 or newer, about 60 MB of disk, and never more than 320 MB of memory.
 
-Is Docker on another computer, which you reach with `ssh`? Then type `LAB_SERVER=name ./lab.sh case 1`, with that computer's name. If you leave the name out, and there is no Docker here, the lab tries a server called `eve-ng`.
+Is Docker on another computer, which you reach with `ssh`? Then type `LAB_SERVER=name ./lab.sh case 1`, with that computer's name.
 
 ## What it leaves behind
 

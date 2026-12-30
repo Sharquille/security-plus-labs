@@ -29,7 +29,7 @@ Wireless networks (8.4 to 8.6) are in [this chapter's lab on Wi-Fi](../ch08-wifi
 
 Docker 28 or newer, about 70 MB of disk, and never more than 192 MB of memory.
 
-Is Docker on another computer, which you reach with `ssh`? Then type `LAB_SERVER=name ./lab.sh case 1`, with that computer's name. If you leave the name out, and there is no Docker here, the lab tries a server called `eve-ng`.
+Is Docker on another computer, which you reach with `ssh`? Then type `LAB_SERVER=name ./lab.sh case 1`, with that computer's name.
 
 ## What it leaves behind
 

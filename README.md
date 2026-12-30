@@ -64,6 +64,8 @@ Some cases have a recording of network traffic. **Open in Wireshark** opens it o
 
 The chapter numbers follow the course I study with. The exam has numbers of its own, and each case names the exam topics it trains. Chapter 1 has no lab, because there is nothing in it to do on a machine.
 
+Chapters 3 and 5 also have a live map of their machines, for people who have EVE-NG Pro. Without it you miss only the map. Every case works the same in Docker.
+
 ## The Windows labs
 
 Four labs run on a real Windows Server, and you do them with the mouse. They need a Linux server and a Windows of your own, so start with the other eleven. [The first Windows lab](ch03-windows/README.md) says how to set it up.
@@ -86,7 +88,7 @@ Every lab works in the terminal alone, and counts for the same progress. Type th
 ./ch02-attacks/lab.sh
 ```
 
-Each lab's own page says how much disk and memory it uses, and how to remove it. You can also open chapters 3 and 5 as a map in EVE-NG.
+Each lab's own page says how much disk and memory it uses, and how to remove it.
 
 ## Which exam?
 

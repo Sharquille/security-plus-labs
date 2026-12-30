@@ -28,7 +28,7 @@ Virtual machines and networks (10.1 to 10.3) and phones and small devices (10.5 
 
 Docker 28 or newer, about 140 MB of disk, and never more than 256 MB of memory.
 
-Is Docker on another computer, which you reach with `ssh`? Then type `LAB_SERVER=name ./lab.sh case 1`, with that computer's name. If you leave the name out, and there is no Docker here, the lab tries a server called `eve-ng`.
+Is Docker on another computer, which you reach with `ssh`? Then type `LAB_SERVER=name ./lab.sh case 1`, with that computer's name.
 
 ## What it leaves behind
 

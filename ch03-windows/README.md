@@ -22,7 +22,7 @@ Windows is signed in already, and starts the same way every time: nothing you do
 
 ## What it needs
 
-- A server that you reach with `ssh`, with Docker 28 or newer and `/dev/kvm`. Type its name before each command, as in `LAB_SERVER=name ./lab.sh case 1`. Without a name, the lab tries a server called `eve-ng`.
+- A server that you reach with `ssh`, with Docker 28 or newer and `/dev/kvm`. Type its name before each command, as in `LAB_SERVER=name ./lab.sh case 1`.
 - There, about 15 GB of disk. Windows uses at most 4.7 GB of memory, and starts only if 6 GB is free. It runs alone: when it starts, the other labs stop.
 - A disk with your own Windows Server 2022, and the disc with drivers that QEMU has for Windows. This folder contains no part of Windows.
 
