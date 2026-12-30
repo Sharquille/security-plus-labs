@@ -15,8 +15,8 @@ Ben moved from finance to support in October. He writes: "I can't open the suppo
 3. See which group each folder in `/srv` belongs to. `ls -l` shows it in the fourth column: `ls -l /srv`
 4. Take Ben out of the group that he no longer needs, in place of GROUP. `gpasswd` does it, and `-d` takes a person out: first the person, then the group: `gpasswd -d ben GROUP`
 5. Add him to the group that he needs now, in place of GROUP. `usermod` does it with `-aG`. The `a` means "add". Without it, `-G` replaces all his groups, and he loses the shop folder: `usermod -aG GROUP ben`
-6. Look through Ben's eyes. `su ben -c` runs the command after it as Ben. With `cat`, he should see the support answers, `/srv/support/answers.txt`: `su ben -c 'cat /srv/support/answers.txt'`
-7. And he should no longer see what everybody earns, `/srv/payroll/salaries.csv`. Try it in the same way. `Permission denied` is the right answer here: `su ben -c 'cat /srv/payroll/salaries.csv'`
+6. See if Ben can now read `/srv/support/answers.txt`, the support answers. `su ben -c` runs a command as Ben. Put that command between quotation marks: here it is `cat`, with the file: `su ben -c 'cat /srv/support/answers.txt'`
+7. Make sure that he can no longer see what everybody earns, `/srv/payroll/salaries.csv`. Try it in the same way. `Permission denied` is the right answer here: `su ben -c 'cat /srv/payroll/salaries.csv'`
 8. Type `exit` until your own computer's name is back. Then see if it worked: `./lab.sh check`
 
 ## Hints

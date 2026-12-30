@@ -14,10 +14,10 @@ The lab has no radio. Its programs `survey` and `join` do what a laptop does, an
 
 1. Go to Ana's laptop, in this window. The line will then start with `laptop:~#`: `./lab.sh shell laptop`
 2. See which networks are in reach. The strongest is at the top, and the closer to 0, the stronger it is: `survey`
-3. Two of them have the shop's name. Anybody can choose a name, but each access point also has a number, the **BSSID**. See which ones belong to the shop. They are in `access-points.txt`, and `cat` shows it: `cat access-points.txt`
-4. Now see which of the two Ana's laptop takes. Her settings are in `ana.conf`, and `join` joins the Wi-Fi with them: `join ana.conf`
+3. See which access points belong to the shop. Two of the networks have its name, because anybody can choose a name. But each access point also has a number, the **BSSID**. The shop's are in `access-points.txt`, and `cat` shows it: `cat access-points.txt`
+4. See which of the two Ana's laptop takes. Her settings are in `ana.conf`, and `join` joins the Wi-Fi with them: `join ana.conf`
 5. Look at what that means for Ana. In this lab you may look on the attacker's machine, `twin`. It has a login server of its own, with the log `/var/log/radius/radius.log`. `ssh` can run one command there, if you put it after the machine's name, and `tail` shows the end of a file. Look between the square brackets: `ssh twin tail /var/log/radius/radius.log`
-6. A real login server can prove who it is, with a certificate. Ana's laptop never asked. Open her settings with `nano`: `nano ana.conf`
+6. Open Ana's settings, `ana.conf`, with `nano`. A real login server can prove who it is, with a certificate. Her laptop never asked for one: `nano ana.conf`
 7. Put the line below in place of the one that starts with `#`. It says which authority must have signed the certificate: only the shop's own. Ctrl+O and Enter saves, and Ctrl+X leaves: `ca_cert="/root/shop-ca.pem"`
 8. Join again, as in task 4. The laptop must stop at the false one, and then take the real one: `join ana.conf`
 9. Which BSSID is the false one? Type `exit`, so you are back on your own computer. Then give it, in place of BSSID: `./lab.sh check BSSID`

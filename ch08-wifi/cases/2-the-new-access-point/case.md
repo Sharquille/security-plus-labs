@@ -14,19 +14,19 @@ The lab has no radio. Its program `join` does what a laptop does, and tells you 
 
 1. Go to the laptop, in this window. The line will then start with `laptop:~#`: `./lab.sh shell laptop`
 2. See the problem for yourself. Ana's settings are in `ana.conf`, and `join` joins the Wi-Fi with the settings that you name. Read what it says: a wrong password sounds different: `join ana.conf`
-3. The access point passes each login on to the login server, the machine `radius`. Go there with `ssh`: `ssh radius`
+3. Go to the login server, the machine `radius`, with `ssh`. The access point passes each login on to it: `ssh radius`
 4. See what the login server thought of it. It writes down everything in `/var/log/radius/radius.log`. `tail` shows the end of a file: `tail /var/log/radius/radius.log`
-5. It only answers access points that it knows. Those are in `/etc/raddb/clients.conf`. Open that list with `nano`: `nano /etc/raddb/clients.conf`
-6. The old access point is still in there. Change its address into that of the new one, which you saw in task 4, in place of ADDRESS. Ctrl+O and Enter saves, and Ctrl+X leaves: `ipaddr = ADDRESS`
+5. Open the list of access points that it knows, `/etc/raddb/clients.conf`, with `nano`. It only answers those: `nano /etc/raddb/clients.conf`
+6. Change the address of the old access point into that of the new one. The old one is still in the list. The new address is the one that you saw in task 4, in place of ADDRESS. Ctrl+O and Enter saves, and Ctrl+X leaves: `ipaddr = ADDRESS`
 7. Let the login server use the new list: `restart-radius`
-8. Type `exit` once, so you are back on the laptop, and try again, as in task 2. It still fails: `join ana.conf`
+8. Type `exit` once to go back to the laptop, and try again, as in task 2. It still fails: `join ana.conf`
 9. Look at the login server's log again. Is it still the same message? `ssh` can run one command there, if you put it after the machine's name. With `tail -n 3` you see only the last three lines: `ssh radius tail -n 3 /var/log/radius/radius.log`
-10. The two share a **secret**, so that no stranger can play the access point. See which one the new access point uses. It is in `/etc/hostapd.conf` on the machine `ap`. `ssh` with `grep` shows only the lines with the word `secret`: `ssh ap grep secret /etc/hostapd.conf`
+10. See which **secret** the new access point uses. It shares one with the login server, so that no stranger can play the access point. It is in `/etc/hostapd.conf` on the machine `ap`. `ssh` with `grep` shows only the lines with the word `secret`: `ssh ap grep secret /etc/hostapd.conf`
 11. Go to the login server again with `ssh`: `ssh radius`
 12. Open its list of access points with `nano`, as in task 5: `nano /etc/raddb/clients.conf`
 13. Give the access point the secret that it really uses, in place of SECRET. Ctrl+O and Enter saves, and Ctrl+X leaves: `secret = SECRET`
 14. Let the login server use it: `restart-radius`
-15. Type `exit` once, so you are back on the laptop. Try again, as in task 2. Now Ana must get in: `join ana.conf`
+15. Type `exit` once to go back to the laptop, and try again, as in task 2. Now Ana must get in: `join ana.conf`
 16. Type `exit` until your own computer's name is back. Then see if it worked: `./lab.sh check`
 
 ## Hints

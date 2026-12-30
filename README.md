@@ -4,6 +4,46 @@ You read about certificates, firewalls and phishing. Here you get a broken one a
 
 These are 45 small practice cases for CompTIA Security+ (SY0-701). Each starts with a complaint, such as a website that browsers refuse or an account that should be closed. You look at the evidence, repair the fault on a real machine, and the lab checks your work.
 
+![The page for a case about a file server: the complaint, two tasks done, and the third task with the buttons Show what to type and Hint](images/case.webp)
+
+*A case in your browser. You type the commands yourself, in a terminal next to it.*
+
+## Start
+
+You need [Docker](https://docs.docker.com/get-started/get-docker/) 28 or newer and Python 3, on a Mac or Linux. The labs were tested with Docker on a Linux server, started from a Mac. Docker Desktop should work too, but nobody has tried that yet.
+
+1. Press the green **Code** button at the top of this page, then **Download ZIP**. Open the ZIP to get the labs' folder.
+2. Start Docker.
+3. Open a terminal. Type `cd` and a space, drag the labs' folder into the terminal, and press Enter.
+4. Open the page with all the labs:
+
+   ```bash
+   ./page.sh
+   ```
+
+5. Choose a chapter on the page, and start its first case. New to this? Take chapter 2. The first start of a lab needs the internet and can take a few minutes.
+
+If you use Git, `git clone https://github.com/Sharquille/security-plus-labs.git` replaces step 1.
+
+Is Docker on another computer, which you reach with `ssh`? Then type `LAB_SERVER=name ./page.sh` in step 4, with that computer's name.
+
+## How a case works
+
+1. Read the complaint. It's what a colleague or customer thinks is wrong, and that may not be true. Then press **Start this case**.
+2. Do the tasks, one at a time. The first line says what to do. Below it is which program to use, and what its options do.
+3. Write the command yourself, in a terminal. On a Mac, the button **Open the Terminal** opens one on the right machine. On Linux, type the command that the page shows.
+4. Press **Check my work**. If something is still missing, the page says what. When the case is solved, it explains what happened, and shows other ways to do it.
+
+Stuck? Many tasks have a hint, and **Show what to type** gives the full command. The page counts both as help, so "solved without help" means that you can do it alone.
+
+You can also look up a command, and that doesn't count as help. On a lab's machine, type `man ssh` for the manual of `ssh`. The arrow keys scroll, `/port` and Enter finds the word "port", and `q` closes it. The Windows labs have no manuals.
+
+**Match the words**, under each chapter, trains the words of the exam.
+
+Some cases have a recording of network traffic. **Open in Wireshark** opens it on your computer, if you have [Wireshark](https://www.wireshark.org). You can do every case without it, with `tcpdump` in the lab.
+
+## The labs
+
 | Chapter | Lab | Cases |
 | --- | --- | --- |
 | 2 | [Attacks, tricks and malware](ch02-attacks/README.md) | 3 |
@@ -23,37 +63,6 @@ These are 45 small practice cases for CompTIA Security+ (SY0-701). Each starts w
 | 11 | [Changing things safely](ch11-change/README.md) | 4 |
 
 The chapter numbers follow the course I study with. The exam has numbers of its own, and each case names the exam topics it trains. Chapter 1 has no lab, because there is nothing in it to do on a machine.
-
-## Start
-
-You need [Docker](https://docs.docker.com/get-started/get-docker/) 28 or newer and Python 3, on a Mac or Linux. The labs were tested with Docker on a Linux server, started from a Mac. Docker Desktop should work too, but nobody has tried that yet.
-
-1. Press the green **Code** button at the top of this page, then **Download ZIP**. Open the ZIP to get the labs' folder.
-2. Start Docker.
-3. Open a terminal. Type `cd` and a space, drag the labs' folder into the terminal, and press Enter.
-4. Open the page with all the labs:
-
-   ```bash
-   ./page.sh
-   ```
-
-5. Choose a chapter on the page, and start its first case. The first start of a lab needs the internet and can take a few minutes.
-
-If you use Git, `git clone https://github.com/Sharquille/security-plus-labs.git` replaces step 1.
-
-Is Docker on another computer, which you reach with `ssh`? Then type `LAB_SERVER=name ./page.sh` in step 4, with that computer's name.
-
-## How a case works
-
-You get the complaint, then one task at a time. A task says which program to use and what its options do, and you write the command yourself in a terminal. On a Mac, the button **Open the Terminal** opens one on the right machine. On Linux, type the command that the page shows.
-
-Stuck? Many tasks have a hint, and **Show what to type** gives the full command. The page counts both as help, so "solved without help" means that you can do it alone.
-
-You can also look up a command, and that doesn't count as help. On a lab's machine, type `man ssh` for the manual of `ssh`. The arrow keys scroll, `/port` and Enter finds the word "port", and `q` closes it. The Windows labs have no manuals.
-
-When a case is solved, the page explains what happened and shows other ways to do it. **Match the words**, under each chapter, trains the words of the exam.
-
-Some cases have a recording of network traffic. **Open in Wireshark** opens it on your computer, if you have [Wireshark](https://www.wireshark.org). You can do every case without it, with `tcpdump` in the lab.
 
 ## The Windows labs
 
@@ -115,4 +124,4 @@ CompTIA and Security+ are trademarks of CompTIA. This project isn't made or appr
 
 ## Licence
 
-Copyright 2026 Sharquille Andrew. You may use, change and share this project under the [Apache License 2.0](LICENSE). It comes with no guarantee. It contains no part of Windows.
+Copyright 2026 Sharquille Andrew. You may use, change and share this project under the [Apache License 2.0](LICENSE). It comes with no guarantee. It contains no part of Windows. The typefaces Newsreader, Karla and JetBrains Mono have [their own licence](page/fonts/OFL.txt).

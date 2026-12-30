@@ -4,13 +4,15 @@ After this lab you can find a program that nobody knew about, choose which of fo
 
 ## Start
 
-In a terminal, go to this folder, `ch07-scanning`, and type:
+Open [the page with all the labs](../README.md#start), and choose this one there.
+
+You can also do this lab in the terminal alone. Go to its folder, `ch07-scanning`, and type:
 
 ```bash
-./lab.sh
+./lab.sh case 1
 ```
 
-That lists the cases and the few commands there are. Add `case 1` to start the first one.
+That starts case 1 and shows its tasks. For another case, change the number. Type `./lab.sh` alone to see every command.
 
 | Case | You practise | Course section |
 | --- | --- | --- |
@@ -20,7 +22,7 @@ That lists the cases and the few commands there are. Add `case 1` to start the f
 
 Alerts (7.3) are in chapter 6's lab, case 4. Penetration tests (7.4) have no case, because most of the work is agreeing what is allowed.
 
-Add `read` instead of `case 1` for a short text about what the next version of the exam adds to this chapter. It isn't on your exam.
+`./lab.sh read` shows a short text about what the next version of the exam adds to this chapter. It isn't on your exam.
 
 ## What it needs
 

@@ -12,11 +12,11 @@ new exam: 2.4, 4.3
 
 1. Go to the scanner, in this window. The line will then start with `scanner:~#`: `./lab.sh shell scanner`
 2. Look at the most used 1,000 ports of the three machines: `shop`, `files` and `till`. `nmap` does that when you only give it the names: `nmap shop files till`
-3. That was only a small part: a machine has 65,535 ports, and `nmap` looks at all of them with `-p-`. Find the one that isn't on the list: `nmap -p- shop files till`
+3. Find the open port that isn't on the list. A machine has 65,535 ports, and you saw only a small part. `nmap` looks at all of them with `-p-`: `nmap -p- shop files till`
 4. Ask that port what it is. `nmap -sV` asks for the version, and `-p` says which port. Use the number and the machine that you found in place of PORT and NAME: `nmap -sV -p PORT NAME`
 5. Go from the scanner to that machine, in place of NAME, with `ssh`: `ssh NAME`
 6. See which program is behind that port. `netstat` shows it with `-tlnp`: `t` for TCP, `l` for listening, `n` for plain numbers, and `p` for the program. The port is in the fourth column, and the program in the last: `netstat -tlnp`
-7. That name, `nc`, is only a helper. See which program uses it, and where its file is. `ps` lists all programs. Send it to `grep`, and look for `sync`: `ps | grep sync`
+7. See which program uses `nc`, and where its file is. `nc` itself is only a helper. `ps` lists all programs. Send that to `grep`, and look for `sync`: `ps | grep sync`
 8. End that program by its name, in place of PROGRAM. `pkill` does it, and `-f` looks in the whole line that `ps` showed: `pkill -f PROGRAM`
 9. Delete its file with `rm`, so nobody can start it again. Use its full name, with the folder, in place of FILE: `rm FILE`
 10. Type `exit` until your own computer's name is back. Then give the port, in place of PORT: `./lab.sh check PORT`

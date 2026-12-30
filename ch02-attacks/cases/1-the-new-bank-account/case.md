@@ -11,7 +11,7 @@ Finance writes: "Our tea supplier has a new bank account. Their mail comes from 
 ## Your job
 
 1. Go to the pc, in this window. The line will then start with `pc:~#`: `./lab.sh shell pc`
-2. Read last month's mail from the supplier, `mail/november.eml`, with everything a mail program normally hides. `less` opens a file: the arrow keys move, and `q` leaves: `less mail/november.eml`
+2. Read last month's mail from the supplier, `mail/november.eml`. `less` opens it with everything that a mail program normally hides: the arrow keys move, and `q` leaves: `less mail/november.eml`
 3. Read today's mail, `mail/today.eml`, in the same way, and look for what is different: `less mail/today.eml`
 4. Put the two mails side by side with `diff`. Give it both files, the old one first. It shows only what differs: `<` is November, and `>` is today: `diff mail/november.eml mail/today.eml`
 5. Show only the lines that the mail servers on the way added to today's mail. `grep` shows the lines with a certain word, here `Received:`. Its option `-A 1` adds the line after each one: `grep -A 1 Received: mail/today.eml`

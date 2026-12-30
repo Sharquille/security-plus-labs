@@ -4,13 +4,15 @@ After this lab you can stop others from sending mail in your name, change a sign
 
 ## Start
 
-In a terminal, go to this folder, `ch10-mail-cloud`, and type:
+Open [the page with all the labs](../README.md#start), and choose this one there.
+
+You can also do this lab in the terminal alone. Go to its folder, `ch10-mail-cloud`, and type:
 
 ```bash
-./lab.sh
+./lab.sh case 1
 ```
 
-That lists the cases and the few commands there are. Add `case 1` to start the first one.
+That starts case 1 and shows its tasks. For another case, change the number. Type `./lab.sh` alone to see every command.
 
 | Case | You practise | Course section |
 | --- | --- | --- |
@@ -20,7 +22,7 @@ That lists the cases and the few commands there are. Add `case 1` to start the f
 
 Virtual machines and networks (10.1 to 10.3) and phones and small devices (10.5 to 10.8) have no case. They need equipment that this small lab doesn't have.
 
-Add `read` instead of `case 1` for a short text about what the next version of the exam adds to this chapter. It isn't on your exam.
+`./lab.sh read` shows a short text about what the next version of the exam adds to this chapter. It isn't on your exam.
 
 ## What it needs
 

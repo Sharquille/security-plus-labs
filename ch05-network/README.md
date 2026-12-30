@@ -4,13 +4,15 @@ After this lab you can read a firewall's rules, put them in the right order, kee
 
 ## Start
 
-In a terminal, go to this folder, `ch05-network`, and type:
+Open [the page with all the labs](../README.md#start), and choose this one there.
+
+You can also do this lab in the terminal alone. Go to its folder, `ch05-network`, and type:
 
 ```bash
-./lab.sh
+./lab.sh case 1
 ```
 
-That lists the cases and the few commands there are. Add `case 1` to start the first one.
+That starts case 1 and shows its tasks. For another case, change the number. Type `./lab.sh` alone to see every command.
 
 | Case | You practise | Course section |
 | --- | --- | --- |
@@ -20,7 +22,7 @@ That lists the cases and the few commands there are. Add `case 1` to start the f
 
 Scanning for open ports (5.8) is in chapter 7, case 1. Signing in to the network, 802.1X, is in [chapter 8's lab on Wi-Fi](../ch08-wifi/README.md). VPN (5.5) has no case, because it needs much more equipment than this small lab.
 
-Add `read` instead of `case 1` for a short text about what the next version of the exam adds to this chapter. It isn't on your exam.
+`./lab.sh read` shows a short text about what the next version of the exam adds to this chapter. It isn't on your exam.
 
 ## See it in EVE-NG
 
@@ -28,7 +30,7 @@ You don't need this. It shows the machines and cables on a map.
 
 1. In EVE-NG's main list, choose Import and pick `eve/ch05-network.zip` from this folder.
 2. Open the lab. Choose More actions, then Start all nodes.
-3. Use the same commands as above. They find the machines in EVE-NG by themselves, and each case starts clean.
+3. Use the page or the same commands as above. They find the machines in EVE-NG by themselves, and each case starts clean.
 
 To type on a machine in EVE-NG, click it and press Enter once.
 

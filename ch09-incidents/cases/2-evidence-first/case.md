@@ -18,7 +18,7 @@ new exam: 4.7, 4.8
 6. Send the copy to the machine `analyst`, into the folder `evidence`, with `scp`. After the machine's name comes a colon, and then the folder: `scp program.bin analyst:evidence/`
 7. Go to the analyst's computer, `analyst`, with `ssh`: `ssh analyst`
 8. Write down what it is, when you collected it, and who you are, in `evidence/custody.txt`. Put the fingerprint in it with `sha256sum` and a `>`, add the time with `date` and a `>>`, and open it in `nano` to add your name. Ctrl+O and Enter saves, and Ctrl+X leaves: `sha256sum evidence/program.bin > evidence/custody.txt; date >> evidence/custody.txt; nano evidence/custody.txt`
-9. Type `exit` once, so you are back on the server. Only now end the program with `kill`, and its number in place of PID: `kill PID`
+9. Type `exit` once to go back to the server, and only now end the program. `kill` does it, with its number in place of PID: `kill PID`
 10. Type `exit` until your own computer's name is back. Then see if it worked: `./lab.sh check`
 
 If you end the program too early, start the case again.

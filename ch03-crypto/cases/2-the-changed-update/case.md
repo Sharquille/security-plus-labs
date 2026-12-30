@@ -11,9 +11,9 @@ Three websites offer the same update: north, south and west. One download was da
 ## Your job
 
 1. Go to the client, in this window. The line will then start with `client:~#`: `./lab.sh shell client`
-2. Look at what each site offers: the update, its checksum in `SHA256SUMS`, and the vendor's signature of that checksum in `SHA256SUMS.sig`. `ls` shows what is in a folder. The sites are in `updates`, and `*` means all of them: `ls updates/*`
-3. Go into the folder of each site with `cd`. They are in `~/updates`, and one is called north, another south, and the third west, in place of SITE. There, `sha256sum -c` makes the update's fingerprint again, and compares it with the one in the file that you name, `SHA256SUMS`: `cd ~/updates/SITE && sha256sum -c SHA256SUMS`
-4. In each folder, also find out if the checksum itself comes from the vendor. `openssl dgst -sha256` checks a signature. It wants the vendor's public key after `-verify`, that is `~/vendor.pub`, then the signature after `-signature`, and last the file that was signed. `Verified OK` means that it is real: `openssl dgst -sha256 -verify ~/vendor.pub -signature SHA256SUMS.sig SHA256SUMS`
+2. Look at what each site offers. The sites are in `updates`. `ls` shows what is in a folder, and `*` means all of them. Each site has the update, its checksum in `SHA256SUMS`, and the vendor's signature of that checksum in `SHA256SUMS.sig`: `ls updates/*`
+3. Compare the update of each site with its checksum. First go into the site's folder with `cd`. They are in `~/updates`, and are called north, south and west, in place of SITE. There, `sha256sum -c` makes the update's fingerprint again, and compares it with the one in the file that you name, `SHA256SUMS`: `cd ~/updates/SITE && sha256sum -c SHA256SUMS`
+4. Find out if the checksum itself comes from the vendor, in each folder. `openssl dgst -sha256` checks a signature. After `-verify` comes the vendor's public key, `~/vendor.pub`. After `-signature` comes the signature, and last the file that was signed. `Verified OK` means that it is real: `openssl dgst -sha256 -verify ~/vendor.pub -signature SHA256SUMS.sig SHA256SUMS`
 5. Which site was changed on purpose? Type `exit`, so you are back on your own computer. Then give your answer, with north, south or west in place of SITE: `./lab.sh check SITE`
 
 ## Hints

@@ -4,13 +4,15 @@ After this lab you can end every account of somebody who left, and make a rule t
 
 ## Start
 
-In a terminal, go to this folder, `ch04-windows`, and type:
+Open [the page with all the labs](../README.md#start), and choose this one there.
+
+You can also do this lab in the terminal alone. Go to its folder, `ch04-windows`, and type:
 
 ```bash
-./lab.sh
+./lab.sh case 1
 ```
 
-That lists the cases and the few commands there are. Add `case 1` to start the first one, and then `screen` to open Windows in your browser. Each case takes 15 to 20 minutes.
+That starts case 1 and shows its tasks. Then type `./lab.sh screen` to open Windows in your browser. For another case, change the number. Each case takes 15 to 20 minutes. Type `./lab.sh` alone to see every command.
 
 | Case | You practise | Course section |
 | --- | --- | --- |

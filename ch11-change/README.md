@@ -4,13 +4,15 @@ After this lab you can undo one bad change and keep the good ones, let a script 
 
 ## Start
 
-In a terminal, go to this folder, `ch11-change`, and type:
+Open [the page with all the labs](../README.md#start), and choose this one there.
+
+You can also do this lab in the terminal alone. Go to its folder, `ch11-change`, and type:
 
 ```bash
-./lab.sh
+./lab.sh case 1
 ```
 
-That lists the cases and the few commands there are. Add `case 1` to start the first one.
+That starts case 1 and shows its tasks. For another case, change the number. Type `./lab.sh` alone to see every command.
 
 | Case | You practise | Course section |
 | --- | --- | --- |
@@ -21,7 +23,7 @@ That lists the cases and the few commands there are. Add `case 1` to start the f
 
 Policies (11.1) have no case, because they are written, not typed into a machine.
 
-Add `read` instead of `case 1` for a short text about what the next version of the exam adds to this chapter. It isn't on your exam.
+`./lab.sh read` shows a short text about what the next version of the exam adds to this chapter. It isn't on your exam.
 
 ## What it needs
 

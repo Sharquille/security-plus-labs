@@ -4,13 +4,15 @@ After this lab you can find out why a browser refuses a website, and give the we
 
 ## Start
 
-In a terminal, go to this folder, `ch03-windows`, and type:
+Open [the page with all the labs](../README.md#start), and choose this one there.
+
+You can also do this lab in the terminal alone. Go to its folder, `ch03-windows`, and type:
 
 ```bash
-./lab.sh
+./lab.sh case 1
 ```
 
-That lists the case and the few commands there are. Add `case 1` to start it, and then `screen` to open Windows in your browser. It takes 15 to 20 minutes.
+That starts case 1 and shows its tasks. Then type `./lab.sh screen` to open Windows in your browser. It takes 15 to 20 minutes. Type `./lab.sh` alone to see every command.
 
 | Case | You practise | Course section |
 | --- | --- | --- |

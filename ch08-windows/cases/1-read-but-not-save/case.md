@@ -15,7 +15,7 @@ This case is on a real Windows Server, and you do it with the mouse. Windows is 
 1. Open Windows. It comes in a new tab. When you see its blue desktop, come back here for the next task: `./lab.sh screen`
 2. See what happens to Eva. On the desktop, double-click **Try as Eva**. It goes to the folder over the network with her name, as her own computer does, and says what she can do. Click **OK**. Then do the same with **Try as Sam**. Sam is from the shop floor, and must only read the prices.
 3. Check if your boss is right. Click the yellow folder at the bottom of the screen, then **This PC** on the left, and double-click **Local Disk (C:)**. Right-click the folder **Prices**, and click **Properties**. Click **Security** at the top, and then **Support** in the upper list. The lower list says what they can do. (`lab` is you.)
-4. Whoever comes over the network goes through a second door, with its own list. In the same window, click **Sharing** at the top, then **Advanced Sharing**, and then **Permissions**. Click **Support**, and compare its list with the first one.
+4. Look at the second list, the one for whoever comes over the network. The network is a second door, with its own rights. In the same window, click **Sharing** at the top, then **Advanced Sharing**, and then **Permissions**. Click **Support**, and compare its list with the first one.
 5. Repair the door that stops Eva, and only for the people who need it. Then click **OK**, again **OK**, and **Close**.
 6. Be Eva again, with **Try as Eva**, and then Sam, with **Try as Sam**. Eva should be able to save, and Sam shouldn't.
 7. Check your work: `./lab.sh check`

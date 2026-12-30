@@ -14,9 +14,9 @@ Two people signed in to the shop, one after the other. A third person recorded e
 The recording also opens in Wireshark, if you have it on your own computer. In a second window, type: `./lab.sh wireshark`
 
 1. Go to the client, in this window. The line will then start with `client:~#`: `./lab.sh shell client`
-2. The recording is `wire.pcap`. Read what was sent. `tcpdump` reads a recording with `-r`, and `-A` shows the text in it. Send that to `less` with a `|`: the arrow keys move, and `q` leaves: `tcpdump -A -r wire.pcap | less`
-3. Port 80 is HTTP, without encryption. Port 443 is HTTPS, with it. Look only at the one that anybody can read: at the end of `tcpdump -A -r wire.pcap`, add the word `port` and that number, in place of PORT: `tcpdump -A -r wire.pcap port PORT`
-4. One password can be read. Which one? Type `exit`, so you are back on your own computer. Then give your answer, with the password in place of PASSWORD: `./lab.sh check PASSWORD`
+2. Read what was sent, in the recording `wire.pcap`. `tcpdump` reads a recording with `-r`, and `-A` shows the text in it. Send that to `less` with a `|`: the arrow keys move, and `q` leaves: `tcpdump -A -r wire.pcap | less`
+3. Look only at the traffic that anybody can read. Port 80 is HTTP, without encryption. Port 443 is HTTPS, with it. At the end of `tcpdump -A -r wire.pcap`, add the word `port` and the right number, in place of PORT: `tcpdump -A -r wire.pcap port PORT`
+4. Which password can anybody read? Type `exit`, so you are back on your own computer. Then give your answer, in place of PASSWORD: `./lab.sh check PASSWORD`
 
 ## Hints
 

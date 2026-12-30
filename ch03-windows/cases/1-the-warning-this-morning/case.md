@@ -13,12 +13,12 @@ new exam: 1.3
 This case is on a real Windows Server, and you do it with the mouse. Windows is signed in already, so you need no password.
 
 1. Open Windows. It comes in a new tab. When you see its blue desktop, come back here for the next task: `./lab.sh screen`
-2. Be a customer. On the desktop of Windows, double-click **Shop**. You get the warning that customers get. The small grey line that starts with `NET::` says what is wrong. Read it.
+2. See what your customers see. On the desktop of Windows, double-click **Shop**. You get the warning that they get. The small grey line that starts with `NET::` says what is wrong. Read it.
 3. Look at the certificate that customers get. Click **Not secure**, left of the address, and then **Certificate (not valid)**. Read who it was issued to, who issued it, and its dates. Click **OK** when you have seen them.
 4. Open the list of all certificates on this server. Click the Start button at the bottom left, type `certlm.msc` and press Enter. Make the new window large with the square at its top right. Then double-click **Personal**, and double-click **Certificates**.
 5. Find the one that is good for `https://shop`. Its name, its date and its issuer must all be right, and only one of the four has that. Remember its **Friendly Name**.
 6. Give the website that certificate. Click Start, type `inetmgr` and press Enter. On the left, double-click **SHOP**, then **Sites**, and click **Shop** below it. On the right, click **Bindings**. Click the line that says `https`, and then **Edit**. At the bottom, under **SSL certificate**, choose the one you found. Click **OK**, and then **Close**.
-7. Be the customer again. Click the browser at the bottom of the screen, and then the round arrow left of the address. You should see the shop, without a warning.
+7. See if the warning is gone. Click the browser at the bottom of the screen, and then the round arrow left of the address. You should see the shop, as a customer does.
 8. Check your work: `./lab.sh check`
 
 ## Hints

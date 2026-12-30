@@ -13,10 +13,10 @@ new exam: 3.2, 4.1
 The website only needs two things: visitors reach it on port 80, and it reaches the database on the machine `office`, on port 5432.
 
 1. Go to the website's machine, in this window. The line will then start with `web:~#`: `./lab.sh shell web`
-2. Imagine that an attacker took over this machine. See how far they get: try to sign in to the machine `office` with `ssh`, and run `hostname` there, which says on which machine you are: `ssh office hostname`
+2. See how far an attacker would get from this machine. Try to sign in to the machine `office` with `ssh`, and run `hostname` there, which says on which machine you are: `ssh office hostname`
 3. Type `exit`, and go to the firewall. The line will then start with `fw:~#`: `./lab.sh shell fw`
-4. Read the firewall's rules for traffic that passes through, the list `FORWARD`. `iptables` shows it with `-L`. Add `-n` for plain numbers, and `--line-numbers`. 10.5.1 is the internet, 10.5.2 is the website's network, and 10.5.3 is the office. Read each rule as a sentence: from where, to where, on which port: `iptables -L FORWARD -n --line-numbers`
-5. Two rules allow more than those two things. Delete them, the lowest one first, because the numbers move up after each one. `iptables -D` wants the list, `FORWARD`, and the number, in place of NUMBER: `iptables -D FORWARD NUMBER`
+4. Read the firewall's rules for traffic that passes through, the list `FORWARD`. `iptables` shows it with `-L`. Add `-n` for plain numbers, and `--line-numbers`. Read each rule as a sentence: from where, to where, on which port. 10.5.1 is the internet, 10.5.2 is the website's network, and 10.5.3 is the office: `iptables -L FORWARD -n --line-numbers`
+5. Delete the two rules that allow more than those two things. Start with the lowest one, because the numbers move up after each one. `iptables -D` wants the list, `FORWARD`, and the rule's number, in place of NUMBER: `iptables -D FORWARD NUMBER`
 6. Type `exit`. Then see if it worked: `./lab.sh check`
 
 ## Hints

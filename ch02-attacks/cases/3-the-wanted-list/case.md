@@ -12,11 +12,11 @@ The security team sends every branch a list: "These three files steal passwords.
 
 1. Go to the pc, in this window. The line will then start with `pc:~#`: `./lab.sh shell pc`
 2. Read the security team's list, `wanted.txt`. `cat` shows a short file: `cat wanted.txt`
-3. One of these files is in the folder `downloads`, under another name. A fingerprint is a hash: the same content always gives the same one, whatever the file is called. `sha256sum` makes one. Make one of each file there: `*` after the folder means all of them: `sha256sum downloads/*`
-4. Comparing by eye takes long. Make the fingerprints with `sha256sum` again, and send them to `grep` with a `|`. With `-f fingerprints.txt`, it shows only the files whose fingerprint is on the list: `sha256sum downloads/* | grep -f fingerprints.txt`
-5. Move that file from `downloads` to the folder `quarantine` with `mv`, with the name that you found in place of NAME. Leave the other files where they are: `mv downloads/NAME quarantine/`
+3. Make a fingerprint of every file in the folder `downloads`. One of them is on the list, under another name. A fingerprint is a hash: the same content always gives the same one, whatever the file is called. `sha256sum` makes one, and `*` after the folder means every file in it: `sha256sum downloads/*`
+4. Let the computer compare them with the list. Make the fingerprints with `sha256sum` again, and send them to `grep` with a `|`. With `-f fingerprints.txt`, it shows only the files whose fingerprint is on the list: `sha256sum downloads/* | grep -f fingerprints.txt`
+5. Move that file from `downloads` to the folder `quarantine`. `mv` does it, with the name that you found in place of NAME. Leave the other files where they are: `mv downloads/NAME quarantine/`
 6. Take away every right to open or start it. `chmod` wants one digit each for the owner, the group and everybody else, and 0 means none: `chmod 000 quarantine/NAME`
-7. See if it worked. `ls -l` shows the rights in that folder. A file without any has only dashes in front: `ls -l quarantine`
+7. Look at the rights of that file now. `ls -l` shows them for everything in the folder `quarantine`. A file without any rights has only dashes in front: `ls -l quarantine`
 8. Type `exit` until your own computer's name is back. Then see if it worked: `./lab.sh check`
 
 ## Hints

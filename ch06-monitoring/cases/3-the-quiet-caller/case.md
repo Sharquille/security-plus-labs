@@ -12,8 +12,8 @@ new exam: 2.5, 4.4, 4.8
 
 1. Go to the sensor, in this window. The line will then start with `sensor:~#`: `./lab.sh shell sensor`
 2. Look at last night's connections, `flows.csv`: who called whom, when, and how much was sent. `less` opens a file: the arrow keys move, and `q` leaves: `less flows.csv`
-3. One computer is still infected. Find the one that behaves like a program, and not like a person. First count how often each pair talks. `cut -d , -f 2,3` keeps columns 2 and 3, who called and whom. `sort` and `uniq -c` count the pairs, `sort -rn` puts the most first, and `head -5` shows five: `cut -d , -f 2,3 flows.csv | sort | uniq -c | sort -rn | head -5`
-4. Several pairs talk often. Now look at the **times** of each. `grep` finds the lines of one pair, with the two addresses in place of FROM and TO, and a comma between them. `head -12` shows the first twelve: `grep FROM,TO flows.csv | head -12`
+3. Count how often each pair of computers talks. One computer is still infected, and it behaves like a program, not like a person. `cut -d , -f 2,3` keeps columns 2 and 3 of `flows.csv`, who called and whom. `sort` and `uniq -c` count the pairs, `sort -rn` puts the most first, and `head -5` shows five: `cut -d , -f 2,3 flows.csv | sort | uniq -c | sort -rn | head -5`
+4. Look at the **times** of each pair that talks often. `grep` finds the lines of one pair, with the two addresses in place of FROM and TO, and a comma between them. `head -12` shows the first twelve: `grep FROM,TO flows.csv | head -12`
 5. Type `exit`, so you are back on your own computer. Then give the address of the infected computer, in place of ADDRESS: `./lab.sh check ADDRESS`
 
 ## Hints

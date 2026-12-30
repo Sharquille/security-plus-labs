@@ -16,9 +16,9 @@ new exam: 1.2, 4.1
 2. Try the three programs: `till`, `labels` and `report`. The lab's `run-allowed` starts the one that you name. A `for` can do all three in one go: `for name in till labels report; do run-allowed $name; done`
 3. See the fingerprints that the maker published, in `vendor/fingerprints.txt`. `cat` shows them. The maker's files are in the same folder: `cat vendor/fingerprints.txt`
 4. Compare them with the fingerprints of what is really installed, in `/opt/tools`. Go to that folder first with `cd`, because the list has names without a folder. Then `sha256sum` makes them, and `*` means every file: `cd /opt/tools && sha256sum *`
-5. One program is something else than the maker made. See what somebody added to it. `diff` compares the maker's file in `/root/vendor` with the file of the same name, in place of NAME, in `/opt/tools`: `diff /root/vendor/NAME /opt/tools/NAME`
+5. See what somebody added to one of the programs. One of them is something else than the maker made. `diff` compares the maker's file in `/root/vendor` with the file of the same name, in place of NAME, in `/opt/tools`: `diff /root/vendor/NAME /opt/tools/NAME`
 6. Put the maker's file in its place with `cp`. First comes the file in `/root/vendor`, then the one with the same name, in place of NAME, in `/opt/tools`: `cp /root/vendor/NAME /opt/tools/NAME`
-7. Now all three are genuine. Make the new list from them, `/etc/allowed.sha256`. Make the fingerprints as in task 4, and write them to that file with a `>`: `cd /opt/tools && sha256sum * > /etc/allowed.sha256`
+7. Make the new list, `/etc/allowed.sha256`. Now all three programs are genuine. Make their fingerprints as in task 4, and write them to that file with a `>`: `cd /opt/tools && sha256sum * > /etc/allowed.sha256`
 8. Try the three programs again, as in task 2. Each one should say that it works: `for name in till labels report; do run-allowed $name; done`
 9. Type `exit`. Then see if it worked: `./lab.sh check`
 

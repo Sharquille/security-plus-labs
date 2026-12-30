@@ -19,10 +19,10 @@ The lab has no radio. Its program `join` does what a laptop does, and tells you 
 5. Open its settings, `/etc/hostapd.conf`, with `nano`. `SAE` is WPA3 with one password for everybody. Below it are four lines about the login server. They are off, because a `#` stands in front: `nano /etc/hostapd.conf`
 6. Let it ask for an account. Delete the line with the shared password, `wpa_passphrase`. Take away the `#` in front of the four lines about the login server. And replace the line with `SAE` by the one below: `EAP` means that the login server decides. Ctrl+O and Enter saves, and Ctrl+X leaves: `wpa_key_mgmt=WPA-EAP-SHA256`
 7. Let the access point use its new settings: `restart-wifi`
-8. Type `exit` once, so you are back on the laptop. Try Mia's old settings again, as in task 2. Now they must fail: `join shared.conf`
-9. Ana still works here, and has an account. Her settings are in `ana.conf`. `join` with those must work: `join ana.conf`
-10. Mia has an account too, but it is closed. Try her settings, `mia.conf`. They must fail: `join mia.conf`
-11. See what you gained: the login server now writes down who tried, and when. It is the machine `radius`. `ssh` can run one command there, if you put it after the machine's name. `tail` shows the end of a file, here `/var/log/radius/radius.log`: `ssh radius tail /var/log/radius/radius.log`
+8. Type `exit` once to go back to the laptop, and try Mia's old settings again, as in task 2. Now they must fail: `join shared.conf`
+9. Make sure that Ana can join. She still works here, and has an account. Her settings are in `ana.conf`, and `join` with those must work: `join ana.conf`
+10. Try the account that Mia had. It is closed, so her settings, `mia.conf`, must fail: `join mia.conf`
+11. See who tried to join, and when. That is what you gained: the login server now writes it down. It is the machine `radius`. `ssh` can run one command there, if you put it after the machine's name. `tail` shows the end of a file, here `/var/log/radius/radius.log`: `ssh radius tail /var/log/radius/radius.log`
 12. Type `exit` until your own computer's name is back. Then see if it worked: `./lab.sh check`
 
 ## Hints

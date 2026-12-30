@@ -15,9 +15,9 @@ The recording also opens in Wireshark, if you have it on your own computer. In a
 
 1. Go to the sensor, in this window. The line will then start with `sensor:~#`: `./lab.sh shell sensor`
 2. Play last night's recording through the alarm. 10.6.0.30 is `monitor`, and 10.6.0.40 is a visitor: `try-rule`
-3. See what the two really asked for, and how often, in the recording `shop.pcap`. `tcpdump` reads it with `-r`, and `-A` shows the text. Each request starts with `GET`, so `grep -o` with `'GET [^ ]*'` keeps that word and everything up to the next space. `sort` and `uniq -c` count them: `tcpdump -n -q -A -r shop.pcap | grep -o 'GET [^ ]*' | sort | uniq -c`
-4. Change the rule in `shop.rules`, so that it goes off for the attack, and stays quiet for normal questions. Open it with `nano`. The alarm looks for the text between the quotation marks after `content:`. Put something there that only the attack has. Don't use addresses, because the next attack comes from somewhere else. Ctrl+O and Enter saves, and Ctrl+X leaves: `nano shop.rules`
-5. Try it again. Only the visitor may be left: `try-rule`
+3. See what the two really asked for, and how often. That is in the recording `shop.pcap`. `tcpdump` reads it with `-r`, and `-A` shows the text. Each request starts with `GET`, so `grep -o` with `'GET [^ ]*'` keeps that word and everything up to the next space. `sort` and `uniq -c` count them: `tcpdump -n -q -A -r shop.pcap | grep -o 'GET [^ ]*' | sort | uniq -c`
+4. Change the rule, so that it goes off for the attack and stays quiet for normal questions. It is in `shop.rules`, which you open with `nano`. The alarm looks for the text between the quotation marks after `content:`. Put something there that only the attack has. Don't use addresses, because the next attack comes from somewhere else. Ctrl+O and Enter saves, and Ctrl+X leaves: `nano shop.rules`
+5. Play the recording through the alarm again. Only the visitor may be left: `try-rule`
 6. Type `exit`. Then see if it worked: `./lab.sh check`
 
 ## Hints
