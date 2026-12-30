@@ -4,25 +4,29 @@ After this lab you can see where a mail really came from, find a hidden program 
 
 ## Start
 
+In a terminal, go to this folder, `ch02-attacks`, and type:
+
 ```bash
-~/development/security-plus-labs/ch02-attacks/lab.sh
+./lab.sh
 ```
 
 That lists the cases and the few commands there are. Add `case 1` to start the first one.
 
-| Case | You practise | Your notes |
+| Case | You practise | Course section |
 | --- | --- | --- |
 | 1. The new bank account | Reading the hidden lines of a mail | 2.2 |
 | 2. The slow computer | Finding a hidden program and what starts it | 2.3 |
 | 3. The wanted list | Comparing fingerprints, and quarantine | 2.3 |
 
-Section 2.1 (who attacks, and why) has no case, because there is nothing in it to do on a machine. The notes' own questions cover it.
+Section 2.1 (who attacks, and why) has no case, because there is nothing in it to do on a machine.
 
 Add `read` instead of `case 1` for a short text about what the next version of the exam adds to this chapter. It isn't on your exam.
 
 ## What it needs
 
-Docker 28 or newer, about 30 MB of disk, and never more than 64 MB of memory. Without Docker on this computer, the lab runs on the server called `eve-ng` in your SSH settings. For another server: `LAB_SERVER=name ./lab.sh case 1`
+Docker 28 or newer, about 30 MB of disk, and never more than 64 MB of memory.
+
+Is Docker on another computer, which you reach with `ssh`? Then type `LAB_SERVER=name ./lab.sh case 1`, with that computer's name. If you leave the name out, and there is no Docker here, the lab tries a server called `eve-ng`.
 
 ## What it leaves behind
 

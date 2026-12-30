@@ -1,6 +1,8 @@
 # Security+ labs
 
-One small practice lab for each finished chapter of CompTIA Security+ (SY0-701). Something is wrong in every case. You look at the evidence, repair it, and the lab checks your work.
+You read about certificates, firewalls and phishing. Here you get a broken one and repair it.
+
+These are 44 small practice cases for CompTIA Security+ (SY0-701). Each starts with a complaint, such as a website that browsers refuse or an account that should be closed. You look at the evidence, repair the fault on a real machine, and the lab checks your work.
 
 | Chapter | Lab | Cases |
 | --- | --- | --- |
@@ -20,60 +22,72 @@ One small practice lab for each finished chapter of CompTIA Security+ (SY0-701).
 | 10 | [Mail and the cloud](ch10-mail-cloud/README.md) | 3 |
 | 11 | [Changing things safely](ch11-change/README.md) | 4 |
 
-Chapter 1 has no lab, because there is nothing in it to do on a machine.
+The chapter numbers follow the course I study with. The exam has numbers of its own, and each case names the exam topics it trains. Chapter 1 has no lab, because there is nothing in it to do on a machine.
 
 ## Start
 
-You need Docker 28 or newer, on this computer or on a server that you can reach with `ssh`. In this folder, type:
+You need [Docker](https://docs.docker.com/get-started/get-docker/) 28 or newer and Python 3, on a Mac or Linux. The labs were tested with Docker on a Linux server, started from a Mac. Docker Desktop should work too, but nobody has tried that yet.
+
+1. Press the green **Code** button at the top of this page, then **Download ZIP**. Open the ZIP to get the labs' folder.
+2. Start Docker.
+3. Open a terminal. Type `cd` and a space, drag the labs' folder into the terminal, and press Enter.
+4. Open the page with all the labs:
+
+   ```bash
+   ./page.sh
+   ```
+
+5. Choose a chapter on the page, and start its first case. The first start of a lab needs the internet and can take a few minutes.
+
+If you use Git, `git clone https://github.com/Sharquille/security-plus-labs.git` replaces step 1.
+
+Is Docker on another computer, which you reach with `ssh`? Then type `LAB_SERVER=name ./page.sh` in step 4, with that computer's name.
+
+## How a case works
+
+You get the complaint, then one task at a time. A task says which program to use and what its options do, and you write the command yourself in a terminal. On a Mac, the button **Open the Terminal** opens one on the right machine. On Linux, type the command that the page shows.
+
+Stuck? Many tasks have a hint, and **Show what to type** gives the full command. The page counts both as help, so "solved without help" means that you can do it alone.
+
+You can also look up a command, and that doesn't count as help. On a lab's machine, type `man ssh` for the manual of `ssh`. The arrow keys scroll, `/port` and Enter finds the word "port", and `q` closes it. The Windows labs have no manuals.
+
+When a case is solved, the page explains what happened and shows other ways to do it. **Match the words**, under each chapter, trains the words of the exam.
+
+Some cases have a recording of network traffic. **Open in Wireshark** opens it on your computer, if you have [Wireshark](https://www.wireshark.org). You can do every case without it, with `tcpdump` in the lab.
+
+## The Windows labs
+
+Four labs run on a real Windows Server, and you do them with the mouse. They need a Linux server and a Windows of your own, so start with the other eleven. [The first Windows lab](ch03-windows/README.md) says how to set it up.
+
+## Stop
+
+The page has a **Stop** button for the lab that is on. To stop the page itself, type:
 
 ```bash
-./page.sh
+./page.sh stop
 ```
 
-That opens a page in your browser with all chapters and your progress. Each case has a complaint, then a few tasks, one at a time. Each says which program to use and what its options do, and you write the command yourself. Stuck? **Show what to type** gives the full command, and many tasks have a hint. The page counts both as help, so "solved without help" means that you can do it alone. The page checks your work, explains what happened, shows other ways to do it, and opens the next case. You type the commands in the Terminal, next to it. On a Mac, the button **Open the Terminal** opens it on the right machine. When you start another case or stop a lab, the windows from that button close if nothing runs in them. Your own windows stay open. The page needs Python 3, listens only on this computer, and stops by itself after 8 hours without use. To stop it earlier, type `./page.sh stop`.
-
-You can look up a command yourself, and that doesn't count as help. Try it once with `ssh`, on a lab's machine:
-
-1. Type `man ssh`, and press Enter. The manual opens. Read on with the arrow keys.
-2. To find a word, type a slash and the word, such as `/port`, and press Enter. The line with that word moves to the top.
-3. Press `n` to go to the next place with that word.
-4. Press `q` to close the manual.
-
-If a command is two words, such as `git log`, put a dash between them: `man git-log`. Small programs, such as `grep`, only have a short text, and there is nothing to close. The Windows labs don't have manuals.
-
-**Match the words**, under each chapter, has questions like those of the exam: which word belongs to which description? You get six words at a time, and other ones each time.
-
-The other ways go from step by step to the most efficient, and say when each is useful. Compare them with what you did. They only appear when a case is solved.
-
-Some cases have a recording of network traffic. The button **Open in Wireshark** gets it from the lab, wherever that runs, and opens it on this computer. [Wireshark](https://www.wireshark.org) is free. You can do every case without it too, with `tcpdump` in the lab.
-
-Four labs are on a real Windows Server, and you do them with the mouse. The button **Open Windows** opens its screen in a new tab. They need a server with a copy of your own Windows, and [the first one's page](ch03-windows/README.md) says how to make that. Windows needs much memory, so it runs alone: when it starts, the other labs stop, and it stops when you start another lab.
-
-Your progress is in a small file called `.progress` in each lab. Git leaves it out, and `remove` keeps it. To start a lab from zero, delete that file.
+If you forget, the labs and the page stop by themselves after 8 hours. Your progress stays in a small file called `.progress` in each lab. Delete that file to start a lab from zero.
 
 ## Without the page
 
-Everything works in the Terminal alone too, and counts for the same progress:
+Every lab works in the terminal alone, and counts for the same progress. Type this to see its cases and commands:
 
 ```bash
 ./ch02-attacks/lab.sh
 ```
 
-That lists the cases and the commands. Add `case 1` to start the first one, `show 3` for the full command of task 3, `ways` to see other ways after you solved it, and `wireshark` to open its recording. Each lab's own page says how much disk and memory it uses, and what it leaves behind. Chapters 3 and 5 can also be opened as a map in EVE-NG.
+Each lab's own page says how much disk and memory it uses, and how to remove it. You can also open chapters 3 and 5 as a map in EVE-NG.
 
 ## Which exam?
 
-The cases train SY0-701. In English, that exam ends on 11 June 2027. The next one, SY0-801, started in November 2026. Each lab has a short text about what the new one adds to that chapter. It is kept apart, because it isn't on SY0-701:
+The cases train SY0-701. In English, that exam ends on 11 June 2027. The next one, SY0-801, started in November 2026. Most labs have a short text about what it adds to their chapter:
 
 ```bash
 ./ch02-attacks/lab.sh read
 ```
 
-## The exam's practical questions
-
-SY0-701 has at most 90 questions in 90 minutes, and you pass with 750 on a scale from 100 to 900. Most are multiple choice. Some are practical: [CompTIA says](https://www.comptia.org/en/blog/what-is-a-performance-based-question/) that you solve a problem in a simulation, such as a firewall, a network diagram or an operating system. Any way that gives the right result counts, and some give points for a part of the answer.
-
-CompTIA doesn't publish what they are about. Schools name the kinds below, and these cases train the same skills:
+SY0-701 has at most 90 questions in 90 minutes. Some are practical: [CompTIA says](https://www.comptia.org/en/blog/what-is-a-performance-based-question/) that you solve a problem in a simulation, such as a firewall, a network diagram or an operating system. CompTIA doesn't publish what they are about. Schools name the kinds below, and these cases train the same skills:
 
 | Kind of question | Practise it with |
 | --- | --- |
@@ -89,4 +103,16 @@ VPN has no case, because it needs more equipment than these small labs have. Its
 
 ## Is it safe?
 
-The keys and certificates are made for practice while the lab is built, and are worth nothing outside it. No lab has a connection to your network or the internet. The page answers only on this computer. Somebody with an account of their own on the same computer could open it too, while it is on.
+No lab has a connection to your network or the internet while you use it. The keys, passwords and certificates are made for practice, and are worth nothing outside the labs. The page answers only on your own computer. Somebody with an account on that same computer could open it too, while it is on.
+
+Did you find something that could harm the person who runs a lab? [Report it privately](SECURITY.md).
+
+## Credits
+
+Built by Sharquille Andrew, with Claude Opus 5.6 (Anthropic).
+
+CompTIA and Security+ are trademarks of CompTIA. This project isn't made or approved by CompTIA, and it contains no real exam questions.
+
+## Licence
+
+Copyright 2026 Sharquille Andrew. You may use, change and share this project under the [Apache License 2.0](LICENSE). It comes with no guarantee. It contains no part of Windows.

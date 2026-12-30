@@ -4,13 +4,15 @@ After this lab you can find out why somebody can open a file on the network but 
 
 ## Start
 
+In a terminal, go to this folder, `ch08-windows`, and type:
+
 ```bash
-~/development/security-plus-labs/ch08-windows/lab.sh
+./lab.sh
 ```
 
 That lists the case and the few commands there are. Add `case 1` to start it, and then `screen` to open Windows in your browser. It takes about 15 minutes.
 
-| Case | You practise | Your notes |
+| Case | You practise | Course section |
 | --- | --- | --- |
 | 1. She can read it, but not save it | Share rights and NTFS rights together | 8.2 |
 

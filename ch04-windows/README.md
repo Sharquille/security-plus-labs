@@ -4,13 +4,15 @@ After this lab you can end every account of somebody who left, and make a rule t
 
 ## Start
 
+In a terminal, go to this folder, `ch04-windows`, and type:
+
 ```bash
-~/development/security-plus-labs/ch04-windows/lab.sh
+./lab.sh
 ```
 
 That lists the cases and the few commands there are. Add `case 1` to start the first one, and then `screen` to open Windows in your browser. Each case takes 15 to 20 minutes.
 
-| Case | You practise | Your notes |
+| Case | You practise | Course section |
 | --- | --- | --- |
 | 1. The last Friday | Ending accounts in Active Directory | 4.4, 4.5 |
 | 2. Two hundred guesses | Putting a rule in the right place with Group Policy | 4.4, 4.5 |

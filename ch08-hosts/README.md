@@ -4,13 +4,15 @@ After this lab you can remove what a server doesn't need, protect a file with a 
 
 ## Start
 
+In a terminal, go to this folder, `ch08-hosts`, and type:
+
 ```bash
-~/development/security-plus-labs/ch08-hosts/lab.sh
+./lab.sh
 ```
 
 That lists the cases and the few commands there are. Add `case 1` to start the first one.
 
-| Case | You practise | Your notes |
+| Case | You practise | Course section |
 | --- | --- | --- |
 | 1. The server that does too much | Removing what isn't needed | 8.1, 8.3, 8.7 |
 | 2. A password for everyone | File rights, and forgotten copies | 8.2 |
@@ -23,7 +25,9 @@ Add `read` instead of `case 1` for a short text about what the next version of t
 
 ## What it needs
 
-Docker 28 or newer, about 70 MB of disk, and never more than 192 MB of memory. Without Docker on this computer, the lab runs on the server called `eve-ng` in your SSH settings. For another server: `LAB_SERVER=name ./lab.sh case 1`
+Docker 28 or newer, about 70 MB of disk, and never more than 192 MB of memory.
+
+Is Docker on another computer, which you reach with `ssh`? Then type `LAB_SERVER=name ./lab.sh case 1`, with that computer's name. If you leave the name out, and there is no Docker here, the lab tries a server called `eve-ng`.
 
 ## What it leaves behind
 

@@ -4,13 +4,15 @@ After this lab you can find a program that nobody knew about, choose which of fo
 
 ## Start
 
+In a terminal, go to this folder, `ch07-scanning`, and type:
+
 ```bash
-~/development/security-plus-labs/ch07-scanning/lab.sh
+./lab.sh
 ```
 
 That lists the cases and the few commands there are. Add `case 1` to start the first one.
 
-| Case | You practise | Your notes |
+| Case | You practise | Course section |
 | --- | --- | --- |
 | 1. The forgotten door | Scanning machines, and comparing with the list | 7.2 |
 | 2. Forty findings, one evening | Deciding what comes first | 7.1 |
@@ -22,7 +24,9 @@ Add `read` instead of `case 1` for a short text about what the next version of t
 
 ## What it needs
 
-Docker 28 or newer, about 60 MB of disk, and never more than 320 MB of memory. Without Docker on this computer, the lab runs on the server called `eve-ng` in your SSH settings. For another server: `LAB_SERVER=name ./lab.sh case 1`
+Docker 28 or newer, about 60 MB of disk, and never more than 320 MB of memory.
+
+Is Docker on another computer, which you reach with `ssh`? Then type `LAB_SERVER=name ./lab.sh case 1`, with that computer's name. If you leave the name out, and there is no Docker here, the lab tries a server called `eve-ng`.
 
 ## What it leaves behind
 

@@ -4,13 +4,15 @@ After this lab you can show what encryption hides and what it doesn't, tell a da
 
 ## Start
 
+In a terminal, go to this folder, `ch03-crypto`, and type:
+
 ```bash
-~/development/security-plus-labs/ch03-crypto/lab.sh
+./lab.sh
 ```
 
 That lists the cases and the few commands there are. Add `case 1` to start the first one. Each case takes 10 to 25 minutes.
 
-| Case | You practise | Your notes |
+| Case | You practise | Course section |
 | --- | --- | --- |
 | 1. What the wire gives away | Reading recorded traffic, with and without encryption | 3.1, 3.4 |
 | 2. The update that was changed | Hashes and digital signatures | 3.3 |
@@ -31,7 +33,9 @@ To type on a machine in EVE-NG, click it and press Enter once.
 
 ## What it needs
 
-Docker 28 or newer, about 100 MB of disk, and never more than 192 MB of memory. Without Docker on this computer, the lab runs on the server called `eve-ng` in your SSH settings. For another server: `LAB_SERVER=name ./lab.sh case 1`
+Docker 28 or newer, about 100 MB of disk, and never more than 192 MB of memory.
+
+Is Docker on another computer, which you reach with `ssh`? Then type `LAB_SERVER=name ./lab.sh case 1`, with that computer's name. If you leave the name out, and there is no Docker here, the lab tries a server called `eve-ng`.
 
 ## What it leaves behind
 

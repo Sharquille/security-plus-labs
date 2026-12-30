@@ -4,19 +4,21 @@ After this lab you can read a firewall's rules, put them in the right order, kee
 
 ## Start
 
+In a terminal, go to this folder, `ch05-network`, and type:
+
 ```bash
-~/development/security-plus-labs/ch05-network/lab.sh
+./lab.sh
 ```
 
 That lists the cases and the few commands there are. Add `case 1` to start the first one.
 
-| Case | You practise | Your notes |
+| Case | You practise | Course section |
 | --- | --- | --- |
 | 1. Blocked, but still here | The order of firewall rules | 5.4 |
 | 2. One machine too far | The screened subnet | 5.1, 5.3, 5.4 |
 | 3. Who guards the guard? | Protecting the firewall itself | 5.7, 5.9, 5.10 |
 
-Scanning for open ports (5.8) is in chapter 7, case 1. Signing in to the network, 802.1X, is in [chapter 8's lab on Wi-Fi](../ch08-wifi/README.md). VPN (5.5) has no case, because it needs much more equipment than this small lab. The notes' own questions cover it.
+Scanning for open ports (5.8) is in chapter 7, case 1. Signing in to the network, 802.1X, is in [chapter 8's lab on Wi-Fi](../ch08-wifi/README.md). VPN (5.5) has no case, because it needs much more equipment than this small lab.
 
 Add `read` instead of `case 1` for a short text about what the next version of the exam adds to this chapter. It isn't on your exam.
 
@@ -32,7 +34,9 @@ To type on a machine in EVE-NG, click it and press Enter once.
 
 ## What it needs
 
-Docker 28 or newer, about 40 MB of disk, and never more than 320 MB of memory. Without Docker on this computer, the lab runs on the server called `eve-ng` in your SSH settings. For another server: `LAB_SERVER=name ./lab.sh case 1`
+Docker 28 or newer, about 40 MB of disk, and never more than 320 MB of memory.
+
+Is Docker on another computer, which you reach with `ssh`? Then type `LAB_SERVER=name ./lab.sh case 1`, with that computer's name. If you leave the name out, and there is no Docker here, the lab tries a server called `eve-ng`.
 
 ## What it leaves behind
 

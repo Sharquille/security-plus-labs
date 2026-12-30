@@ -5,7 +5,7 @@
 #   windows/make.sh <disk with your Windows Server, .qcow2> <QEMU's disc with drivers, .iso>
 #
 # It copies that disk, and only reads the original. It needs no password. It takes about ten
-# minutes and 15 GB, in ~/windows-labs. Do it again when the trial of Windows has ended.
+# minutes and 15 GB, in ~/windows-labs.
 set -eu
 [ -f "${1:-}" ] && [ -f "${2:-}" ] || { sed -n '2,/^set/s/^# \{0,1\}//p' "$0"; exit 1; }
 original=$(realpath "$1") drivers=$(realpath "$2") home=$HOME/windows-labs lab=$(dirname "$(realpath "$0")")/..

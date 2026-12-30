@@ -4,13 +4,15 @@ After this lab you can find in Event Viewer who made an account and what happene
 
 ## Start
 
+In a terminal, go to this folder, `ch09-windows`, and type:
+
 ```bash
-~/development/security-plus-labs/ch09-windows/lab.sh
+./lab.sh
 ```
 
 That lists the case and the few commands there are. Add `case 1` to start it, and then `screen` to open Windows in your browser. It takes 15 to 20 minutes.
 
-| Case | You practise | Your notes |
+| Case | You practise | Course section |
 | --- | --- | --- |
 | 1. Made at night | Reading the Security log, and containment | 9.2, 9.3 |
 

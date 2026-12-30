@@ -4,13 +4,15 @@ After this lab you can give each person an account for the Wi-Fi, repair an acce
 
 ## Start
 
+In a terminal, go to this folder, `ch08-wifi`, and type:
+
 ```bash
-~/development/security-plus-labs/ch08-wifi/lab.sh
+./lab.sh
 ```
 
 That lists the cases and the few commands there are. Add `case 1` to start the first one.
 
-| Case | You practise | Your notes |
+| Case | You practise | Course section |
 | --- | --- | --- |
 | 1. The password that everybody knows | From one shared password to an account for each person | 8.4, 8.6, 4.8 |
 | 2. The new access point | What an access point and a RADIUS server must agree on | 4.8, 8.6 |
@@ -22,7 +24,9 @@ Docker has no radio. So the lab's programs `join` and `survey` ask each access p
 
 ## What it needs
 
-Docker 28 or newer, about 90 MB of disk, and never more than 320 MB of memory. Without Docker on this computer, the lab runs on the server called `eve-ng` in your SSH settings. For another server: `LAB_SERVER=name ./lab.sh case 1`
+Docker 28 or newer, about 90 MB of disk, and never more than 320 MB of memory.
+
+Is Docker on another computer, which you reach with `ssh`? Then type `LAB_SERVER=name ./lab.sh case 1`, with that computer's name. If you leave the name out, and there is no Docker here, the lab tries a server called `eve-ng`.
 
 ## What it leaves behind
 

@@ -4,13 +4,15 @@ After this lab you can find one break-in among many wrong passwords, an attacker
 
 ## Start
 
+In a terminal, go to this folder, `ch06-monitoring`, and type:
+
 ```bash
-~/development/security-plus-labs/ch06-monitoring/lab.sh
+./lab.sh
 ```
 
 That lists the cases and the few commands there are. Add `case 1` to start the first one.
 
-| Case | You practise | Your notes |
+| Case | You practise | Course section |
 | --- | --- | --- |
 | 1. The lucky guess | Reading a sign-in log | 6.6 |
 | 2. Slow since ten o'clock | Reading recorded traffic | 6.4, 6.5 |
@@ -23,7 +25,9 @@ Add `read` instead of `case 1` for a short text about what the next version of t
 
 ## What it needs
 
-Docker 28 or newer, about 160 MB of disk, and never more than 448 MB of memory. Without Docker on this computer, the lab runs on the server called `eve-ng` in your SSH settings. For another server: `LAB_SERVER=name ./lab.sh case 1`
+Docker 28 or newer, about 160 MB of disk, and never more than 448 MB of memory.
+
+Is Docker on another computer, which you reach with `ssh`? Then type `LAB_SERVER=name ./lab.sh case 1`, with that computer's name. If you leave the name out, and there is no Docker here, the lab tries a server called `eve-ng`.
 
 ## What it leaves behind
 
