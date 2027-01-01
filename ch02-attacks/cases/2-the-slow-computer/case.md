@@ -1,7 +1,7 @@
 # The slow computer
 
 sections: 2.3
-objectives: 2.4 Resource consumption; 2.4 Trojan
+objectives: 2.4 Resource consumption; 2.4 Malware attacks
 new exam: 2.5
 
 ## Complaint

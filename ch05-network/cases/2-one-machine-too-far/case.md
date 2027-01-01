@@ -34,7 +34,7 @@ A wall with an open door isn't a wall. With the wide rule, a hacked website was 
 
 **In a real job:** ask "what does it need?", not "what makes the error go away?" Write the reason next to each rule. Wide rules that were made in a hurry are the ones that nobody dares to delete later.
 
-**On the exam:** public servers belong in the screened subnet, and databases belong inside. An attacker who hops from one machine to the next uses **lateral movement**. Segmentation is what stops it.
+**On the exam:** public servers belong in the screened subnet, and databases belong inside. If the website needs one, allow only that one port to that one machine. An attacker who hops from one machine to the next uses **lateral movement**. Segmentation is what stops it.
 
 ## Ways
 

@@ -27,7 +27,7 @@ New exam: 4.3
 
 One day somebody gives you such a report and asks "what now?" Read it in this order:
 
-1. **Scope.** What did they test, and what not? "Nothing found" means nothing if the till wasn't in it.
+1. **Scope.** What did they test, and what not? "Nothing found" means nothing if the checkout wasn't in it.
 2. **The path.** Which findings together got them in? Three small ones in a row can be worse than one big one.
 3. **The proof.** Can you repeat each step? If you can't, you also can't show that the repair worked.
 4. **For each finding:** who repairs it, by when, and who tests it again.

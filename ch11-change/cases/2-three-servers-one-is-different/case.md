@@ -1,7 +1,7 @@
 # Three servers, one is different
 
 sections: 11.3, 8.1
-objectives: 4.7 Enforcing baselines; 4.7 Automation and scripting; 4.1 Secure baselines
+objectives: 4.7 Enforcing baselines; 4.7 Use cases of automation and scripting; 4.1 Secure baselines
 new exam: 4.6
 
 ## Complaint
@@ -35,7 +35,7 @@ Your script takes a second, never gets tired, and can run every night. The lab t
 
 **In a real job:** tools such as Ansible do this for thousands of machines, and also repair them. Start with a script that only **reports**. One that repairs by itself can also break everything by itself.
 
-**On the exam:** this is **enforcing a baseline**. The dangers of automation are in the notes too: a single point of failure, cost, and technical debt, such as a script that nobody understands any more.
+**On the exam:** this is **enforcing a baseline**. Automation has dangers too: a single point of failure, cost, and technical debt, such as a script that nobody understands any more.
 
 ## Ways
 

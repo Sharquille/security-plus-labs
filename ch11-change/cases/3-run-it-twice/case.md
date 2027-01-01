@@ -1,7 +1,7 @@
 # Run it twice
 
 sections: 11.3, 4.6
-objectives: 4.7 User provisioning; 4.7 Automation and scripting
+objectives: 4.7 User provisioning; 4.7 Use cases of automation and scripting
 new exam: 4.5, 4.6
 
 ## Complaint

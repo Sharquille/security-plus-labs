@@ -1,6 +1,6 @@
 # The password that everybody knows
 
-sections: 8.4, 8.6, 4.8
+sections: 4.8, 5.9, 8.4, 8.6
 objectives: 4.1 AAA/Remote Authentication Dial-In User Service (RADIUS); 4.1 Wi-Fi Protected Access 3 (WPA3); 3.2 802.1X
 new exam: 4.1, 4.5
 
@@ -16,21 +16,21 @@ The lab has no radio. Its program `join` does what a laptop does, and tells you 
 2. Do what Mia did. She still has the old settings, in `shared.conf`. The lab's program `join` joins the Wi-Fi with the settings that you name: `join shared.conf`
 3. Find out why that works. Read those settings with `cat`, and look for a name of a person: `cat shared.conf`
 4. Go to the access point, the machine `ap`, with `ssh`: `ssh ap`
-5. Open its settings, `/etc/hostapd.conf`, with `nano`. `SAE` is WPA3 with one password for everybody. Below it are four lines about the login server. They are off, because a `#` stands in front: `nano /etc/hostapd.conf`
-6. Let it ask for an account. Delete the line with the shared password, `wpa_passphrase`. Take away the `#` in front of the four lines about the login server. And replace the line with `SAE` by the one below: `EAP` means that the login server decides. Ctrl+O and Enter saves, and Ctrl+X leaves: `wpa_key_mgmt=WPA-EAP-SHA256`
+5. Open its settings, `/etc/hostapd.conf`, with `nano`. `SAE` is WPA3 with one password for everybody. Below it are four lines about the **RADIUS server**, the machine that checks accounts. They are off, because a `#` stands in front: `nano /etc/hostapd.conf`
+6. Let it ask for an account. Delete the line with the shared password, `wpa_passphrase`. Take away the `#` in front of the four lines about the RADIUS server. And replace the line with `SAE` by the one below: `EAP` means that the RADIUS server decides. Ctrl+O and Enter saves, and Ctrl+X leaves: `wpa_key_mgmt=WPA-EAP-SHA256`
 7. Let the access point use its new settings: `restart-wifi`
 8. Type `exit` once to go back to the laptop, and try Mia's old settings again, as in task 2. Now they must fail: `join shared.conf`
 9. Make sure that Ana can join. She still works here, and has an account. Her settings are in `ana.conf`, and `join` with those must work: `join ana.conf`
 10. Try the account that Mia had. It is closed, so her settings, `mia.conf`, must fail: `join mia.conf`
-11. See who tried to join, and when. That is what you gained: the login server now writes it down. It is the machine `radius`. `ssh` can run one command there, if you put it after the machine's name. `tail` shows the end of a file, here `/var/log/radius/radius.log`: `ssh radius tail /var/log/radius/radius.log`
+11. See who tried to join, and when. That is what you gained: the RADIUS server now writes it down. It is the machine `radius`. `ssh` can run one command there, if you put it after the machine's name. `tail` shows the end of a file, here `/var/log/radius/radius.log`: `ssh radius tail /var/log/radius/radius.log`
 12. Type `exit` until your own computer's name is back. Then see if it worked: `./lab.sh check`
 
 ## Hints
 
 1. Task 3: There is only a password in it, and no name. So the access point can't know who it is, and there is nothing to close when somebody leaves.
-2. Task 6: At the end, no line in that part has a `#` in front, except the titles. Is `wpa_passphrase` gone? A login server and a shared password don't go together.
+2. Task 6: At the end, no line in that part has a `#` in front, except the titles. Is `wpa_passphrase` gone? A RADIUS server and a shared password don't go together.
 3. Task 7: Does it say that there is a mistake? Then it also says in which line. Open the file again, and compare that line with the ones around it.
-4. Task 9: If it says "The login got no answer", one of the four lines about the login server still has a `#`, or a letter is missing.
+4. Task 9: If it says "The login got no answer", one of the four lines about the RADIUS server still has a `#`, or a letter is missing.
 5. Task 11: The word after `Auth:` says how it went, `Login OK` or `Login incorrect`, and then comes the account.
 
 ## Afterwards

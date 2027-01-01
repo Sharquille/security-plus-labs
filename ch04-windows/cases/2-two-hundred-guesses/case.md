@@ -1,7 +1,7 @@
 # Two hundred guesses
 
 sections: 4.4, 4.5
-objectives: 4.5 Group Policy; 4.6 Password concepts
+objectives: 4.5 Group Policy; 2.4 Account lockout; 4.6 Password concepts
 new exam: 4.5
 
 ## Complaint
@@ -13,7 +13,7 @@ new exam: 4.5
 This case is on a real Windows Server, and you do it with the mouse. Windows is signed in already, so you need no password.
 
 1. Open Windows. It comes in a new tab. When you see its blue desktop, come back here for the next task: `./lab.sh screen`
-2. See which rule really counts. Click the Start button at the bottom left, type `powershell` and press Enter. In the new window, type `net accounts` and press Enter. **Lockout threshold** is the number of mistakes before an account locks. Leave this window open.
+2. See which rule really counts. Click the Start button at the bottom left, type `powershell` and press Enter. In the new window, type `net accounts` and press Enter. **Lockout threshold** is the number of failed sign-ins before an account locks. Leave this window open.
 3. Look at where the rule was put. Click Start, type `gpmc.msc` and press Enter. This is **Group Policy Management**, the place for rules about all computers and people. Make it large. On the left, double-click **Forest: corner.lan**, then **Domains**, **corner.lan** and **Staff**. There it is, on the right: **Lock after five mistakes**. Directly below **corner.lan** is another one: **Default Domain Policy**. If a name on the left is cut off, rest the mouse on it to see all of it.
 4. Open the policy for the whole company. Rules about passwords only count there, and that is **corner.lan**. Right-click **Default Domain Policy**, and click **Edit**. Make the new window large. On the left, below **Computer Configuration**, double-click **Policies**, **Windows Settings**, **Security Settings** and **Account Policies**, and then click **Account Lockout Policy**.
 5. Set the rule. On the right, double-click **Account lockout threshold**. Replace the 0 by a number that stops somebody who guesses, but not somebody who types it wrong twice. Above it, it should now say **Account will lock out after**. Click **OK**. Windows suggests how long the lock takes. Click **OK** again.
@@ -33,7 +33,7 @@ The rule was fine, and Windows did nothing wrong. The rule was in the wrong plac
 
 The lock ends by itself after some minutes. That matters, because otherwise somebody could lock out the whole company on purpose, with five wrong passwords for each name.
 
-**In a real job:** don't trust that a rule exists. Look at what counts, as you did with `net accounts`. And know its limit: somebody who tries **one** password on every account stays below the number. For that, you need a second proof, and somebody who reads the log.
+**In a real job:** don't trust that a rule exists. Look at what counts, as you did with `net accounts`. And know its limit: somebody who tries **one** password on every account stays below the number. For that, you need a second factor, and somebody who reads the log.
 
 **On the exam:** Group Policy is applied in this order: the computer itself, site, domain, folder (**OU**). The last one wins. Password and lockout rules for the domain's accounts are the exception. **Threshold** is how many mistakes, **duration** is how long the lock takes.
 

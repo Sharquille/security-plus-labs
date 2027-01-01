@@ -1,23 +1,23 @@
-# The alarm that cries wolf
+# The alert that cries wolf
 
 sections: 6.3, 7.3
-objectives: 4.5 IDS/IPS; 4.4 Alert tuning
+objectives: 4.5 IDS/IPS; 4.4 Alert tuning; 2.4 Directory traversal
 recording: sensor shop.pcap
 new exam: 4.1, 4.4
 
 ## Complaint
 
-"Our new alarm for the website goes off all night. It's always our own `monitor`, which only asks if the shop is awake. Everybody ignores the alarm now. Can you just switch it off for that address, or completely?"
+"Our new alert for the website goes off all night. It's always our own `monitor`, which only asks if the shop is awake. Everybody ignores the alert now. Can you just switch it off for that address, or completely?"
 
 ## Your job
 
 The recording also opens in Wireshark, if you have it on your own computer. In a second window, type: `./lab.sh wireshark`
 
 1. Go to the sensor, in this window. The line will then start with `sensor:~#`: `./lab.sh shell sensor`
-2. Play last night's recording through the alarm. 10.6.0.30 is `monitor`, and 10.6.0.40 is a visitor: `try-rule`
+2. Play last night's recording through the **IDS**, the system that raises the alerts. 10.6.0.30 is `monitor`, and 10.6.0.40 is a visitor: `try-rule`
 3. See what the two really asked for, and how often. That is in the recording `shop.pcap`. `tcpdump` reads it with `-r`, and `-A` shows the text. Each request starts with `GET`, so `grep -o` with `'GET [^ ]*'` keeps that word and everything up to the next space. `sort` and `uniq -c` count them: `tcpdump -n -q -A -r shop.pcap | grep -o 'GET [^ ]*' | sort | uniq -c`
-4. Change the rule, so that it goes off for the attack and stays quiet for normal questions. It is in `shop.rules`, which you open with `nano`. The alarm looks for the text between the quotation marks after `content:`. Put something there that only the attack has. Don't use addresses, because the next attack comes from somewhere else. Ctrl+O and Enter saves, and Ctrl+X leaves: `nano shop.rules`
-5. Play the recording through the alarm again. Only the visitor may be left: `try-rule`
+4. Change the rule, so that it goes off for the attack and stays quiet for normal questions. It is in `shop.rules`, which you open with `nano`. The IDS looks for the text between the quotation marks after `content:`. Put something there that only the attack has. Don't use addresses, because the next attack comes from somewhere else. Ctrl+O and Enter saves, and Ctrl+X leaves: `nano shop.rules`
+5. Play the recording through the IDS again. Only the visitor may be left: `try-rule`
 6. Type `exit`. Then see if it worked: `./lab.sh check`
 
 ## Hints
@@ -28,13 +28,13 @@ The recording also opens in Wireshark, if you have it on your own computer. In a
 
 ## Afterwards
 
-An alarm that is always on is as good as no alarm: people stop looking. This is **alert fatigue**.
+An alert that always goes off is as good as no alert: people stop looking. This is **alert fatigue**.
 
-Leaving out one address would have been quicker, and worse. If somebody takes over `monitor` one day, the alarm would stay silent. Your rule describes the **attack**, not the person.
+Leaving out one address would have been quicker, and worse. If somebody takes over `monitor` one day, the alert would stay silent. Your rule describes the **attack**, not the person.
 
 **In a real job:** after each change, play an old attack through the rule, as you did here. A rule that is quiet because it is broken looks just like a rule that works.
 
-**On the exam:** an alarm without an attack is a **false positive**. An attack without an alarm is a false negative. The attack you saw is **directory traversal**. An IDS only warns, and an IPS also stops the traffic.
+**On the exam:** an alert without an attack is a **false positive**. An attack without an alert is a false negative. The attack you saw climbs out of the website's folder with `../`. That is **directory traversal**. An IDS only warns, and an IPS also stops the traffic.
 
 ## Ways
 

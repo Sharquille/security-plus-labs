@@ -1,7 +1,7 @@
 # Everyone is an administrator
 
-sections: 4.1, 4.6
-objectives: 4.6 Least privilege; 2.5 Least privilege
+sections: 4.1, 4.6, 5.7
+objectives: 4.6 Least privilege; 2.5 Least privilege; 2.4 Privilege escalation
 new exam: 3.2, 4.5
 
 ## Complaint
@@ -32,7 +32,7 @@ The second step is the one that people miss. A rule for one command is worth not
 
 **In a real job:** auditors ask for the list of everyone with administrator rights, and the reason for each. Short lists with one command are easy to defend.
 
-**On the exam:** giving only the rights that the task needs is **least privilege**. An everyday account that becomes an administrator is privilege escalation.
+**On the exam:** giving only the rights that the task needs is **least privilege**. An account that gets administrator rights it was never meant to have is privilege escalation.
 
 ## Ways
 

@@ -17,7 +17,7 @@ That starts case 1 and shows its tasks. For another case, change the number. Typ
 | Case | You practise | Course section |
 | --- | --- | --- |
 | 1. Mail in our name | SPF and DMARC | 10.9 |
-| 2. The broken seal | DKIM and its keys | 10.9 |
+| 2. The broken seal | DKIM and its keys | 3.3, 10.9 |
 | 3. The open storage | Rules for cloud storage | 10.4 |
 
 Virtual machines and networks (10.1 to 10.3) and phones and small devices (10.5 to 10.8) have no case. They need equipment that this small lab doesn't have.

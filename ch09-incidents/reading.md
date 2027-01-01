@@ -45,7 +45,7 @@ New exam: 5.5
 | Model | Asks | Use it to |
 | --- | --- | --- |
 | Cyber Kill Chain | How far did they get? Seven steps, in order | See where you could have stopped them |
-| MITRE ATT&CK | What did they do, and how? A big table of methods | Check which methods your alarms miss |
+| MITRE ATT&CK | What did they do, and how? A big table of methods | Check which methods your alerts miss |
 | Diamond Model | Who, with what, from where, against whom? | Connect incidents that may belong together |
 
 *Try it:* two shops were attacked from the same address, with the same program. Which model helps to connect them? (The Diamond Model.)

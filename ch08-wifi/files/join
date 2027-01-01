@@ -1,7 +1,7 @@
 #!/bin/sh
 # join <settings> joins the Wi-Fi with the settings in that file, as a laptop does. The lab has no
 # radio, so it asks each access point over the cable what it would send out. The login is
-# real: the access point passes it on to its login server, over RADIUS.
+# real: the access point passes it on to its RADIUS server, over RADIUS.
 [ -f "$1" ] || { echo "Give the name of a file with settings, such as: join ana.conf"; exit 2; }
 of() { sed -n "s/^[[:space:]]*$1=//p" | tail -1 | sed 's/^"\(.*\)"$/\1/'; }
 name=$(of ssid <"$1") only=$(of bssid <"$1") ca=$(of ca_cert <"$1")
@@ -22,9 +22,9 @@ for ap in $found; do # the strongest first
 		if [ "$mine" = SAE ]; then echo "  It wants an account, and these settings only have a shared password."; continue; fi
 		said=$(ssh "$ap" "cat >/tmp/login; eapol_test -c /tmp/login -a '$(of auth_server_addr <"/tmp/$ap")' -p '$(of auth_server_port <"/tmp/$ap")' -s '$(of auth_server_shared_secret <"/tmp/$ap")' -M 02:08:30:00:00:50 -t 4 2>&1; rm /tmp/login" <"$1")
 		case $said in
-		*TLS-CERT-ERROR* | *"certificate verification failed"*) echo "  Stopped before the password was sent: the shop's authority didn't sign this login server's certificate." ;;
+		*TLS-CERT-ERROR* | *"certificate verification failed"*) echo "  Stopped before the password was sent: the shop's authority didn't sign this RADIUS server's certificate." ;;
 		*SUCCESS) echo "Joined, with the account $(of identity <"$1")."; exit 0 ;;
-		*"code=3 (Access-Reject)"*) echo "  The login server refused the account $(of identity <"$1")." ;;
+		*"code=3 (Access-Reject)"*) echo "  The RADIUS server refused the account $(of identity <"$1")." ;;
 		*) echo "  The login got no answer." ;;
 		esac
 		;;

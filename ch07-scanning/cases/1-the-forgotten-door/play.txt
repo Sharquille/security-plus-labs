@@ -1,8 +1,8 @@
 > ./lab.sh shell scanner
-> nmap shop files till
+> nmap shop files checkout
 < 443/tcp
-> nmap -p- shop files till
-< for (?P<NAME>files|till) (?:(?!Nmap scan)[\s\S])*?^(?P<PORT>[345]\d{4})/tcp
+> nmap -p- shop files checkout
+< for (?P<NAME>files|checkout) (?:(?!Nmap scan)[\s\S])*?^(?P<PORT>[345]\d{4})/tcp
 > nmap -sV -p {PORT} {NAME}
 < open
 > ssh {NAME}
@@ -16,5 +16,5 @@
 > exit
 > ./lab.sh check {PORT}
 < Solved
-find ^(?P<NAME>files|till):\n(?:(?!\w+:$).*\n)*?.*:(?P<PORT>[345]\d{4})\s
-find for (?P<NAME>files|till) (?:(?!Nmap scan)[\s\S])*?^(?P<PORT>[345]\d{4})/tcp
+find ^(?P<NAME>files|checkout):\n(?:(?!\w+:$).*\n)*?.*:(?P<PORT>[345]\d{4})\s
+find for (?P<NAME>files|checkout) (?:(?!Nmap scan)[\s\S])*?^(?P<PORT>[345]\d{4})/tcp

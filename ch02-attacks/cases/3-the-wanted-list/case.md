@@ -1,7 +1,7 @@
 # The wanted list
 
 sections: 2.3
-objectives: 2.4 Trojan
+objectives: 2.4 Malware attacks; 1.4 Hashing; 4.4 Quarantine
 new exam: 2.5
 
 ## Complaint
@@ -30,7 +30,7 @@ A name is a label that anyone can change in a second. The hash comes from the co
 
 It works the other way round too: change one letter in the file, and it has a new hash that no list knows. So a match is proof, but **no match doesn't prove that a file is safe**.
 
-**In a real job:** a list like this is a list of **indicators of compromise**: hashes, addresses and domain names. Security software checks thousands of computers against it in minutes. You put the file in quarantine instead of deleting it, so it can be examined.
+**In a real job:** a list like this is a list of **indicators of compromise**: hashes, addresses and domain names. Security software checks thousands of computers against it in minutes. Put the file in quarantine first, so it can be examined. Delete it afterwards.
 
 **On the exam:** finding known files by their hash is signature-based detection. New malware, or malware that changes itself (polymorphic), needs detection by behavior.
 

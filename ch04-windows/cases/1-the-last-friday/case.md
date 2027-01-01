@@ -1,7 +1,7 @@
 # The last Friday
 
-sections: 4.4, 4.5
-objectives: 4.6 Provisioning/de-provisioning user accounts; 4.6 Access controls
+sections: 4.1, 4.4, 4.5
+objectives: 4.6 Provisioning/de-provisioning user accounts; 4.6 Least privilege
 new exam: 4.5
 
 ## Complaint
@@ -29,7 +29,7 @@ This case is on a real Windows Server, and you do it with the mouse. Windows is 
 
 Mia had two accounts: one for her daily work, and one for work as an administrator. That is good practice. But everybody only thought of the first one, and the second still opened everything.
 
-A new password doesn't end an account. It stays on, and it keeps its rights. **Disabled** is off, at once, and can be undone. Deleted is gone: a new account with the same name doesn't get the old rights back, and the investigation loses its trail.
+A new password doesn't end an account. It stays on, and it keeps its rights. **Disabled** stops every new sign-in, and can be undone. Deleted is gone: a new account with the same name doesn't get the old rights back, and the investigation loses its trail.
 
 **In a real job:** `dsa.msc` is the tool that a help desk has open all day. When somebody leaves, search for the name, and not only for the account you know. Then look through the groups with many rights, first of all **Domain Admins**.
 

@@ -1,6 +1,6 @@
 # Too many rights
 
-sections: 4.1, 4.7
+sections: 4.1, 4.3, 4.7
 objectives: 4.6 Permission assignments and implications; 4.6 Least privilege; 2.5 Least privilege
 new exam: 3.2, 4.5
 
@@ -31,9 +31,9 @@ You changed two lines in one list, and no file at all. That is why companies giv
 
 Ben's old rights stayed because nobody asked for them to go. People complain about access they miss, never about access they have too much of.
 
-**In a real job:** twice a year or so, every manager confirms who still needs what. That is an **access review**. Moves inside the company are what it finds most.
+**In a real job:** twice a year or so, every manager confirms who still needs what. That is an **access review**, which the exam calls **attestation**. Moves inside the company are what it finds most.
 
-**On the exam:** rights that pile up after every move are **privilege creep** (your notes say "creeping privileges"). Rights that follow the job are role-based access control (RBAC). The rule you applied is **least privilege**.
+**On the exam:** the rule you applied is **least privilege**. Rights that follow the job are role-based access control (RBAC). Rights that pile up after every move are **creeping privileges**, also called privilege creep.
 
 ## Ways
 

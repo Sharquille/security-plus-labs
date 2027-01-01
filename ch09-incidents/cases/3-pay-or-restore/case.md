@@ -26,7 +26,7 @@ new exam: 3.4, 4.7
 
 ## Afterwards
 
-Last night's backup was worthless: the files were already locked when it was made. With only one backup, you would have had to choose between paying and losing everything.
+This was **ransomware**: a program encrypts your files, and somebody asks money for the key. Last night's backup was worthless: the files were already locked when it was made. With only one backup, you would have had to choose between paying and losing everything.
 
 You also closed the door **before** you put the files back. In the other order, they could be locked again within the hour.
 

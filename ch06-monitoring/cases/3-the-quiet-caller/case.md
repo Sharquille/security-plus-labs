@@ -1,7 +1,7 @@
 # Nine gigabytes
 
 sections: 6.2, 6.5
-objectives: 2.4 Malicious activity; 4.4 NetFlow; 4.9 Network logs
+objectives: 2.4 Malicious code; 4.4 NetFlow; 4.9 Network logs
 new exam: 2.5, 4.4, 4.8
 
 ## Complaint

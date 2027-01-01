@@ -1,7 +1,7 @@
 #!/bin/sh
-# Starts the login server with its new settings, but only if they have no mistake.
-wrong=$(radiusd -C -lstdout 2>&1) || { printf 'The login server keeps its old settings, because of a mistake in the new ones:\n%s\n' "$(echo "$wrong" | grep -iE 'error|/etc/raddb' | tail -3)"; exit 1; }
+# Starts the RADIUS server with its new settings, but only if they have no mistake.
+wrong=$(radiusd -C -lstdout 2>&1) || { printf 'The RADIUS server keeps its old settings, because of a mistake in the new ones:\n%s\n' "$(echo "$wrong" | grep -iE 'error|/etc/raddb' | tail -3)"; exit 1; }
 pkill -x radiusd
 while pgrep -x radiusd >/dev/null; do sleep 0.1; done
 radiusd -l /var/log/radius/radius.log
-echo "The login server uses the new settings."
+echo "The RADIUS server uses the new settings."

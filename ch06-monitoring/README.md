@@ -1,6 +1,6 @@
 # Chapter 6: watching the network
 
-After this lab you can find one break-in among many wrong passwords, an attacker in recorded traffic, and an infected computer that the virus scanner missed. You can also repair an alarm that goes off for nothing.
+After this lab you can find one break-in among many wrong passwords, an attacker in recorded traffic, and an infected computer that the virus scanner missed. You can also repair an alert that goes off for nothing.
 
 ## Start
 
@@ -17,9 +17,9 @@ That starts case 1 and shows its tasks. For another case, change the number. Typ
 | Case | You practise | Course section |
 | --- | --- | --- |
 | 1. The lucky guess | Reading a sign-in log | 6.6 |
-| 2. Slow since ten o'clock | Reading recorded traffic | 6.4, 6.5 |
+| 2. Slow since ten o'clock | Reading recorded traffic | 5.9, 6.4, 6.5 |
 | 3. Nine gigabytes | Finding a pattern in lists of connections | 6.2, 6.5 |
-| 4. The alarm that cries wolf | Improving a detection rule | 6.3 |
+| 4. The alert that cries wolf | Improving a detection rule | 6.3, 7.3 |
 
 Physical threats (6.1) have no case, because they are doors and cameras. Attacks that flood a network have none either: a tiny one shows nothing, and a real one could disturb your own network.
 

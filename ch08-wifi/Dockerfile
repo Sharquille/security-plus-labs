@@ -15,7 +15,7 @@ WORKDIR /root
 # EVE-NG only starts programs given by their full path.
 CMD ["/bin/sh", "/start.sh"]
 
-# The shop's authority, and the certificate that it signed for the login server. The false
+# The shop's authority, and the certificate that it signed for the RADIUS server. The false
 # access point has an authority of its own, which uses the same names.
 FROM base AS certificates
 RUN apk add --no-cache openssl
@@ -32,7 +32,7 @@ COPY files/join files/survey /usr/local/bin/
 RUN chmod 755 /usr/local/bin/*
 
 # An access point. It has no radio, so `join` and `survey` ask it over the cable what it would send
-# out. It passes a login on to the login server as a real one does, with eapol_test.
+# out. It passes a login on to the RADIUS server as a real one does, with eapol_test.
 FROM base AS ap
 RUN apk add --no-cache hostapd wpa_supplicant
 COPY --from=certificates /root/shop/ca.pem /root/shop-ca.pem
@@ -57,7 +57,7 @@ COPY --from=certificates /root/shop/ca.pem /root/shop/server.pem /root/shop/serv
 COPY files/clients.conf files/users /etc/raddb/
 RUN ln -sf ../../users /etc/raddb/mods-config/files/authorize && chown -R root:radius /etc/raddb && chmod 640 /etc/raddb/users /etc/raddb/clients.conf /etc/raddb/certs/server.key
 
-# The attacker's machine: a false access point with its own login server, which lets everybody in
+# The attacker's machine: a false access point with its own RADIUS server, which lets everybody in
 # and writes down their password. It is only on in case 3.
 FROM login AS twin
 RUN apk add --no-cache hostapd wpa_supplicant && \

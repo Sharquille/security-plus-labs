@@ -18,7 +18,7 @@ That starts case 1 and shows its tasks. For another case, change the number. Typ
 | --- | --- | --- |
 | 1. Which came first? | A timeline from several logs | 9.1, 9.2 |
 | 2. The program on port 4444 | Saving evidence, and who had it | 9.1, 9.3 |
-| 3. Pay, or restore? | Choosing a good backup, and closing the way in | 9.1, 9.5 |
+| 3. Pay, or restore? | Choosing a good backup, and closing the way in | 2.3, 9.1, 9.5 |
 | 4. Only the file server | Following an intruder back through Windows logs | 9.1, 9.2, 9.3 |
 
 Case 4 needs no Windows. The lab makes its logs as tables, with the event numbers and types of sign-in that Windows uses. The people and addresses are invented. For the real Event Viewer, see [this chapter's lab on Windows](../ch09-windows/README.md).

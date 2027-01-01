@@ -6,7 +6,7 @@
 
 New exam: 4.5
 
-Your notes explain FIDO2 and WebAuthn. A **passkey** is that idea, made easy. In case 4 you used a key pair instead of a password, and a passkey is also a key pair. The website gets the public key. Your phone, computer or security key keeps the private one, and opens it with your finger, your face or a PIN.
+FIDO2 and WebAuthn are standards for signing in without a password. A **passkey** is that idea, made easy. In case 4 you used a key pair instead of a password, and a passkey is also a key pair. The website gets the public key. Your phone, computer or security key keeps the private one, and opens it with your finger, your face or a PIN.
 
 A passkey belongs to one website. On a false website it simply doesn't work, so there is nothing to give away.
 
@@ -33,7 +33,7 @@ Typing a number that you see on the sign-in screen helps against the first. Pass
 New exam: 3.2, 4.5
 
 - **Just-in-time access:** you ask for administrator rights, get them for an hour, and lose them again. A stolen account is then usually an ordinary one.
-- **Emergency access:** one or two strong accounts for the day when normal sign-in is broken. Lock the password away, test it sometimes, and let every use set off an alarm.
+- **Emergency access:** one or two strong accounts for the day when normal sign-in is broken. Lock the password away, test it sometimes, and let every use raise an alert.
 - **Access review:** a few times a year, each manager looks at a list of who may do what, and removes what isn't needed. It finds **privilege creep**: people who changed jobs and kept their old rights. That was case 2.
 
 ## Accounts for programs

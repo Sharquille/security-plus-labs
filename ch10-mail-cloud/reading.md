@@ -29,7 +29,7 @@ New exam: 3.1
 **Multicloud** means using two or more cloud companies at once. One can fail without stopping you, and you depend less on one price list. But:
 
 - each has its own words and rules, so mistakes are easier;
-- you need accounts, logs and alarms for each of them;
+- you need accounts, logs and alerts for each of them;
 - your people have to know them all.
 
 It doesn't make you safer by itself. It gives you more to look after.

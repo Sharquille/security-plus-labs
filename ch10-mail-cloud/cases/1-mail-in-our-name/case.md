@@ -15,7 +15,7 @@ new exam: 4.1
 3. Find out who really sends mail for the shop. The mail team left a note, `who-sends.txt`. Read it with `cat`: `cat who-sends.txt`
 4. Go to the DNS server, the machine `dns`, where the shop publishes its rules, with `ssh`: `ssh dns`
 5. Open the shop's rules, `/etc/dnsmasq.conf`, with `nano`. SPF says who may send mail for the shop, and DMARC says what happens to other mail: `nano /etc/dnsmasq.conf`
-6. Change the SPF line. After `v=spf1` it needs an `ip4:` with each address from the note, in place of FIRST and SECOND, and at the end `-all`, which refuses everybody else: `txt-record=cornershop.example,"v=spf1 ip4:FIRST ip4:SECOND -all"`
+6. Change the SPF line. After `v=spf1` it needs an `ip4:` with each address from the note, in place of FIRST and SECOND, and at the end `-all`, which says that everybody else fails: `txt-record=cornershop.example,"v=spf1 ip4:FIRST ip4:SECOND -all"`
 7. Change the DMARC line too. `p=none` means "do nothing, only tell us", and `p=reject` refuses the mail. Ctrl+O and Enter saves, and Ctrl+X leaves: `txt-record=_dmarc.cornershop.example,"v=DMARC1; p=reject"`
 8. Load the new rules: `restart-dns`
 9. Type `exit` once to go back to the partner's computer, and judge the mails again, as in task 2. Only the thief's may be refused: `judge mail/*.eml`

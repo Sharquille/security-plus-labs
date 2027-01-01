@@ -11,7 +11,7 @@
 - **Allow list**: only what is on it may run
 - **Deny list**: everything may run, except what is on it
 - **EDR**: watches what programs do on a computer, and can cut it off
-- **Patching**: installs the maker's repair for a weakness
-- **Legacy application**: old, still needed, and no longer repaired by its maker
+- **Patching**: installs the vendor's repair for a weakness
+- **Legacy application**: old, still needed, and hard to change or replace
 - **Dependency**: something else that must work before this can work
 - **Technical debt**: quick solutions that cost more work later

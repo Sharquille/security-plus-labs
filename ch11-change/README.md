@@ -17,9 +17,9 @@ That starts case 1 and shows its tasks. For another case, change the number. Typ
 | Case | You practise | Course section |
 | --- | --- | --- |
 | 1. Friday evening | Undoing one change with Git | 11.2 |
-| 2. Three servers, one is different | A script that checks a baseline | 11.3 |
-| 3. Run it twice | A script that can safely run again | 11.3 |
-| 4. After patch night | The allow list after an update | 11.2 |
+| 2. Three servers, one is different | A script that checks a baseline | 8.1, 11.3 |
+| 3. Run it twice | A script that can safely run again | 4.6, 11.3 |
+| 4. After patch night | The allow list after an update | 8.1, 11.2 |
 
 Policies (11.1) have no case, because they are written, not typed into a machine.
 

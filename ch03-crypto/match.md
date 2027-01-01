@@ -14,7 +14,7 @@
 - **Certificate revocation list**: a list of certificates that may no longer be trusted before their end date
 - **OCSP**: asks about one certificate, live, if it is still good
 - **Wildcard certificate**: is good for all names directly under one domain
-- **Self-signed certificate**: is signed by its own maker, so browsers don't trust it
+- **Self-signed certificate**: is signed by its own maker, and no authority vouches for it
 - **Root of trust**: the authority at the top, which everything below depends on
 - **Key escrow**: a copy of a key is kept by somebody else, for when the owner loses it
 - **TPM**: a chip in one computer that keeps its keys, such as those for disk encryption

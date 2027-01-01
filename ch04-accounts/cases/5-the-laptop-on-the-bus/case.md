@@ -14,11 +14,11 @@ Ana's password is still `tea-and-cake-42`. It isn't written down on the laptop.
 
 1. Go to Ana's laptop, in this window. The line will then start with `laptop:~#`: `./lab.sh shell laptop`
 2. Do what the finder would do, and see how far you get. Sign in with `ssh` as `ana@server`, with the key after `-i`, here `keys/ana`. `exit` brings you back: `ssh -i keys/ana ana@server`
-3. Choose a second proof that the finder doesn't have. Think first: who has the second key, if the laptop is on the bus again?
+3. Choose a second proof, a **factor**, that the finder doesn't have. Think first: who has the second key, if the laptop is on the bus again?
 4. Go to the machine `server` with `ssh`, as administrator: `ssh server`
-5. Make the server ask Ana for both proofs. That goes in a file of its own, `/etc/ssh/sshd_config.d/ana.conf`, which you open with `nano`. The first line says for whom, so nothing changes for the others: `Match User ana`. The second allows a password again: `PasswordAuthentication yes`. The third wants the key **and then** the password: `AuthenticationMethods publickey,password`. Ctrl+O and Enter saves, and Ctrl+X leaves: `nano /etc/ssh/sshd_config.d/ana.conf`
+5. Make the server ask Ana for both factors. That goes in a file of its own, `/etc/ssh/sshd_config.d/ana.conf`, which you open with `nano`. The first line says for whom, so nothing changes for the others: `Match User ana`. The second allows a password again: `PasswordAuthentication yes`. The third wants the key **and then** the password: `AuthenticationMethods publickey,password`. Ctrl+O and Enter saves, and Ctrl+X leaves: `nano /etc/ssh/sshd_config.d/ana.conf`
 6. Check your settings, and let the server read them. `sshd -t` looks for mistakes. `pkill -HUP` sends a program the message to read its settings again, and `-o` picks the oldest `sshd`, so your own session stays. `&&` between the two means "only if that went well": `sshd -t && pkill -HUP -o sshd`
-7. Type `exit` once to go back to the laptop, and sign in as Ana with both proofs. Use the same command as in task 2. First the key works in silence, and then the server asks for her password: `ssh -i keys/ana ana@server`
+7. Type `exit` once to go back to the laptop, and sign in as Ana with both factors. Use the same command as in task 2. First the key works in silence, and then the server asks for her password: `ssh -i keys/ana ana@server`
 8. Type `exit` until your own computer's name is back. Then see if it worked: `./lab.sh check`
 
 ## Hints
@@ -30,9 +30,9 @@ Ana's password is still `tea-and-cake-42`. It isn't written down on the laptop.
 
 The finder of the laptop has the key, but not the password. Somebody who guesses the password doesn't have the key. A thief now needs both, and they are in two different places: one in a bag, one in Ana's head.
 
-Two keys, or two passwords, would be twice the same **kind** of proof. They are often lost together.
+Two keys, or two passwords, would be twice the same **kind** of factor. They are often lost together.
 
-**In a real job:** the second proof is usually a code or a question on a phone, or a small hardware key. Start with administrators and with everything that can be reached from the internet. And decide beforehand how people get in when they lose one of the two.
+**In a real job:** the second factor is usually a code or a question on a phone, or a small hardware key. Start with administrators and with everything that can be reached from the internet. And decide beforehand how people get in when they lose one of the two.
 
 **On the exam:** the kinds are something you **know** (password, PIN), something you **have** (key, phone, token), something you **are** (fingerprint) and somewhere you **are** (location). A password and a PIN together are not multifactor authentication.
 

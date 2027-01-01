@@ -1,7 +1,7 @@
 on scanner 'cat >rule.txt <<END
 What we repair first
 1. Weaknesses that attackers use now, on machines that the internet can reach.
-2. Among those, the one with the most points.
+2. Among those, the one with the highest score.
 3. Everything else goes into the normal monthly round.
 END
 	things="Old_web_server Weak_password Old_mail_program Missing_update Open_file_share Old_database Debug_page Old_TLS_version"
@@ -20,5 +20,5 @@ END
 			printf \"LAB-%d,machine %d,%s,%.1f,%s,%s\n\", id[i], int(rand() * 30) + 1, what, points, used, from
 		}
 	}" | sort >/tmp/rows
-	{ echo "number,machine,finding,points,used by attackers now,who can reach it"; cat /tmp/rows; } >findings.csv; rm /tmp/rows'
+	{ echo "number,machine,finding,score,used by attackers now,who can reach it"; cat /tmp/rows; } >findings.csv; rm /tmp/rows'
 on scanner 'cat /tmp/first; rm /tmp/first' >.answer

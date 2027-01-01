@@ -13,11 +13,11 @@ new exam: 2.4, 4.1
 The server needs its website (port 80) and SSH (port 22). Nothing else.
 
 1. Go to the server, in this window. The line will then start with `server:~#`: `./lab.sh shell server`
-2. See which programs wait for visitors, and on which port. `netstat` shows it with `-tlnp`: `t` for TCP, `l` for listening, `n` for plain numbers, and `p` for the program. A line with 127.0.0.11 belongs to Docker, so ignore it: `netstat -tlnp`
+2. See which programs listen for connections, and on which port. `netstat` shows it with `-tlnp`: `t` for TCP, `l` for listening, `n` for plain numbers, and `p` for the program. A line with 127.0.0.11 belongs to Docker, so ignore it: `netstat -tlnp`
 3. End the two that nobody needs with `pkill`, one at a time, each by its name, in place of NAME. The name is in the last column, after the `/`: `pkill NAME`
 4. See which packages they came from. `apk` manages the packages, and `apk info --who-owns` wants the files of the programs: `/usr/sbin/vsftpd` and `/usr/sbin/telnetd`: `apk info --who-owns /usr/sbin/vsftpd /usr/sbin/telnetd`
 5. Remove both packages, so that a restart can't bring them back. `apk del` removes the ones that you name. On Ubuntu that would be `apt`: `apk del vsftpd busybox-extras`
-6. Look again at who is waiting, as in task 2. Only 22 and 80 may be left: `netstat -tlnp`
+6. Look again at what is listening, as in task 2. Only 22 and 80 may be left: `netstat -tlnp`
 7. Type `exit`. Then see if it worked: `./lab.sh check`
 
 ## Hints
@@ -27,7 +27,7 @@ The server needs its website (port 80) and SSH (port 22). Nothing else.
 
 ## Afterwards
 
-Every program that waits for visitors is one more thing to update, to watch, and to be attacked through. Two of the four were there for "one day".
+Every program that listens is one more thing to update, to watch, and to be attacked through. Two of the four were there for "one day".
 
 Ending a program lasts until the next restart. Removing it lasts.
 

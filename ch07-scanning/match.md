@@ -1,12 +1,12 @@
 # Words that look alike
 
-- **Vulnerability scan**: looks for known weaknesses, but doesn't use them
+- **Vulnerability scan**: looks for known weaknesses, and normally doesn't use them
 - **Penetration test**: really tries to get in, with permission
 - **Credentialed scan**: signs in first, so it sees more, such as missing updates
 - **Non-credentialed scan**: sees what a stranger on the network would see
 - **CVE**: the name of one known weakness, the same everywhere in the world
 - **CVSS**: a number from 0 to 10 for how bad a weakness can be
-- **Zero-day**: a weakness that has no update yet, because the maker didn't know it
+- **Zero-day**: a weakness that has no update yet, because the vendor didn't know it
 - **Known environment**: the testers get all drawings and passwords beforehand
 - **Unknown environment**: the testers only get the name of the company
 - **Partially known environment**: the testers get some information, such as a normal account
@@ -18,7 +18,7 @@
 - **Rescanning**: proves that a repair worked
 - **Dark web monitoring**: looks if your company's passwords are for sale
 - **SIEM**: brings the logs of all systems together, and finds what belongs together
-- **SOAR**: does the first steps after an alarm by itself
+- **SOAR**: does the first steps after an alert by itself
 - **NetFlow**: shows who talked to whom and how much, but not what they said
 - **Packet capture**: keeps everything that went over the network, with its content
 - **SNMP trap**: a message that a switch or printer sends when something is wrong

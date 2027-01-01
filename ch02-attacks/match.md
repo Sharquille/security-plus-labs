@@ -13,7 +13,7 @@
 - **Trojan**: looks like a useful program, but does something else too
 - **Ransomware**: locks your files, and asks for money
 - **Rootkit**: hides deep in the system, so that normal programs can't see it
-- **Logic bomb**: waits for a date or an event, and only then does its damage
+- **Logic bomb**: waits until something happens, such as an account being deleted, and only then does its damage
 - **Keylogger**: writes down everything that you type
 - **Nation-state**: an attacker with much money and patience, who works for a government
 - **Hacktivist**: attacks for a political idea, and wants attention

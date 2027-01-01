@@ -1,7 +1,7 @@
 # The new bank account
 
 sections: 2.2
-objectives: 2.2 Phishing; 2.2 Business email compromise; 2.2 Social engineering
+objectives: 2.2 Phishing; 2.2 Business email compromise; 2.2 Typosquatting; 2.2 Human vectors/social engineering
 new exam: 2.5
 
 ## Complaint

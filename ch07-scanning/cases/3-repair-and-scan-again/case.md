@@ -1,12 +1,12 @@
 # Repair, then scan again
 
-sections: 7.1, 7.2
-objectives: 4.3 Validation of remediation; 4.3 Rescanning; 2.3 Cryptographic
+sections: 7.1, 7.2, 8.7
+objectives: 4.3 Validation of remediation; 4.3 Rescanning; 4.3 Exceptions and exemptions; 4.3 Compensating controls; 2.3 Cryptographic
 new exam: 2.4, 4.3
 
 ## Complaint
 
-The card company writes: "Your shop accepts TLS 1.0 and 1.1. Those are too old and no longer allowed. Send us a new scan that shows it is repaired." The web designer says: "I switched it off last week, I'm sure."
+Our payment processor writes: "Your shop accepts TLS 1.0 and 1.1. Those are too old and no longer allowed. Send us a new scan that shows it is repaired." The web designer says: "I switched it off last week, I'm sure."
 
 ## Your job
 
@@ -27,11 +27,11 @@ The card company writes: "Your shop accepts TLS 1.0 and 1.1. Those are too old a
 
 "I'm sure" isn't proof, and neither is a changed file. If you forget to load the new settings, the file is right and the shop is still wrong. Only a new scan **from outside** shows what customers and attackers get.
 
-Very old phones can't reach the shop now. Somebody has to decide that on purpose. Here the card company did.
+Very old phones can't reach the shop now. Somebody has to decide that on purpose. Here the payment processor did, because the rules for card payments (PCI DSS) ask for it.
 
 **In a real job:** a finding is closed when the second scan is clean, not when somebody says so. Keep both scans: together they are the evidence.
 
-**On the exam:** find, rank, repair, **rescan**, report. When a repair isn't possible, you need an **exception** with an end date, and a **compensating control**, such as a separate network.
+**On the exam:** find, rank, repair, **rescan**, report. When a repair isn't possible, you need an **exception** with an end date, and a **compensating control**, such as a filter that blocks the attack.
 
 ## Ways
 

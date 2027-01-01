@@ -16,7 +16,7 @@ That starts case 1 and shows its tasks. Then type `./lab.sh screen` to open Wind
 
 | Case | You practise | Course section |
 | --- | --- | --- |
-| 1. The last Friday | Ending accounts in Active Directory | 4.4, 4.5 |
+| 1. The last Friday | Ending accounts in Active Directory | 4.1, 4.4, 4.5 |
 | 2. Two hundred guesses | Putting a rule in the right place with Group Policy | 4.4, 4.5 |
 
 Windows is signed in already, and starts the same way every time: nothing you do in it is kept. Keys with Command stay on your Mac, except Command and V, which types in Windows what you copied.

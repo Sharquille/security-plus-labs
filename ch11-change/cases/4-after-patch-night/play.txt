@@ -1,7 +1,7 @@
 > ./lab.sh shell web1
-> for name in till labels report; do run-allowed $name; done
+> for name in checkout labels report; do run-allowed $name; done
 < labels works
-< till: not on the list
+< checkout: not on the list
 < report: not on the list
 > cat vendor/fingerprints.txt
 > cd /opt/tools && sha256sum *
@@ -11,8 +11,8 @@ work NAME = echo report
 > cp /root/vendor/{NAME} /opt/tools/{NAME}
 > cd /opt/tools && sha256sum * > /etc/allowed.sha256
 > cat /etc/allowed.sha256
-> for name in till labels report; do run-allowed $name; done
-< till works
+> for name in checkout labels report; do run-allowed $name; done
+< checkout works
 < labels works
 < report works
 > exit

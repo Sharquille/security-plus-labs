@@ -19,7 +19,7 @@ That starts case 1 and shows its tasks. For another case, change the number. Typ
 | 1. The server that does too much | Removing what isn't needed | 8.1, 8.3, 8.7 |
 | 2. A password for everyone | File rights, and forgotten copies | 8.2 |
 | 3. The search box that says too much | SQL injection, and its repair | 8.8, 8.9 |
-| 4. Somebody else's order | Checking who may see what | 8.8 |
+| 4. Somebody else's order | Checking who may see what | 4.3, 8.8 |
 
 Wireless networks (8.4 to 8.6) are in [this chapter's lab on Wi-Fi](../ch08-wifi/README.md).
 

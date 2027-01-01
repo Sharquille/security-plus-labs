@@ -6,14 +6,14 @@ new exam: 2.5, 4.8
 
 ## Complaint
 
-"Monday morning. Ben is angry, because he typed his password wrong eleven times. That must be the attack that the alarm shows. Everybody else had one mistake at most, so nobody else is in danger."
+"Monday morning. Ben is angry, because he typed his password wrong eleven times. That must be the attack that the alert shows. Everybody else had one mistake at most, so nobody else is in danger."
 
 ## Your job
 
 1. Go to the sensor, in this window. The line will then start with `sensor:~#`: `./lab.sh shell sensor`
 2. Look at last night's sign-ins, `signin.log`. `less` opens a file: the arrow keys move, and `q` leaves: `less signin.log`
-3. Count the mistakes per **address**, and not per person. That takes four small steps, with a `|` between them. `grep` takes the lines with `failed`, `awk '{ print $NF }'` keeps the last word of each, `sort` puts the same ones together, and `uniq -c` counts them: `grep failed signin.log | awk '{ print $NF }' | sort | uniq -c`
-4. Find the address that failed with many different names, once each. `grep` shows all lines of an address in `signin.log`. Try the ones with many mistakes, in place of ADDRESS: `grep ADDRESS signin.log`
+3. Count the failed sign-ins per **address**, and not per person. That takes four small steps, with a `|` between them. `grep` takes the lines with `failed`, `awk '{ print $NF }'` keeps the last word of each, `sort` puts the same ones together, and `uniq -c` counts them: `grep failed signin.log | awk '{ print $NF }' | sort | uniq -c`
+4. Find the address that failed with many different names, once each. `grep` shows all lines of an address in `signin.log`. Try the ones that failed often, in place of ADDRESS: `grep ADDRESS signin.log`
 5. Find the account that this address got into. One of its lines says `accepted`. Send the lines to a second `grep`, which looks for that word: `grep ADDRESS signin.log | grep accepted`
 6. Type `exit`, so you are back on your own computer. Then give the name of that account, in place of NAME: `./lab.sh check NAME`
 

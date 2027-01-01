@@ -33,7 +33,7 @@ The storage here is a small program. It reads its rules the way Amazon's S3 writ
 
 One star too many, and the customer list was on the internet. Nothing was hacked, and nothing looked broken.
 
-The cloud company did its part: the machines, the building, the network. **Who may see your files** is your part, always. That split is the **shared responsibility model**.
+The cloud company did its part: the machines, the building, the network. **Who may see your files** is your part, always. That split is the **shared responsibility model**, and the table that shows it is the **responsibility matrix**.
 
 **In a real job:** turn on "block all public access" for everything, and put public files in a storage of their own. Then one mistake can't open the private ones. And check if strangers already got the list, because then you may have to tell the customers.
 

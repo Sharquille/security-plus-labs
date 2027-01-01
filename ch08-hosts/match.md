@@ -5,7 +5,7 @@
 - **Cross-site request forgery**: a page makes your browser do something on another site where you are signed in
 - **Buffer overflow**: more data than fits in the memory runs over what is next to it
 - **Race condition**: two things happen at the same time, and the check is old when it is used
-- **Privilege escalation**: an account gets more rights than it was given
+- **Privilege escalation**: somebody gets rights or data that their account shouldn't have
 - **Input validation**: refuses what doesn't look as it should, before the program uses it
 - **Static code analysis**: reads the program's text for mistakes, without running it
 - **Fuzzing**: sends random input to a running program, to see if it breaks
@@ -23,6 +23,6 @@
 - **Heat map**: a drawing of where the signal is strong and where it is weak
 - **EAP-TLS**: a certificate on both sides, and no password
 - **PEAP**: a certificate only on the server, and a password inside the tunnel
-- **RADIUS**: the login server behind the access points
+- **RADIUS**: the server that checks each login for the access points
 - **Bluejacking**: sends you unwanted messages over Bluetooth
 - **Bluesnarfing**: steals data from your device over Bluetooth

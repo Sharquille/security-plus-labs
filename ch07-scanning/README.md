@@ -16,9 +16,9 @@ That starts case 1 and shows its tasks. For another case, change the number. Typ
 
 | Case | You practise | Course section |
 | --- | --- | --- |
-| 1. The forgotten door | Scanning machines, and comparing with the list | 7.2 |
+| 1. The forgotten door | Scanning machines, and comparing with the list | 5.8, 7.2 |
 | 2. Forty findings, one evening | Deciding what comes first | 7.1 |
-| 3. Repair, then scan again | Repairing, and checking the repair | 7.1, 7.2 |
+| 3. Repair, then scan again | Repairing, and checking the repair | 7.1, 7.2, 8.7 |
 
 Alerts (7.3) are in chapter 6's lab, case 4. Penetration tests (7.4) have no case, because most of the work is agreeing what is allowed.
 

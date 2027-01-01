@@ -12,7 +12,7 @@ new exam: 1.3
 
 It can't wait: whoever has the key can pretend to be the shop.
 
-1. Go to the authority, in this window. The line will then start with `ca:~#`: `./lab.sh shell ca`
+1. Go to the certificate authority (CA), in this window. The line will then start with `ca:~#`: `./lab.sh shell ca`
 2. Revoke the stolen certificate, `issued/shop.crt`, and give the reason. `openssl ca` does it, with the authority's settings after `-config` (`ca.cnf`), the certificate after `-revoke`, and the reason after `-crl_reason`. `keyCompromise` means that somebody else has the key: `openssl ca -config ca.cnf -revoke issued/shop.crt -crl_reason keyCompromise`
 3. Make a new list of revoked certificates, `ca.crl`. That is `openssl ca` again, now with `-gencrl`, and the list's name after `-out`. `crl` stands for certificate revocation list: `openssl ca -config ca.cnf -gencrl -out ca.crl`
 4. Look into the list. `openssl crl` reads it from the file after `-in`, and `-noout -text` shows it in words. The stolen certificate must be in there, with your reason: `openssl crl -in ca.crl -noout -text`

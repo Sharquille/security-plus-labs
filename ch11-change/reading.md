@@ -2,6 +2,8 @@
 
 **This is not on your exam.** You are preparing for SY0-701. The next version, SY0-801, started in November 2026, and SY0-701 in English ends on 11 June 2027. Read this after the cases, because it is useful at work, or if you ever take the new version.
 
+One part you do need now: **guard rails** and continuous integration are on SY0-701 too. Your notes have them in section 11.3.
+
 ## Going forward instead of back
 
 New exam: 1.2

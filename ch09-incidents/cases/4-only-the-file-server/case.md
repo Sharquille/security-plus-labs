@@ -1,12 +1,12 @@
 # Only the file server
 
 sections: 9.3, 9.2, 9.1
-objectives: 4.9 Operating system-specific security logs; 4.8 Root cause analysis; 4.8 Containment
+objectives: 4.9 OS-specific security logs; 4.8 Root cause analysis; 4.8 Containment
 new exam: 4.8
 
 ## Complaint
 
-"The virus scanner found a strange program on our file server last night, on **28 December**. I have set up that server from scratch, and it's clean now. The other Windows computers gave no alarm. So the intruder is gone, and we can stop looking. Right?"
+"The virus scanner found a strange program on our file server last night, on **28 December**. I have set up that server from scratch, and it's clean now. The other Windows computers gave no alert. So the intruder is gone, and we can stop looking. Right?"
 
 ## Your job
 
@@ -31,21 +31,21 @@ The logs of six Windows computers are on the analyst's computer. Somebody made a
 
 ## Afterwards
 
-The file server was the **last** stop, not the first. The intruder guessed the password of an office computer that could be reached from the internet with Remote Desktop. From there they went on to two other computers, with the account that makes the backups. Only one of the three gave an alarm.
+The file server was the **last** stop, not the first. The intruder guessed the password of an office computer that could be reached from the internet with Remote Desktop. From there they went on to two other computers, with the account that makes the backups. Only one of the three gave an alert.
 
 Your boss cleaned one computer. The intruder still had the other two, and two accounts that worked.
 
 These logs don't say how the intruder got the password of the backup account. Often it is still in the memory of a computer, or in a script on its disk. That is why one account that opens every computer is a risk.
 
-**In a real job:** go back from the alarm, one sign-in at a time, until you find an address from outside. Then go forward again, and list every computer and account on the way. Take all of them off the network together. If you do it one by one, the intruder sees it and hides. The service here is called `PSEXESVC`. It belongs to PsExec, a tool from Microsoft that administrators use, and so do intruders. That is why a virus scanner often says nothing.
+**In a real job:** go back from the alert, one sign-in at a time, until you find an address from outside. Then go forward again, and list every computer and account on the way. Take all of them off the network together. If you do it one by one, the intruder sees it and hides. The service here is called `PSEXESVC`. It belongs to PsExec, a tool from Microsoft that administrators use, and so do intruders. That is why a virus scanner often says nothing.
 
 **On the exam:** who signed in, and who tried a wrong password, is in the **Security** log of Windows. A new service is in the **System** log. Finding the first cause is **root cause analysis**. Going from one computer to the next is **lateral movement**.
 
 ## Ways
 
-### Go back from the alarm
+### Go back from the alert
 
-When you have one alarm, and don't know yet how big the problem is.
+When you have one alert, and don't know yet how big the problem is.
 
 - On **analyst**, find who installed the program: `grep ,7045, windows/FILES.csv`
 - See where that account came from, with its name in place of NAME: `grep NAME windows/FILES.csv`

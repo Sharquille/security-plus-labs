@@ -8,7 +8,7 @@ New exam: 2.3
 
 In case 3 the virus scanner found nothing. One reason can be that there is nothing strange to find.
 
-Many attackers bring no program. They use what is already there, such as PowerShell on Windows, or `curl` and `python` on Linux. Your notes call it **living off the land**. The new list names these tools as a way in of their own.
+Many attackers bring no program. They use what is already there, such as PowerShell on Windows, or `curl` and `python` on Linux. That is called **living off the land**. The new list names these tools as a way in of their own.
 
 A list of bad files doesn't help, because the file is good. So look at **how** it is used:
 
@@ -18,7 +18,7 @@ A list of bad files doesn't help, because the file is good. So look at **how** i
 
 For that you must know what is normal here. That is a **baseline**. You also need logs of the commands that were typed, not only of the programs that ran.
 
-*Try it:* an alarm says "PowerShell started" 300 times a day, mostly for administrators. Switch it off? (No. Tune it, as in case 4: by who starts it, and from what.)
+*Try it:* an alert says "PowerShell started" 300 times a day, mostly for administrators. Switch it off? (No. Tune it, as in case 4: by who starts it, and from what.)
 
 ## Is there an Ana here?
 

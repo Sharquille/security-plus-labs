@@ -37,7 +37,7 @@ All rights for everybody would have worked in ten seconds. Then Sam could change
 
 **In a real job:** many companies let the share give **Change** to the groups that need the folder, and do the fine work with NTFS. Then there is one place to look. And always try it as the user, because as an administrator everything works.
 
-**On the exam:** over the network, the strictest of the two wins. On the computer itself, only NTFS counts. Within one list, rights add up, and **Deny** wins from **Allow**.
+**On the exam:** over the network, the strictest of the two wins. On the computer itself, only NTFS counts. Within one list, rights add up, and **Deny** wins from **Allow**. One exception: an Allow on the file itself wins from a Deny that it only got from the folder above.
 
 ## Ways
 

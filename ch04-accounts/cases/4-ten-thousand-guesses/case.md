@@ -1,7 +1,7 @@
 # Ten thousand guesses
 
 sections: 4.2, 4.5, 4.8
-objectives: 4.6 Multifactor authentication; 4.6 Password concepts; 4.1 Hardening targets
+objectives: 4.6 Passwordless; 4.6 Password concepts; 4.1 Hardening targets
 new exam: 4.1, 4.5
 
 ## Complaint

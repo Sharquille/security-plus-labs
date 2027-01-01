@@ -1,12 +1,12 @@
 # The leaver
 
-sections: 4.3, 4.6
+sections: 4.1, 4.6
 objectives: 4.6 Provisioning/de-provisioning user accounts
 new exam: 4.5
 
 ## Complaint
 
-"Mia's last day was Friday. We changed her password that evening, so she can't get in any more. But the list of visitors says that she signed in on Sunday. That must be a mistake. Oh, and keep her files: we need her orders for January."
+"Mia's last day was Friday. We changed her password that evening, so she can't get in any more. But the sign-in log says that she signed in on Sunday. That must be a mistake. Oh, and keep her files: we need her orders for January."
 
 ## Your job
 
@@ -26,7 +26,7 @@ new exam: 4.5
 
 ## Afterwards
 
-There were two ways in, and only one was closed. A new password does nothing to a key, and nothing to a sign-in that is still open. On many Linux systems even a locked password lets the key through. The end date stops both.
+There were two ways in, and only one was closed. A new password does nothing to a key, and nothing to a sign-in that is still open. On many Linux systems even a locked password lets the key through. The end date stops new sign-ins with either one. A sign-in that is already open must be ended separately.
 
 Her files are still there, and still belong to her account. That is the reason to **disable** an account first, and delete it later.
 
