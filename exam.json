@@ -1,0 +1,1037 @@
+{
+ "exam": "SY0-701",
+ "next": false,
+ "tasks": [
+  {
+   "slug": "devices",
+   "title": "Place the devices",
+   "about": "A small company opens an online shop. The network is drawn below, but the protection is missing.",
+   "job": [
+    "Only the ports that the shop and the VPN need are open from the internet.",
+    "An SQL injection is stopped before it reaches the web server.",
+    "Employees at home sign in first, and then reach the office.",
+    "Somebody who takes over the web server can't go on to the inside.",
+    "Attacks that get past D are stopped automatically, before they reach the switch.",
+    "The security team sees the traffic on the switch. If their device breaks, nothing stops working.",
+    "Administrators reach the servers through one well-protected computer."
+   ],
+   "how": "Choose a device for each place, from A to G. One device is used twice, and one isn't needed.",
+   "lists": {
+    "devices": [
+     "Firewall",
+     "IDS sensor",
+     "IPS",
+     "Jump server",
+     "Load balancer",
+     "VPN server",
+     "Web application firewall (WAF)"
+    ]
+   },
+   "rows": [
+    {
+     "spot": "A",
+     "note": "On the cable from the internet",
+     "asks": [
+      {
+       "label": "Device at A",
+       "options": "devices",
+       "answer": "Firewall",
+       "why": "The outer firewall is at the border. It only opens the ports of the services in the screened subnet."
+      }
+     ]
+    },
+    {
+     "spot": "B",
+     "note": "Right in front of the web server",
+     "asks": [
+      {
+       "label": "Device at B",
+       "options": "devices",
+       "answer": "Web application firewall (WAF)",
+       "why": "A WAF reads what is inside web requests, so it recognises an SQL injection. A normal firewall sees an allowed port."
+      }
+     ],
+     "then": "Web server"
+    },
+    {
+     "spot": "C",
+     "note": "Beside the web server",
+     "asks": [
+      {
+       "label": "Device at C",
+       "options": "devices",
+       "answer": "VPN server",
+       "why": "Employees sign in to the VPN server, and only its traffic may go on through the inner firewall. So the files themselves stay inside."
+      }
+     ]
+    },
+    {
+     "spot": "D",
+     "note": "Between the screened subnet and the inside",
+     "asks": [
+      {
+       "label": "Device at D",
+       "options": "devices",
+       "answer": "Firewall",
+       "why": "The inner firewall blocks nearly everything that comes from the screened subnet. A web server that was taken over can't get further."
+      }
+     ]
+    },
+    {
+     "spot": "E",
+     "note": "On the same cable, right behind D",
+     "asks": [
+      {
+       "label": "Device at E",
+       "options": "devices",
+       "answer": "IPS",
+       "why": "An IPS is in the path of the traffic, so it can stop an attack itself. An IDS would only tell you."
+      }
+     ]
+    },
+    {
+     "spot": "F",
+     "note": "On the mirror port of the switch",
+     "asks": [
+      {
+       "label": "Device at F",
+       "options": "devices",
+       "answer": "IDS sensor",
+       "why": "A mirror port gives a copy. The sensor can look and warn, and when it breaks, the traffic goes on. An IPS can't block anything from here."
+      }
+     ]
+    },
+    {
+     "spot": "G",
+     "note": "The only way to the servers",
+     "asks": [
+      {
+       "label": "Device at G",
+       "options": "devices",
+       "answer": "Jump server",
+       "why": "Administrators first sign in here, and go on from here. So there is one door to protect and to watch."
+      }
+     ],
+     "then": "File server and database"
+    }
+   ],
+   "drawing": [
+    {
+     "place": "Internet"
+    },
+    {
+     "spot": "A"
+    },
+    {
+     "zone": "Screened subnet",
+     "parts": [
+      [
+       "B"
+      ],
+      [
+       "C"
+      ]
+     ]
+    },
+    {
+     "spot": "D"
+    },
+    {
+     "spot": "E"
+    },
+    {
+     "zone": "Inside",
+     "top": "Switch",
+     "parts": [
+      [
+       "F"
+      ],
+      [
+       "G"
+      ]
+     ],
+     "foot": "The office computers are on this switch too."
+    }
+   ],
+   "after": "The load balancer isn't needed: there is only one web server, so there is nothing to divide.",
+   "sections": "5.1, 5.2, 5.3, 5.4, 6.3",
+   "topics": [
+    "3.2 Device placement",
+    "3.2 Security zones",
+    "3.2 Intrusion prevention system (IPS)/intrusion detection system (IDS)",
+    "3.2 Jump server",
+    "4.5 Screened subnets"
+   ]
+  },
+  {
+   "slug": "firewall",
+   "title": "Write the firewall rules",
+   "about": "One firewall stands between the internet, the web server, the database and the office. It reads your rules from top to bottom, and the first rule that fits decides. This firewall lets everything through that no rule names.",
+   "table": [
+    [
+     "Name",
+     "Address"
+    ],
+    [
+     "Internet",
+     "Every address outside"
+    ],
+    [
+     "Web server",
+     "10.5.20.10"
+    ],
+    [
+     "Database",
+     "10.5.30.10"
+    ],
+    [
+     "Office",
+     "10.5.10.0/24"
+    ],
+    [
+     "Admin PC",
+     "10.5.10.5"
+    ],
+    [
+     "Infected PC",
+     "10.5.10.66"
+    ]
+   ],
+   "job": [
+    "Everybody can open the shop on the web server, with HTTPS.",
+    "Only the administrator's computer (Admin PC) can use SSH on the web server.",
+    "The web server can ask the database. Nobody else can.",
+    "The office can open websites, with HTTPS.",
+    "The infected PC gets nothing through the firewall, not even a website.",
+    "Everything else is blocked."
+   ],
+   "how": "You have six rules. Replies to allowed traffic come back by themselves, so they need no rule.",
+   "rules": {
+    "count": 6,
+    "hosts": [
+     "Any",
+     "Internet",
+     "Web server",
+     "Database",
+     "Office",
+     "Admin PC",
+     "Infected PC"
+    ],
+    "services": [
+     "Any",
+     "HTTPS, 443",
+     "SSH, 22",
+     "SQL, 1433"
+    ],
+    "groups": {
+     "Any": [
+      "*"
+     ],
+     "Web server": [
+      "web"
+     ],
+     "Database": [
+      "db"
+     ],
+     "Office": [
+      "office",
+      "admin",
+      "infected"
+     ],
+     "Admin PC": [
+      "admin"
+     ],
+     "Infected PC": [
+      "infected"
+     ],
+     "HTTPS, 443": [
+      "https"
+     ],
+     "SSH, 22": [
+      "ssh"
+     ],
+     "SQL, 1433": [
+      "sql"
+     ],
+     "Internet": [
+      "internet"
+     ]
+    },
+    "solution": [
+     [
+      "Deny",
+      "Infected PC",
+      "Any",
+      "Any"
+     ],
+     [
+      "Allow",
+      "Any",
+      "Web server",
+      "HTTPS, 443"
+     ],
+     [
+      "Allow",
+      "Admin PC",
+      "Web server",
+      "SSH, 22"
+     ],
+     [
+      "Allow",
+      "Web server",
+      "Database",
+      "SQL, 1433"
+     ],
+     [
+      "Allow",
+      "Office",
+      "Internet",
+      "HTTPS, 443"
+     ],
+     [
+      "Deny",
+      "Any",
+      "Any",
+      "Any"
+     ]
+    ],
+    "wants": [
+     {
+      "name": "Everybody can open the shop",
+      "allow": [
+       [
+        "internet",
+        "web",
+        "https"
+       ],
+       [
+        "office",
+        "web",
+        "https"
+       ]
+      ],
+      "deny": [],
+      "why": "From Any, to the web server, HTTPS. Customers can be anywhere, so the source stays open, and only this port does."
+     },
+     {
+      "name": "Only the administrator has SSH",
+      "allow": [
+       [
+        "admin",
+        "web",
+        "ssh"
+       ]
+      ],
+      "deny": [
+       [
+        "office",
+        "web",
+        "ssh"
+       ],
+       [
+        "internet",
+        "web",
+        "ssh"
+       ],
+       [
+        "db",
+        "web",
+        "ssh"
+       ],
+       [
+        "admin",
+        "db",
+        "ssh"
+       ],
+       [
+        "admin",
+        "internet",
+        "ssh"
+       ],
+       [
+        "admin",
+        "web",
+        "sql"
+       ]
+      ],
+      "why": "The source is one computer, not the whole office, and it reaches one server with one port. That is least privilege."
+     },
+     {
+      "name": "Only the web server asks the database",
+      "allow": [
+       [
+        "web",
+        "db",
+        "sql"
+       ]
+      ],
+      "deny": [
+       [
+        "office",
+        "db",
+        "sql"
+       ],
+       [
+        "internet",
+        "db",
+        "sql"
+       ],
+       [
+        "admin",
+        "db",
+        "sql"
+       ],
+       [
+        "web",
+        "db",
+        "ssh"
+       ],
+       [
+        "web",
+        "internet",
+        "sql"
+       ],
+       [
+        "web",
+        "office",
+        "sql"
+       ]
+      ],
+      "why": "One source, one destination, one port. Customers talk to the web server, never to the database."
+     },
+     {
+      "name": "The office can open websites",
+      "allow": [
+       [
+        "office",
+        "internet",
+        "https"
+       ],
+       [
+        "admin",
+        "internet",
+        "https"
+       ]
+      ],
+      "deny": [
+       [
+        "office",
+        "internet",
+        "other"
+       ],
+       [
+        "office",
+        "db",
+        "https"
+       ],
+       [
+        "admin",
+        "db",
+        "https"
+       ]
+      ],
+      "why": "From the office, to the internet, HTTPS. With Any as the destination, the office could reach the database on this port too."
+     },
+     {
+      "name": "The infected PC gets nothing through",
+      "allow": [],
+      "deny": [
+       [
+        "infected",
+        "internet",
+        "https"
+       ],
+       [
+        "infected",
+        "web",
+        "https"
+       ],
+       [
+        "infected",
+        "internet",
+        "other"
+       ],
+       [
+        "infected",
+        "db",
+        "sql"
+       ]
+      ],
+      "why": "This rule must be above the ones that allow the shop and the office. Look at its address: it's in the office too, so a wider rule above it would let it through. The firewall doesn't see traffic between two office computers, so unplug this PC too."
+     },
+     {
+      "name": "Everything else is blocked",
+      "allow": [],
+      "deny": [
+       [
+        "internet",
+        "office",
+        "other"
+       ],
+       [
+        "internet",
+        "db",
+        "https"
+       ],
+       [
+        "web",
+        "office",
+        "other"
+       ],
+       [
+        "web",
+        "internet",
+        "other"
+       ],
+       [
+        "internet",
+        "web",
+        "other"
+       ],
+       [
+        "db",
+        "internet",
+        "https"
+       ]
+      ],
+      "why": "The last rule is Deny, Any, Any, Any. Many firewalls do this by themselves (implicit deny). This one doesn't, so you write it."
+     }
+    ]
+   },
+   "after": "Another order can be right too. The page sends test traffic through your rules and looks at what comes through.",
+   "sections": "5.3, 5.4",
+   "topics": [
+    "4.5 Rules",
+    "4.5 Access lists",
+    "4.5 Ports/protocols"
+   ]
+  },
+  {
+   "slug": "log",
+   "title": "Read the sign-in log",
+   "about": "\"Somebody is in our mail who shouldn't be. But no account was locked, so nobody can have guessed a password.\" An account locks after five mistakes. This is the log of this morning. The office has the addresses that start with 10.5.10.",
+   "job": [
+    "Mark every line that belongs to the attacker.",
+    "Then answer the four questions."
+   ],
+   "how": "Click a line to mark it, and click again to take the mark away.",
+   "lines": [
+    {
+     "time": "08:51:12",
+     "address": "10.5.10.31",
+     "account": "mia",
+     "result": "failed"
+    },
+    {
+     "time": "08:51:25",
+     "address": "10.5.10.31",
+     "account": "mia",
+     "result": "signed in"
+    },
+    {
+     "time": "08:57:03",
+     "address": "10.5.10.44",
+     "account": "tom",
+     "result": "signed in"
+    },
+    {
+     "time": "09:02:10",
+     "address": "203.0.113.50",
+     "account": "adam",
+     "result": "failed"
+    },
+    {
+     "time": "09:04:10",
+     "address": "203.0.113.50",
+     "account": "ben",
+     "result": "failed"
+    },
+    {
+     "time": "09:05:47",
+     "address": "10.5.10.52",
+     "account": "eva",
+     "result": "signed in"
+    },
+    {
+     "time": "09:06:10",
+     "address": "203.0.113.50",
+     "account": "carla",
+     "result": "failed"
+    },
+    {
+     "time": "09:08:10",
+     "address": "203.0.113.50",
+     "account": "eva",
+     "result": "failed"
+    },
+    {
+     "time": "09:10:10",
+     "address": "203.0.113.50",
+     "account": "jonas",
+     "result": "signed in"
+    },
+    {
+     "time": "09:11:36",
+     "address": "10.5.10.44",
+     "account": "tom",
+     "result": "failed"
+    },
+    {
+     "time": "09:11:49",
+     "address": "10.5.10.44",
+     "account": "tom",
+     "result": "signed in"
+    },
+    {
+     "time": "09:12:10",
+     "address": "203.0.113.50",
+     "account": "mia",
+     "result": "failed"
+    }
+   ],
+   "marked": [
+    3,
+    4,
+    6,
+    7,
+    8,
+    11
+   ],
+   "linesWhy": "All six come from 203.0.113.50, exactly two minutes apart. Mia and Tom made one mistake each, from their own computer, and got in a few seconds later.",
+   "rows": [
+    {
+     "text": "What kind of attack is this?",
+     "asks": [
+      {
+       "label": "Attack",
+       "options": [
+        "Brute force on one account",
+        "Offline password cracking",
+        "Password spraying",
+        "Phishing"
+       ],
+       "answer": "Password spraying",
+       "why": "One try on each account, with a pause between them. Brute force on one account tries many passwords there, and offline cracking leaves no failed sign-ins at all."
+      }
+     ]
+    },
+    {
+     "text": "Which account did the attacker get into?",
+     "asks": [
+      {
+       "label": "Account",
+       "options": [
+        "adam",
+        "ben",
+        "carla",
+        "eva",
+        "jonas",
+        "mia",
+        "tom"
+       ],
+       "answer": "jonas",
+       "why": "It's the only one that signed in from the attacker's address."
+      }
+     ]
+    },
+    {
+     "text": "Why did no account lock?",
+     "asks": [
+      {
+       "label": "Reason",
+       "options": [
+        "No account had five failed tries",
+        "The attacker had switched the lock off",
+        "The attacker knew every password",
+        "The log is incomplete"
+       ],
+       "answer": "No account had five failed tries",
+       "why": "The lock counts the mistakes of one account. The attacker tried each account once, so nobody came near five."
+      }
+     ]
+    },
+    {
+     "text": "What do you do first?",
+     "asks": [
+      {
+       "label": "First step",
+       "options": [
+        "Delete the account and its mail",
+        "Restore the mail server from a backup",
+        "Turn the account off and end its sessions",
+        "Write the report for the management"
+       ],
+       "answer": "Turn the account off and end its sessions",
+       "why": "That is containment: the attacker is out now, and the evidence stays. Deleting the account would destroy evidence."
+      }
+     ]
+    }
+   ],
+   "after": "Later, a second factor stops this attack even when a password is right.",
+   "sections": "6.6, 9.1, 9.2",
+   "topics": [
+    "2.4 Password attacks",
+    "2.4 Spraying",
+    "4.9 Log data",
+    "4.8 Containment"
+   ]
+  },
+  {
+   "slug": "wireless",
+   "title": "Set up the access point",
+   "about": "An office gets a new access point with two networks: one for the employees and one for guests.",
+   "job": [
+    "Each employee signs in with an account of their own. All laptops know the newest Wi-Fi security.",
+    "The sign-in server (RADIUS) is 10.8.1.20. It has a certificate, and the laptops have none.",
+    "Guests need no password. They must accept the terms first, and nobody nearby can read their traffic.",
+    "The name of the network says nothing about the company, the address or the device.",
+    "People in the street don't get a signal.",
+    "The two access points next door use channels 1 and 6."
+   ],
+   "how": "Choose the right value for each setting.",
+   "rows": [
+    {
+     "text": "Network name (SSID)",
+     "asks": [
+      {
+       "label": "Network name",
+       "options": [
+        "Corner-Office-Main-Street-12",
+        "Linksys-default",
+        "Bluebird"
+       ],
+       "answer": "Bluebird",
+       "why": "It's unique and says nothing about who or where you are. A default name tells an attacker who made your device."
+      }
+     ]
+    },
+    {
+     "text": "Channel",
+     "asks": [
+      {
+       "label": "Channel",
+       "options": [
+        "1",
+        "6",
+        "11"
+       ],
+       "answer": "11",
+       "why": "Access points near each other need different channels, or they disturb each other."
+      }
+     ]
+    },
+    {
+     "text": "Transmit power",
+     "asks": [
+      {
+       "label": "Power",
+       "options": [
+        "High",
+        "Low"
+       ],
+       "answer": "Low",
+       "why": "A signal that stays inside can't be used from a parked car."
+      }
+     ]
+    },
+    {
+     "text": "Wi-Fi Protected Setup (WPS)",
+     "asks": [
+      {
+       "label": "WPS",
+       "options": [
+        "Off",
+        "On"
+       ],
+       "answer": "Off",
+       "why": "Its PIN has eight digits and can be guessed. Switch it off."
+      }
+     ]
+    },
+    {
+     "text": "Security for employees",
+     "asks": [
+      {
+       "label": "Employees",
+       "options": [
+        "Open",
+        "WPA2-Personal",
+        "WPA3-Personal",
+        "WPA3-Enterprise"
+       ],
+       "answer": "WPA3-Enterprise",
+       "why": "Personal means one password for everybody. Enterprise asks a server about each account, so you can block one person."
+      }
+     ]
+    },
+    {
+     "text": "Sign-in server",
+     "asks": [
+      {
+       "label": "Server",
+       "options": [
+        "10.8.1.1, TCP 443",
+        "10.8.1.20, TCP 49",
+        "10.8.1.20, UDP 1812",
+        "10.8.1.20, UDP 1813"
+       ],
+       "answer": "10.8.1.20, UDP 1812",
+       "why": "RADIUS checks sign-ins at UDP 1812. Port 1813 is its accounting, and TCP 49 is TACACS+."
+      }
+     ]
+    },
+    {
+     "text": "Sign-in method (EAP)",
+     "asks": [
+      {
+       "label": "EAP method",
+       "options": [
+        "EAP-TLS",
+        "PEAP"
+       ],
+       "answer": "PEAP",
+       "why": "PEAP needs a certificate on the server only. EAP-TLS needs one on every laptop too."
+      }
+     ]
+    },
+    {
+     "text": "Security for guests",
+     "asks": [
+      {
+       "label": "Guests",
+       "options": [
+        "Open",
+        "WEP",
+        "Enhanced Open (OWE)",
+        "WPA3-Personal"
+       ],
+       "answer": "Enhanced Open (OWE)",
+       "why": "It encrypts without a password. On an open network, everybody nearby can read whatever isn't encrypted in another way, such as with HTTPS."
+      }
+     ]
+    },
+    {
+     "text": "Captive portal",
+     "asks": [
+      {
+       "label": "Captive portal",
+       "options": [
+        "Off",
+        "On"
+       ],
+       "answer": "On",
+       "why": "Guests see this page before they get to the internet."
+      }
+     ]
+    }
+   ],
+   "after": "One more thing on a real access point: change the administrator's password on the first day.",
+   "sections": "4.8, 8.4, 8.6",
+   "topics": [
+    "4.1 Wi-Fi Protected Access 3 (WPA3)",
+    "4.1 AAA/Remote Authentication Dial-In User Service (RADIUS)",
+    "4.1 Authentication protocols",
+    "4.1 Wireless devices"
+   ]
+  },
+  {
+   "slug": "incident",
+   "title": "Put the response in order",
+   "about": "Ransomware reached a company. These are the seven things that its team did, in the wrong order.",
+   "job": [
+    "Put them in the order of the incident response process, from the first to the last."
+   ],
+   "how": "Move a line with its arrows.",
+   "steps": [
+    {
+     "text": "Write a plan, and practise it with the team.",
+     "name": "Preparation",
+     "why": "This is before anything happens. Everything after it depends on it."
+    },
+    {
+     "text": "An alert says that files on the file server get new names, hundreds a minute.",
+     "name": "Detection",
+     "why": "The first sign that something is wrong."
+    },
+    {
+     "text": "Confirm that it's ransomware, and find out which computers have it.",
+     "name": "Analysis",
+     "why": "First you must know what it is and how far it got. Otherwise you cut off the wrong machines."
+    },
+    {
+     "text": "Take those computers off the network.",
+     "name": "Containment",
+     "why": "Now it can't spread to other computers. The malware is still on these, so the work isn't done."
+    },
+    {
+     "text": "Remove the malware, and install the update for the hole that it used.",
+     "name": "Eradication",
+     "why": "Remove the cause too. Without the update, it comes back."
+    },
+    {
+     "text": "Put the files back from a clean backup, and watch the server closely.",
+     "name": "Recovery",
+     "why": "Only on a clean system. Restoring earlier would give the ransomware the files again."
+    },
+    {
+     "text": "Discuss what went well and what didn't, and change the plan.",
+     "name": "Lessons learned",
+     "why": "It ends where the next one begins: with a better plan."
+    }
+   ],
+   "after": "Seven words to remember: preparation, detection, analysis, containment, eradication, recovery, lessons learned.",
+   "sections": "9.1",
+   "topics": [
+    "4.8 Process",
+    "4.8 Containment",
+    "4.8 Eradication",
+    "4.8 Recovery"
+   ]
+  },
+  {
+   "slug": "attacks",
+   "title": "Name the attack, choose the defence",
+   "about": "Six colleagues tell you what they saw.",
+   "job": [
+    "Choose the attack for each story.",
+    "Choose the defence that fits it best."
+   ],
+   "how": "Each list has more words than you need.",
+   "lists": {
+    "attacks": [
+     "DDoS",
+     "Evil twin",
+     "Password spraying",
+     "Privilege escalation",
+     "Ransomware",
+     "SQL injection",
+     "SSL stripping",
+     "Vishing"
+    ],
+    "defences": [
+     "Filtering at the internet provider",
+     "A longer password",
+     "A new backup every night",
+     "HSTS",
+     "Parameterized queries",
+     "The server checks every request",
+     "Training, and calling back yourself",
+     "WPA3-Enterprise with certificates"
+    ]
+   },
+   "rows": [
+    {
+     "text": "\"The shop is down. Thousands of computers all over the world open connections to it, and our internet line is full.\"",
+     "asks": [
+      {
+       "label": "Attack",
+       "options": "attacks",
+       "answer": "DDoS",
+       "why": "Many computers at once, and the line itself is full."
+      },
+      {
+       "label": "Best defence",
+       "options": "defences",
+       "answer": "Filtering at the internet provider",
+       "why": "The line is full before the traffic reaches you. So it must be filtered earlier, by the provider or a scrubbing service."
+      }
+     ]
+    },
+    {
+     "text": "\"Somebody typed a quotation mark and OR 1=1 in our search box, and got the whole list of customers.\"",
+     "asks": [
+      {
+       "label": "Attack",
+       "options": "attacks",
+       "answer": "SQL injection",
+       "why": "The text in the box became part of the database command."
+      },
+      {
+       "label": "Best defence",
+       "options": "defences",
+       "answer": "Parameterized queries",
+       "why": "They keep what people type apart from the command."
+      }
+     ]
+    },
+    {
+     "text": "\"The help desk phoned. They needed the code on my phone, quickly, or my account would be closed.\"",
+     "asks": [
+      {
+       "label": "Attack",
+       "options": "attacks",
+       "answer": "Vishing",
+       "why": "Phishing by voice: somebody plays a role and puts you under pressure."
+      },
+      {
+       "label": "Best defence",
+       "options": "defences",
+       "answer": "Training, and calling back yourself",
+       "why": "The person is the target here, so the person is the defence. Hang up, and call the help desk's own number. No help desk needs your code."
+      }
+     ]
+    },
+    {
+     "text": "\"In the meeting room, every laptop lost Wi-Fi at once. They came back by themselves, on an access point that isn't ours but has our name.\"",
+     "asks": [
+      {
+       "label": "Attack",
+       "options": "attacks",
+       "answer": "Evil twin",
+       "why": "A false access point with the same name. The sudden loss pushed the laptops to it."
+      },
+      {
+       "label": "Best defence",
+       "options": "defences",
+       "answer": "WPA3-Enterprise with certificates",
+       "why": "Each laptop checks the certificate of the sign-in server, and a false access point doesn't have it. WPA3 also protects the messages that end a connection, so a stranger can't throw everybody off."
+      }
+     ]
+    },
+    {
+     "text": "\"I changed the number at the end of the address, and saw somebody else's order.\"",
+     "asks": [
+      {
+       "label": "Attack",
+       "options": "attacks",
+       "answer": "Privilege escalation",
+       "why": "Horizontal: it's the data of another person with the same rights."
+      },
+      {
+       "label": "Best defence",
+       "options": "defences",
+       "answer": "The server checks every request",
+       "why": "Being signed in isn't enough. For each request, the server must check whether this person may see this order."
+      }
+     ]
+    },
+    {
+     "text": "\"In a café, my bank's address started with http. At home it always starts with https.\"",
+     "asks": [
+      {
+       "label": "Attack",
+       "options": "attacks",
+       "answer": "SSL stripping",
+       "why": "Somebody in between gives you HTTP, and speaks HTTPS with the bank."
+      },
+      {
+       "label": "Best defence",
+       "options": "defences",
+       "answer": "HSTS",
+       "why": "The browser remembers that this site needs HTTPS, or has it on a built-in list. Then it refuses to open it without."
+      }
+     ]
+    }
+   ],
+   "sections": "2.2, 6.5, 8.5, 8.8",
+   "topics": [
+    "2.4 Distributed denial-of-service (DDoS)",
+    "2.4 Injection",
+    "2.2 Human vectors/social engineering",
+    "2.4 Wireless",
+    "2.4 Privilege escalation",
+    "2.5 Encryption"
+   ]
+  }
+ ]
+}

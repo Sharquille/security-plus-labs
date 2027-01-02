@@ -38,7 +38,9 @@ Stuck? Many tasks have a hint, and **Show what to type** gives the full command.
 
 You can also look up a command, and that doesn't count as help. On a lab's machine, type `man ssh` for the manual of `ssh`. The arrow keys scroll, `/port` and Enter finds the word "port", and `q` closes it. The Windows labs have no manuals.
 
-**Match the words**, under each chapter, trains the words of the exam.
+**Match the words**, under each chapter, trains the words of the exam. **Exam-style tasks**, below the chapters, has six tasks like the exam's hands-on questions, which you do on the page without starting a lab.
+
+**Practice exam**, at the bottom of that list, has 90 questions in 90 minutes, divided over the five domains like SY0-701. Three of them are hands-on tasks. Afterwards you see your result per domain, why each answer is right, and which course sections to read again. Take it without notes: the first result tells you most.
 
 Some cases have a recording of network traffic. **Open in Wireshark** opens it on your computer, if you have [Wireshark](https://www.wireshark.org). You can do every case without it, with `tcpdump` in the lab.
 
@@ -92,7 +94,7 @@ Each lab's own page says how much disk and memory it uses, and how to remove it.
 
 ## Which exam?
 
-The cases train SY0-701. In English, that exam ends on 11 June 2027. The next one, SY0-801, started in November 2026. Most labs have a short text about what it adds to their chapter:
+The cases train SY0-701. In English, that exam ends on 11 June 2027. The next one, SY0-801, started in November 2026. Most labs have a short text about what it adds to their chapter. Skip it if you take SY0-701. The page doesn't show it:
 
 ```bash
 ./ch02-attacks/lab.sh read
@@ -102,12 +104,15 @@ SY0-701 has at most 90 questions in 90 minutes. Some are practical: [CompTIA say
 
 | Kind of question | Practise it with |
 | --- | --- |
-| Put firewall rules in order | Chapter 5, all cases |
-| Read a log, and say what happened | Chapter 6, chapter 9, chapter 9 on Windows |
+| Place devices on a network diagram | **Exam-style tasks**, 1 |
+| Put firewall rules in order | Chapter 5, all cases; **Exam-style tasks**, 2 |
+| Read a log, and say what happened | Chapter 6, chapter 9, chapter 9 on Windows; **Exam-style tasks**, 3 |
 | Give people the right access, and no more | Chapter 4, chapter 8 case 2, chapters 4 and 8 on Windows |
 | Harden a server, and choose safe protocols | Chapter 8 case 1, chapter 3, chapter 3 on Windows |
 | Read a scan, and decide what comes first | Chapter 7 |
-| Set up safe Wi-Fi with RADIUS, and find a false access point | Chapter 8 on Wi-Fi |
+| Set up safe Wi-Fi with RADIUS, and find a false access point | Chapter 8 on Wi-Fi; **Exam-style tasks**, 4 |
+| Put the steps of a process in order | **Exam-style tasks**, 5 |
+| Match an attack with its defence | **Exam-style tasks**, 6 |
 | Match words with descriptions | **Match the words**, under each chapter on the page |
 
 VPN has no case, because it needs more equipment than these small labs have. Its words are under chapter 5.

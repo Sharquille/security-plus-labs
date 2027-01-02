@@ -1,0 +1,1706 @@
+{
+ "exam": "SY0-701",
+ "minutes": 90,
+ "aim": 80,
+ "domains": {
+  "1": "General Security Concepts",
+  "2": "Threats, Vulnerabilities, and Mitigations",
+  "3": "Security Architecture",
+  "4": "Security Operations",
+  "5": "Security Program Management and Oversight"
+ },
+ "tasks": [
+  {
+   "slug": "protocols",
+   "title": "Replace the unsafe protocols",
+   "topic": "4.5",
+   "sections": "4.8, 5.9, 8.7, 10.9",
+   "about": "An audit found six services that send everything unencrypted. Choose a safe protocol for each, and the port that it normally uses.",
+   "job": [
+    "The users keep the same service.",
+    "Each service gets its usual port."
+   ],
+   "how": "A port can be right more than once. Both lists have more than you need.",
+   "lists": {
+    "protocols": [
+     "HTTPS",
+     "IMAPS",
+     "LDAPS",
+     "S/MIME",
+     "SFTP",
+     "SNMPv3 (authPriv)",
+     "SSH",
+     "TFTP"
+    ],
+    "ports": [
+     "22",
+     "53",
+     "161",
+     "443",
+     "636",
+     "993",
+     "1812"
+    ]
+   },
+   "rows": [
+    {
+     "text": "Administrators type commands on the switches, with Telnet.",
+     "asks": [
+      {
+       "label": "Protocol",
+       "options": "protocols",
+       "answer": "SSH",
+       "why": "It gives the same command line, but encrypted."
+      },
+      {
+       "label": "Port",
+       "options": "ports",
+       "answer": "22",
+       "why": "SSH uses port 22."
+      }
+     ]
+    },
+    {
+     "text": "The designers put new pages on the web server, with FTP.",
+     "asks": [
+      {
+       "label": "Protocol",
+       "options": "protocols",
+       "answer": "SFTP",
+       "why": "It moves files through an SSH connection. TFTP has no encryption and no sign-in."
+      },
+      {
+       "label": "Port",
+       "options": "ports",
+       "answer": "22",
+       "why": "SFTP uses port 22."
+      }
+     ]
+    },
+    {
+     "text": "Employees open the intranet, with HTTP.",
+     "asks": [
+      {
+       "label": "Protocol",
+       "options": "protocols",
+       "answer": "HTTPS",
+       "why": "It is HTTP inside TLS."
+      },
+      {
+       "label": "Port",
+       "options": "ports",
+       "answer": "443",
+       "why": "HTTPS uses port 443."
+      }
+     ]
+    },
+    {
+     "text": "Mail programs read the messages on the mail server, with IMAP.",
+     "asks": [
+      {
+       "label": "Protocol",
+       "options": "protocols",
+       "answer": "IMAPS",
+       "why": "It is IMAP inside TLS. S/MIME encrypts one message, but not the connection."
+      },
+      {
+       "label": "Port",
+       "options": "ports",
+       "answer": "993",
+       "why": "IMAPS uses port 993."
+      }
+     ]
+    },
+    {
+     "text": "Applications look up employees in the directory, with LDAP.",
+     "asks": [
+      {
+       "label": "Protocol",
+       "options": "protocols",
+       "answer": "LDAPS",
+       "why": "It is LDAP inside TLS."
+      },
+      {
+       "label": "Port",
+       "options": "ports",
+       "answer": "636",
+       "why": "LDAPS uses port 636."
+      }
+     ]
+    },
+    {
+     "text": "The monitoring server asks the routers how they are doing, with SNMPv2c.",
+     "asks": [
+      {
+       "label": "Protocol",
+       "options": "protocols",
+       "answer": "SNMPv3 (authPriv)",
+       "why": "Version 3 can check who asks and encrypt the answers, and authPriv turns both on. The port stays the same."
+      },
+      {
+       "label": "Port",
+       "options": "ports",
+       "answer": "161",
+       "why": "SNMPv3 (authPriv) uses port 161."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "weblog",
+   "title": "Read the web server's log",
+   "topic": "2.4",
+   "sections": "8.8, 9.2, 9.3",
+   "about": "A web server sent strange error messages this morning. This is a part of its log. The last number in each line is the answer of the server: 200 means that it sent the page, 403 that it refused, and 404 that it found nothing.",
+   "job": [
+    "Mark every line that belongs to the attack.",
+    "Then answer the three questions."
+   ],
+   "how": "Click a line to mark it, and click again to take the mark away.",
+   "lines": [
+    {
+     "time": "11:02:14",
+     "address": "192.0.2.14",
+     "request": "/products?id=12",
+     "result": "200"
+    },
+    {
+     "time": "11:02:31",
+     "address": "198.51.100.23",
+     "request": "/help?page=../etc/passwd",
+     "result": "404"
+    },
+    {
+     "time": "11:02:40",
+     "address": "192.0.2.77",
+     "request": "/search?q=password+manager",
+     "result": "200"
+    },
+    {
+     "time": "11:02:44",
+     "address": "198.51.100.23",
+     "request": "/help?page=../../etc/passwd",
+     "result": "404"
+    },
+    {
+     "time": "11:02:52",
+     "address": "192.0.2.14",
+     "request": "/products?id=9999",
+     "result": "404"
+    },
+    {
+     "time": "11:03:02",
+     "address": "198.51.100.23",
+     "request": "/help?page=../../../etc/passwd",
+     "result": "200"
+    },
+    {
+     "time": "11:03:10",
+     "address": "203.0.113.9",
+     "request": "/help?page=returns",
+     "result": "200"
+    },
+    {
+     "time": "11:03:25",
+     "address": "198.51.100.23",
+     "request": "/help?page=../../../etc/shadow",
+     "result": "403"
+    },
+    {
+     "time": "11:03:41",
+     "address": "192.0.2.77",
+     "request": "/cart",
+     "result": "200"
+    }
+   ],
+   "marked": [
+    1,
+    3,
+    5,
+    7
+   ],
+   "linesWhy": "The four lines with ../ come from one address, and each tries to leave the folder of the website. The other 404 is a request for a product, without ../ in it.",
+   "rows": [
+    {
+     "text": "Which attack is this?",
+     "asks": [
+      {
+       "label": "Attack",
+       "options": [
+        "Cross-site scripting",
+        "DDoS",
+        "Directory traversal",
+        "SQL injection"
+       ],
+       "answer": "Directory traversal",
+       "why": "Each ../ goes up one folder, to reach files outside the website."
+      }
+     ]
+    },
+    {
+     "text": "Which answer of the server is the most worrying?",
+     "asks": [
+      {
+       "label": "Result",
+       "options": [
+        "None, every try was refused",
+        "The one at 11:02:44",
+        "The one at 11:03:02",
+        "The one at 11:03:25"
+       ],
+       "answer": "The one at 11:03:02",
+       "why": "The server answered 200, so it probably sent the file with the names of the accounts. Only the content of the answer could prove it. At 11:03:25 it refused the file with the password hashes."
+      }
+     ]
+    },
+    {
+     "text": "Which change solves the cause?",
+     "asks": [
+      {
+       "label": "Repair",
+       "options": [
+        "Accept only page names from a fixed list",
+        "Block the address 198.51.100.23",
+        "Give the server a new certificate",
+        "Use parameterized queries"
+       ],
+       "answer": "Accept only page names from a fixed list",
+       "why": "This is input validation. A blocked address only helps until the attacker uses another one."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "flood",
+   "title": "Work out the risk",
+   "topic": "5.2",
+   "sections": "12.1",
+   "about": "The server room of a company is in the basement. The equipment is worth $80,000. A flood would destroy a quarter of it, and the basement floods once in five years.",
+   "table": [
+    [
+     "A pump with a sensor",
+     ""
+    ],
+    [
+     "Cost",
+     "$1,500 a year"
+    ],
+    [
+     "Effect",
+     "The basement floods only once in 20 years"
+    ]
+   ],
+   "job": [
+    "Calculate the risk as it is now.",
+    "Then decide about the pump."
+   ],
+   "how": "You may use paper.",
+   "rows": [
+    {
+     "text": "What does one flood cost?",
+     "asks": [
+      {
+       "label": "Single loss expectancy (SLE)",
+       "options": [
+        "$4,000",
+        "$16,000",
+        "$20,000",
+        "$80,000"
+       ],
+       "answer": "$20,000",
+       "why": "The value times the exposure factor: $80,000 × 25%."
+      }
+     ]
+    },
+    {
+     "text": "How often does it happen in a year, on average?",
+     "asks": [
+      {
+       "label": "Annualized rate of occurrence (ARO)",
+       "options": [
+        "0.05",
+        "0.2",
+        "0.25",
+        "5"
+       ],
+       "answer": "0.2",
+       "why": "Once in five years is 1 ÷ 5."
+      }
+     ]
+    },
+    {
+     "text": "What does the risk cost in a year, on average?",
+     "asks": [
+      {
+       "label": "Annualized loss expectancy (ALE)",
+       "options": [
+        "$1,000",
+        "$4,000",
+        "$5,000",
+        "$20,000"
+       ],
+       "answer": "$4,000",
+       "why": "SLE times ARO: $20,000 × 0.2."
+      }
+     ]
+    },
+    {
+     "text": "And what would it cost in a year with the pump?",
+     "asks": [
+      {
+       "label": "ALE with the pump",
+       "options": [
+        "$400",
+        "$1,000",
+        "$1,500",
+        "$4,000"
+       ],
+       "answer": "$1,000",
+       "why": "The ARO becomes 1 ÷ 20, and that is 0.05: $20,000 × 0.05."
+      }
+     ]
+    },
+    {
+     "text": "Is the pump worth its money?",
+     "asks": [
+      {
+       "label": "Decision",
+       "options": [
+        "No, it costs more than it saves",
+        "No, because one flood costs more than the pump",
+        "Yes, it saves $1,500 a year after its own cost",
+        "Yes, it saves $3,000 a year after its own cost"
+       ],
+       "answer": "Yes, it saves $1,500 a year after its own cost",
+       "why": "The yearly loss falls by $3,000, and the pump costs $1,500."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "q01",
+   "topic": "1.1",
+   "sections": "1.2",
+   "ask": "A hospital can't update the software of an old scanner, because the maker no longer supports it. The security team moves the scanner to its own network and lets only two computers reach it. Which type of control is this?",
+   "right": [
+    "Compensating"
+   ],
+   "wrong": [
+    "Corrective",
+    "Deterrent",
+    "Directive"
+   ],
+   "why": "It takes the place of the control that isn't possible here, the update. A corrective control repairs something after an incident."
+  },
+  {
+   "id": "q02",
+   "topic": "1.1",
+   "sections": "1.2",
+   "ask": "An auditor asks a library for one example of a control that is both technical and detective. Which one fits?",
+   "right": [
+    "An IDS that sends alerts"
+   ],
+   "wrong": [
+    "A firewall that drops unwanted traffic",
+    "A guard who watches the entrance at night",
+    "A policy that forbids private USB sticks"
+   ],
+   "why": "It is a system (technical), and it notices an attack (detective). The firewall is technical too, but it prevents. The guard isn't a technical control."
+  },
+  {
+   "id": "q03",
+   "topic": "1.2",
+   "sections": "4.1",
+   "ask": "A company introduces Zero Trust. Which component sits in the data plane, and lets each approved connection through or cuts it off?",
+   "right": [
+    "Policy enforcement point"
+   ],
+   "wrong": [
+    "Policy engine",
+    "Policy administrator",
+    "Implicit trust zone"
+   ],
+   "why": "The enforcement point is the gate in front of the resource. The policy engine decides and the policy administrator passes the decision on. Both are in the control plane."
+  },
+  {
+   "id": "q04",
+   "topic": "1.2",
+   "sections": "6.1",
+   "ask": "A museum is afraid that somebody will drive a vehicle into its glass entrance. Visitors must still be able to walk in freely from every side. What should it install?",
+   "right": [
+    "Bollards"
+   ],
+   "wrong": [
+    "An access control vestibule",
+    "A perimeter fence",
+    "Infrared sensors"
+   ],
+   "why": "Bollards stop vehicles and let people pass. A fence stops the visitors too, and a sensor notices the vehicle but doesn't stop it."
+  },
+  {
+   "id": "q05",
+   "topic": "1.2",
+   "sections": "5.2",
+   "ask": "A database administrator adds one invented customer to a table. No program ever needs this record, so any query that returns it sets off an alert. What is the record?",
+   "right": [
+    "A honeytoken"
+   ],
+   "wrong": [
+    "A honeyfile",
+    "A honeypot",
+    "A honeynet"
+   ],
+   "why": "A honeytoken is false data that nobody should touch. A honeyfile is a whole file, and a honeypot is a false system or service."
+  },
+  {
+   "id": "q06",
+   "topic": "1.2",
+   "sections": "4.1",
+   "ask": "A company wants to meet a new security standard next year. It puts its present measures next to the requirements and lists what is missing. What is it doing?",
+   "right": [
+    "A gap analysis"
+   ],
+   "wrong": [
+    "A risk assessment",
+    "A penetration test",
+    "A business impact analysis"
+   ],
+   "why": "It compares where you are with where you want to be. A risk assessment asks what could go wrong, and how bad that would be."
+  },
+  {
+   "id": "q07",
+   "topic": "1.3",
+   "sections": "11.2",
+   "ask": "An update of a mail server fails at 02:00. The maintenance window ends at 03:00, and the staff needs mail at 07:00. What tells the team how to return to the old situation?",
+   "right": [
+    "The backout plan"
+   ],
+   "wrong": [
+    "The impact analysis",
+    "The approval of the change",
+    "The maintenance window"
+   ],
+   "why": "The backout plan has the steps to undo a change. The impact analysis, made earlier, says what the change could affect."
+  },
+  {
+   "id": "q08",
+   "topic": "1.3",
+   "sections": "11.2",
+   "ask": "A new connection between two offices was approved and tested, and it went live last night. Everything works. What should still happen before the change is closed?",
+   "right": [
+    "Update the network diagrams and procedures"
+   ],
+   "wrong": [
+    "Carry out the impact analysis",
+    "Ask the change board for its approval",
+    "Choose a maintenance window"
+   ],
+   "why": "The documents must be right before the change is closed. Otherwise, the next person works with a wrong diagram. The other three belong before the change."
+  },
+  {
+   "id": "q09",
+   "topic": "1.4",
+   "sections": "3.5",
+   "ask": "A browser must find out, at this moment, whether one certificate has been revoked. It shouldn't have to download a long list. What should it use?",
+   "right": [
+    "OCSP"
+   ],
+   "wrong": [
+    "A certificate revocation list",
+    "A certificate signing request",
+    "Key escrow"
+   ],
+   "why": "OCSP asks about one certificate and gets back its status, with the time. A revocation list (CRL) gives the same information, but as a list that is published from time to time."
+  },
+  {
+   "id": "q10",
+   "topic": "1.4",
+   "sections": "3.3",
+   "ask": "Two employees happen to have the same password. In the stolen password file, their hashes are completely different. What explains this?",
+   "right": [
+    "Salting"
+   ],
+   "wrong": [
+    "Key stretching",
+    "Tokenization",
+    "Steganography"
+   ],
+   "why": "A salt is a random value that is added to each password before hashing, so equal passwords get different hashes. Key stretching makes each guess slower, but doesn't make the two hashes different."
+  },
+  {
+   "id": "q11",
+   "topic": "1.4",
+   "sections": "3.1, 4.1",
+   "ask": "A supplier says that it never sent a certain order by email. What would have proved that the order came from the supplier, and that nobody changed it?",
+   "right": [
+    "A digital signature"
+   ],
+   "wrong": [
+    "Encryption with the public key of the receiver",
+    "A hash sent along with the message",
+    "TLS between the two mail servers"
+   ],
+   "why": "Only the supplier has the private key that makes the signature. Everybody can use the receiver's public key, and anybody can calculate a new hash."
+  },
+  {
+   "id": "q12",
+   "topic": "2.1",
+   "sections": "2.1",
+   "ask": "The website of an oil company suddenly shows a text about the climate and the name of a protest group. Nothing was stolen, and nobody asks for money. Who is the most likely attacker?",
+   "right": [
+    "A hacktivist"
+   ],
+   "wrong": [
+    "Organized crime",
+    "A nation-state",
+    "An insider"
+   ],
+   "why": "The attack spreads a political message, and that is the motive of a hacktivist. Organized crime wants money."
+  },
+  {
+   "id": "q13",
+   "topic": "2.1",
+   "sections": "2.1",
+   "ask": "A sales team finds the company's file server too slow. It starts to keep its customer files in a free online storage service and tells nobody. What is this?",
+   "right": [
+    "Shadow IT"
+   ],
+   "wrong": [
+    "A supply chain attack",
+    "A bring your own device policy",
+    "Data sovereignty"
+   ],
+   "why": "Shadow IT is hardware, software or a service that is used without the knowledge of the IT department. So that department can't protect it, back it up or close old accounts."
+  },
+  {
+   "id": "q14",
+   "topic": "2.1",
+   "sections": "2.1",
+   "ask": "Attackers were inside the network of an aircraft builder for 14 months. They used two flaws that nobody knew and took only design documents. Which actor and motivation fit best?",
+   "right": [
+    "A nation-state, for espionage"
+   ],
+   "wrong": [
+    "Organized crime, for financial gain",
+    "A hacktivist, for political beliefs",
+    "An unskilled attacker, for chaos"
+   ],
+   "why": "Much patience, unknown flaws and an interest in secrets point to a well-funded state. Nothing here points to money, such as ransomware or an offer to sell the documents."
+  },
+  {
+   "id": "q15",
+   "topic": "2.2",
+   "sections": "2.2",
+   "ask": "The payroll office gets an email from the real mailbox of a manager. It asks to pay the manager's salary into another bank account from now on. The manager knows nothing about it. What is this attack called?",
+   "right": [
+    "Business email compromise"
+   ],
+   "wrong": [
+    "Smishing",
+    "A watering hole attack",
+    "Typosquatting"
+   ],
+   "why": "The attacker uses a trusted business mailbox to get money. Smishing comes by text message."
+  },
+  {
+   "id": "q16",
+   "topic": "2.2",
+   "sections": "2.2",
+   "ask": "The engineers of a power company all read the same small trade forum. Attackers put malware on that forum and wait. Which attack is this?",
+   "right": [
+    "Watering hole"
+   ],
+   "wrong": [
+    "Spear phishing",
+    "Typosquatting",
+    "Brand impersonation"
+   ],
+   "why": "The attackers infect a place that the victims visit by themselves. With spear phishing, they would send something to the victims."
+  },
+  {
+   "id": "q17",
+   "topic": "2.2",
+   "sections": "2.2",
+   "ask": "An employee types one wrong letter in the address of a well-known shop. The page that opens looks the same, but it belongs to somebody else and asks for the password. Which technique is this?",
+   "right": [
+    "Typosquatting"
+   ],
+   "wrong": [
+    "DNS poisoning",
+    "A watering hole attack",
+    "Pretexting"
+   ],
+   "why": "Somebody registered the misspelled name and waited. With DNS poisoning, the right name leads to a wrong address."
+  },
+  {
+   "id": "q18",
+   "topic": "2.2",
+   "sections": "2.1, 10.4",
+   "ask": "A dentist's office has its computers managed from a distance by an IT company. Attackers break into that company, and use its management tool to reach all its customers. Which threat vector did they use?",
+   "right": [
+    "The supply chain"
+   ],
+   "wrong": [
+    "An open service port",
+    "Unsupported software",
+    "A removable device"
+   ],
+   "why": "The IT company is a managed service provider, and that is part of the office's supply chain. Its access became the attackers' access."
+  },
+  {
+   "id": "q19",
+   "topic": "2.3",
+   "sections": "8.8",
+   "ask": "A web shop checks whether a discount code is unused, and a moment later it marks the code as used. A customer sends two orders at exactly the same time, and both get the discount. Which vulnerability is this?",
+   "right": [
+    "A race condition"
+   ],
+   "wrong": [
+    "A buffer overflow",
+    "Cross-site scripting",
+    "Memory injection"
+   ],
+   "why": "Both orders passed the check (time-of-check) before the code was marked (time-of-use). Check and mark must be one step."
+  },
+  {
+   "id": "q20",
+   "topic": "2.3",
+   "sections": "10.1",
+   "ask": "Code that runs in one virtual machine gets access to the hypervisor, and from there to the other virtual machines. What happened?",
+   "right": [
+    "A VM escape"
+   ],
+   "wrong": [
+    "Resource reuse",
+    "Side loading",
+    "Jailbreaking"
+   ],
+   "why": "The code left its own virtual machine. Resource reuse is when a new machine finds data that an old one left behind in memory or on disk."
+  },
+  {
+   "id": "q21",
+   "topic": "2.3",
+   "sections": "8.8, 8.9",
+   "ask": "A comment on a news site contains a script. It runs in the browser of everybody who reads the comment. Which change to the site solves the cause?",
+   "right": [
+    "Encode what visitors typed, for the place where the page shows it"
+   ],
+   "wrong": [
+    "Use parameterized queries for the database",
+    "Lock an account after five failed sign-ins",
+    "Replace the certificate with a longer key"
+   ],
+   "why": "This is stored cross-site scripting. After the right encoding, the browser shows the text and doesn't run it. Parameterized queries are the answer to SQL injection."
+  },
+  {
+   "id": "q22",
+   "topic": "2.3",
+   "sections": "5.7",
+   "ask": "Attackers use a flaw in a firewall. The maker heard about it this morning, and there is no update yet. What is such a flaw called?",
+   "right": [
+    "A zero-day vulnerability"
+   ],
+   "wrong": [
+    "A legacy vulnerability",
+    "A misconfiguration",
+    "An end-of-life vulnerability"
+   ],
+   "why": "The maker had zero days to repair it. An end-of-life product is one that the maker no longer sells or develops, and in the end it gets no updates at all."
+  },
+  {
+   "id": "q23",
+   "topic": "2.4",
+   "sections": "2.3",
+   "ask": "Three weeks after an administrator was dismissed, a script deletes the files on two servers. It was made to check every day whether the administrator's account still existed. What kind of malware is this?",
+   "right": [
+    "A logic bomb"
+   ],
+   "wrong": [
+    "A rootkit",
+    "A worm",
+    "Spyware"
+   ],
+   "why": "A logic bomb waits for a condition, here the end of an account. A worm spreads by itself, and nothing here says that the script did."
+  },
+  {
+   "id": "q24",
+   "topic": "2.4",
+   "sections": "6.5",
+   "ask": "The internet line of a school is full of large DNS answers, from hundreds of DNS servers. The school never asked the questions. Which attack is this?",
+   "right": [
+    "A reflected DDoS attack"
+   ],
+   "wrong": [
+    "DNS poisoning",
+    "An on-path attack",
+    "A credential replay attack"
+   ],
+   "why": "The attacker sent small questions with the school's address as the sender, so the DNS servers sent their large answers to the school. Small question, large answer: that is amplification."
+  },
+  {
+   "id": "q25",
+   "topic": "2.4",
+   "sections": "3.3, 3.1",
+   "ask": "A researcher makes a harmless file and a harmful file with the same MD5 hash. A program that only compares hashes accepts both. Which attack is this?",
+   "right": [
+    "A collision attack"
+   ],
+   "wrong": [
+    "A downgrade attack",
+    "A replay attack",
+    "A spraying attack"
+   ],
+   "why": "Two different inputs give the same hash. For this reason, you can no longer trust MD5 to prove that nobody changed a file."
+  },
+  {
+   "id": "q26",
+   "topic": "2.4",
+   "sections": "3.1, 8.8",
+   "ask": "An attacker sits between a browser and a server. By changing their first messages, the attacker makes both agree on an old, weak version of the encryption. What is this called?",
+   "right": [
+    "A downgrade attack"
+   ],
+   "wrong": [
+    "A collision attack",
+    "Privilege escalation",
+    "Directory traversal"
+   ],
+   "why": "Both sides could do better, but were pushed to a weak version. The remedy is to switch the old versions off on the server."
+  },
+  {
+   "id": "q27",
+   "topic": "2.4",
+   "sections": "9.2",
+   "ask": "A busy web server writes several log lines every minute, day and night. In last night's log, there is nothing between 02:10 and 02:40, but the visitors noticed no interruption. What is the most likely explanation?",
+   "right": [
+    "Somebody deleted entries to hide something"
+   ],
+   "wrong": [
+    "The clock of the server is in another time zone",
+    "The visitors had no permission to sign in",
+    "The certificate of the server expired"
+   ],
+   "why": "Missing logs are an indicator of an attack. Logging can also fail, so compare with the copy on the central log server."
+  },
+  {
+   "id": "q28",
+   "topic": "2.5",
+   "sections": "5.9, 5.10",
+   "ask": "Malware on a laptop in the sales office reached the machines in the factory within minutes. Which measure would have limited this most?",
+   "right": [
+    "Segmentation of the network"
+   ],
+   "wrong": [
+    "Full-disk encryption on the laptops",
+    "A longer minimum password",
+    "A backup every night"
+   ],
+   "why": "With separate segments and rules between them, the malware has far fewer ways to the factory. A backup helps to recover, but it doesn't stop the spread."
+  },
+  {
+   "id": "q29",
+   "topic": "2.5",
+   "sections": "5.8",
+   "ask": "The ticket machines of a cinema may run exactly three programs. Anything else must be refused, also programs that nobody has seen before. What should be used?",
+   "right": [
+    "An application allow list"
+   ],
+   "wrong": [
+    "An application deny list",
+    "Antivirus software with daily updates",
+    "A host-based firewall"
+   ],
+   "why": "An allow list refuses everything that isn't on it. A deny list only stops what is on it, and antivirus software only what it recognizes as bad."
+  },
+  {
+   "id": "q30",
+   "topic": "2.5",
+   "sections": "5.7, 5.10",
+   "ask": "A new network switch must be hardened before it is connected. Which two steps belong to this? (Choose two.)",
+   "right": [
+    "Change the default password",
+    "Turn off the services that nobody uses"
+   ],
+   "wrong": [
+    "Allow management with Telnet",
+    "Turn off logging to save space",
+    "Give all administrators one shared account"
+   ],
+   "why": "Many default passwords can be found on the internet, and each extra service is another way in. Telnet sends the password unencrypted, and with a shared account nobody knows who did what."
+  },
+  {
+   "id": "q31",
+   "topic": "3.1",
+   "sections": "10.4",
+   "ask": "A company uses rented virtual machines (IaaS), an application platform (PaaS) and online mail (SaaS). Which task stays with the company in all three?",
+   "right": [
+    "Deciding who may reach its data"
+   ],
+   "wrong": [
+    "Updating the operating system",
+    "Replacing broken disks",
+    "Updating the mail program"
+   ],
+   "why": "Data and access always remain the customer's job. In IaaS the customer also updates the operating system, but in PaaS and SaaS the provider does."
+  },
+  {
+   "id": "q32",
+   "topic": "3.1",
+   "sections": "11.3",
+   "ask": "Administrators change servers by hand, and no two servers are still the same. After a fire, nobody can build them again exactly. What solves both problems?",
+   "right": [
+    "Infrastructure as code"
+   ],
+   "wrong": [
+    "Microservices",
+    "A load balancer",
+    "An air gap"
+   ],
+   "why": "The servers are described in files that are reviewed and kept in versions. Tools build each server from these files, so the servers are alike and can be built again."
+  },
+  {
+   "id": "q33",
+   "topic": "3.1",
+   "sections": "10.8",
+   "ask": "The controllers of a water plant run day and night and can't be updated. Which measure reduces the risk best?",
+   "right": [
+    "Put them in a separate network with strict access rules"
+   ],
+   "wrong": [
+    "Install an endpoint protection agent on each controller",
+    "Restart all controllers once a week",
+    "Run a full vulnerability scan on them every hour"
+   ],
+   "why": "What can't be repaired must be shielded. Such controllers can rarely run extra software, and a heavy scan can make them stop."
+  },
+  {
+   "id": "q34",
+   "topic": "3.1",
+   "sections": "10.1",
+   "ask": "Developers want to pack an application together with its libraries. It must start within seconds, and share the operating system kernel of its host. What should they use?",
+   "right": [
+    "Containers"
+   ],
+   "wrong": [
+    "Virtual machines",
+    "Embedded systems",
+    "A software-defined network"
+   ],
+   "why": "Containers share the kernel of the host, so they are small and start fast. Each virtual machine has a whole operating system of its own."
+  },
+  {
+   "id": "q35",
+   "topic": "3.2",
+   "sections": "5.1, 5.2",
+   "ask": "A firewall stands in front of a laboratory with secret research. Nothing may ever pass unchecked, even if the firewall breaks down. What is the right setting?",
+   "right": [
+    "Fail-closed"
+   ],
+   "wrong": [
+    "Fail-open",
+    "Passive monitoring",
+    "Active-active load balancing"
+   ],
+   "why": "With fail-closed, all traffic stops when the device fails. Fail-open keeps the traffic going, unchecked. That fits when availability matters most."
+  },
+  {
+   "id": "q36",
+   "topic": "3.2",
+   "sections": "5.4",
+   "ask": "Two chat programs use the same cloud addresses and the same port, 443. The company wants to allow one and block the other. Which device can do that?",
+   "right": [
+    "A next-generation firewall"
+   ],
+   "wrong": [
+    "A layer 4 firewall",
+    "A switch with port security",
+    "A jump server"
+   ],
+   "why": "It looks at layer 7, so it recognizes the application. A layer 4 firewall only sees addresses and ports, and those look the same here."
+  },
+  {
+   "id": "q37",
+   "topic": "3.2",
+   "sections": "5.9",
+   "ask": "In a meeting room, visitors can plug a laptop into a network socket. The switch must pass no traffic until the user has signed in with an account or a certificate. What is needed?",
+   "right": [
+    "802.1X"
+   ],
+   "wrong": [
+    "Port security based on the MAC address",
+    "A separate VLAN for each floor",
+    "WPA3-Personal"
+   ],
+   "why": "802.1X asks for a sign-in at the port, usually with a RADIUS server behind it. A MAC address can be copied, and it says nothing about the user."
+  },
+  {
+   "id": "q38",
+   "topic": "3.2",
+   "sections": "5.5",
+   "ask": "Two offices are connected over the internet. All traffic between them must be encrypted, and the employees shouldn't have to start anything. What fits best?",
+   "right": [
+    "A site-to-site IPsec VPN"
+   ],
+   "wrong": [
+    "A remote access VPN on each laptop",
+    "A reverse proxy in each office",
+    "A jump server in one office"
+   ],
+   "why": "The gateways of both offices keep the tunnel open, for everybody. A remote access VPN connects single users, not whole offices."
+  },
+  {
+   "id": "q39",
+   "topic": "3.2",
+   "sections": "5.5",
+   "ask": "Most employees now work from home and use cloud applications. Management wants one cloud service that combines the network connection with a web filter, a firewall and access rules. What is this?",
+   "right": [
+    "Secure access service edge (SASE)"
+   ],
+   "wrong": [
+    "A unified threat management device (UTM)",
+    "A screened subnet",
+    "Network address translation (NAT)"
+   ],
+   "why": "SASE brings SD-WAN and security together in the cloud, close to the user. A UTM combines security functions too, but in one appliance that the traffic must pass."
+  },
+  {
+   "id": "q40",
+   "topic": "3.3",
+   "sections": "3.2",
+   "ask": "A clinic replaces the identity number of each patient with a random value. The real numbers are in a separate, well-protected table, so that they can be looked up when needed. Which method is this?",
+   "right": [
+    "Tokenization"
+   ],
+   "wrong": [
+    "Hashing",
+    "Data masking",
+    "Steganography"
+   ],
+   "why": "A token has no mathematical link with the number, and only the table leads back to it. A hash can't be turned back, and masking hides the real value without a table to look it up."
+  },
+  {
+   "id": "q41",
+   "topic": "3.3",
+   "sections": "13.1",
+   "ask": "A company stores its data with a cloud provider, in a data center abroad. Its lawyer warns that the laws of that country now apply to the data. Which concept is this?",
+   "right": [
+    "Data sovereignty"
+   ],
+   "wrong": [
+    "Data classification",
+    "The right to be forgotten",
+    "Data in transit"
+   ],
+   "why": "Data falls under the laws of the country where it is stored. That is why companies often choose the region of their cloud storage."
+  },
+  {
+   "id": "q42",
+   "topic": "3.3",
+   "sections": "13.1",
+   "ask": "A factory has a special recipe for its glue. It never applied for a patent, and only four people know the recipe. Which type of data is this?",
+   "right": [
+    "A trade secret"
+   ],
+   "wrong": [
+    "Regulated data",
+    "Financial information",
+    "Public data"
+   ],
+   "why": "A trade secret has value because it is kept secret. Regulated data is protected because a law or standard demands it."
+  },
+  {
+   "id": "q43",
+   "topic": "3.4",
+   "sections": "12.1",
+   "ask": "After a disaster, a company must work again within one or two days. A building with equipment and a network connection is ready, but the data must still be restored from backups. What kind of site is this?",
+   "right": [
+    "A warm site"
+   ],
+   "wrong": [
+    "A hot site",
+    "A cold site",
+    "A mobile site"
+   ],
+   "why": "A hot site has current data and takes over almost at once. A cold site is little more than a building with power."
+  },
+  {
+   "id": "q44",
+   "topic": "3.4",
+   "sections": "9.5",
+   "ask": "An administrator is going to update an important virtual machine. If the update fails, the machine must be back in its old state within minutes. What should the administrator make first?",
+   "right": [
+    "A snapshot"
+   ],
+   "wrong": [
+    "A copy on tape in another city",
+    "A journal of all changes",
+    "A second network connection"
+   ],
+   "why": "A snapshot keeps the state of this moment, and going back is quick. It doesn't replace a backup, because it is usually on the same storage."
+  },
+  {
+   "id": "q45",
+   "topic": "3.4",
+   "sections": "9.4",
+   "ask": "When the electricity goes off, the generator of a call center starts after 15 seconds. By then, all servers have gone down. What is missing?",
+   "right": [
+    "An uninterruptible power supply"
+   ],
+   "wrong": [
+    "A second generator",
+    "A load balancer",
+    "A warm site"
+   ],
+   "why": "A UPS has batteries that bridge the seconds until the generator runs. A second generator needs time to start too."
+  },
+  {
+   "id": "q46",
+   "topic": "3.4",
+   "sections": "9.5",
+   "ask": "Ransomware encrypted the files of an architect, and also the backups on the connected backup server. Which two measures make sure that the files can be restored next time? (Choose two.)",
+   "right": [
+    "Keep one copy offline",
+    "Test the backups regularly"
+   ],
+   "wrong": [
+    "Keep the backup on the same server as the files",
+    "Give every employee write access to the backups",
+    "Make backups only once a year"
+   ],
+   "why": "Malware can't reach a copy that is offline. And only a test shows that a backup is complete and can really be used."
+  },
+  {
+   "id": "q47",
+   "topic": "4.1",
+   "sections": "8.1",
+   "ask": "Last spring, all servers got the same approved settings. Now a check shows that a third of them have other settings. Which part of working with a secure baseline was neglected?",
+   "right": [
+    "Maintaining it"
+   ],
+   "wrong": [
+    "Establishing it",
+    "Deploying it",
+    "Decommissioning it"
+   ],
+   "why": "The baseline was chosen and installed, but it wasn't kept up: the servers were allowed to drift away from it."
+  },
+  {
+   "id": "q48",
+   "topic": "4.1",
+   "sections": "10.7",
+   "ask": "A company buys phones for its employees and manages them. The employees may also use them for private calls and apps. Which model is this?",
+   "right": [
+    "Corporate-owned, personally enabled (COPE)"
+   ],
+   "wrong": [
+    "Bring your own device (BYOD)",
+    "Choose your own device (CYOD)",
+    "Corporate-owned, business only"
+   ],
+   "why": "The company owns the phone, and private use is allowed. With CYOD, the point is that employees choose their device from a list."
+  },
+  {
+   "id": "q49",
+   "topic": "4.1",
+   "sections": "10.5, 10.6",
+   "ask": "An inspector leaves a company tablet on a train. It holds confidential reports. Which two measures protect the reports best? (Choose two.)",
+   "right": [
+    "Encryption of the whole device",
+    "A remote wipe"
+   ],
+   "wrong": [
+    "A heat map of the Wi-Fi",
+    "A screen protector with a privacy filter",
+    "A newer version of the reading app"
+   ],
+   "why": "Without the unlock code, encrypted storage can't be read. The remote wipe removes the data once the tablet is online and gets the command."
+  },
+  {
+   "id": "q50",
+   "topic": "4.2",
+   "sections": "13.1, 8.1",
+   "ask": "An insurance company replaces 40 servers. Their disks held customer data, and the auditor wants proof that nobody can ever read them again. What should the company do?",
+   "right": [
+    "Have the disks destroyed, and keep the certificate"
+   ],
+   "wrong": [
+    "Format the disks, and give them to a school",
+    "Delete the files, and empty the recycle bin",
+    "Remove the servers from the inventory"
+   ],
+   "why": "Destruction is final, and the certificate is the proof. Formatting and deleting often leave data that can be recovered."
+  },
+  {
+   "id": "q51",
+   "topic": "4.2",
+   "sections": "12.1, 8.1",
+   "ask": "A maker warns about a serious flaw in one model of router. Nobody in the company knows whether it has that model, or where. What is missing?",
+   "right": [
+    "A current asset inventory"
+   ],
+   "wrong": [
+    "A risk register",
+    "A data classification",
+    "A service-level agreement"
+   ],
+   "why": "You can only protect what you know you have. The inventory says which devices there are, where they are and who owns them."
+  },
+  {
+   "id": "q52",
+   "topic": "4.3",
+   "sections": "7.1",
+   "ask": "A scan finds two flaws. One has a CVSS score of 9.8, on a test computer without data or a network connection. The other has 7.5, on the public customer portal, and attackers are already using it. Which one comes first?",
+   "right": [
+    "The flaw with 7.5, because the portal is exposed"
+   ],
+   "wrong": [
+    "The flaw with 9.8, because its score is higher",
+    "Neither, until both flaws have a CVE number",
+    "Both can wait for the yearly maintenance"
+   ],
+   "why": "The score is only the beginning. Exposure, importance and active attacks in your own environment decide the order."
+  },
+  {
+   "id": "q53",
+   "topic": "4.3",
+   "sections": "7.1",
+   "ask": "A scanner reports that a server misses an important update. The administrator looks, and the update has been there for a month. What is the report?",
+   "right": [
+    "A false positive"
+   ],
+   "wrong": [
+    "A false negative",
+    "A zero-day",
+    "A risk exception"
+   ],
+   "why": "The scanner reported a problem that isn't there. A false negative is the opposite: a real problem that it didn't report."
+  },
+  {
+   "id": "q54",
+   "topic": "4.3",
+   "sections": "7.1",
+   "ask": "A team has installed the update for a serious flaw on 60 servers. What should happen before the ticket is closed?",
+   "right": [
+    "Scan the servers again"
+   ],
+   "wrong": [
+    "Lower the CVSS score of the flaw",
+    "Ask for an exemption",
+    "Publish the flaw in a bug bounty program"
+   ],
+   "why": "Rescanning is the validation of remediation. Updates sometimes fail without a message, or wait for a restart."
+  },
+  {
+   "id": "q55",
+   "topic": "4.4",
+   "sections": "7.3, 9.2",
+   "ask": "The traces of one attack are spread over the logs of the firewall, the mail server and 30 workstations. The security team wants to see them together and get one alert. What does it need?",
+   "right": [
+    "A SIEM"
+   ],
+   "wrong": [
+    "A NetFlow collector",
+    "An SNMP trap",
+    "A SCAP benchmark"
+   ],
+   "why": "A SIEM collects logs from many sources and connects events that belong together. NetFlow only describes the traffic: who talked to whom, when, on which port and how much."
+  },
+  {
+   "id": "q56",
+   "topic": "4.4",
+   "sections": "7.3, 6.3",
+   "ask": "Each night, the backup job sets off 900 alerts about large data transfers. Last week, a real alert was lost among them. What is the best solution?",
+   "right": [
+    "Adjust the rule so that it knows the backup job"
+   ],
+   "wrong": [
+    "Turn off all alerts during the night",
+    "Put the backup server in quarantine",
+    "Send the alerts to more people"
+   ],
+   "why": "This is alert tuning: less noise, without closing your eyes to the rest. Without any alerts at night, an attacker would have free hours."
+  },
+  {
+   "id": "q57",
+   "topic": "4.4",
+   "sections": "7.3",
+   "ask": "An employee attaches a list of 5,000 customers to a private email. The message is stopped automatically because of what is in the file. Which tool did this?",
+   "right": [
+    "Data loss prevention (DLP)"
+   ],
+   "wrong": [
+    "Network access control (NAC)",
+    "File integrity monitoring (FIM)",
+    "Antivirus software"
+   ],
+   "why": "DLP recognizes sensitive content and keeps it inside. NAC decides which devices may join the network."
+  },
+  {
+   "id": "q58",
+   "topic": "4.5",
+   "sections": "10.9",
+   "ask": "A company has set up SPF and DKIM. It now wants to tell other mail servers to reject messages that fail both checks, and to receive reports about them. What should it add?",
+   "right": [
+    "DMARC"
+   ],
+   "wrong": [
+    "S/MIME",
+    "A longer DKIM key",
+    "An email gateway"
+   ],
+   "why": "DMARC builds on SPF and DKIM, and also compares their domain with the sender that the reader sees. It publishes what receivers should do with failed messages, and where to send the reports."
+  },
+  {
+   "id": "q59",
+   "topic": "4.5",
+   "sections": "5.4",
+   "ask": "The office can't send mail. The firewall has these rules and reads them from top to bottom. What is the best repair?",
+   "lines": [
+    "1  ALLOW  any     to web server    443",
+    "2  DENY   any     to any           any",
+    "3  ALLOW  office  to mail server   587"
+   ],
+   "right": [
+    "Move rule 3 above rule 2"
+   ],
+   "wrong": [
+    "Change rule 2 to ALLOW",
+    "Remove rule 1",
+    "Change the port in rule 3 to 443"
+   ],
+   "why": "The first rule that fits decides, so rule 2 stops the mail before rule 3 is read. The general deny must always be the last rule."
+  },
+  {
+   "id": "q60",
+   "topic": "4.5",
+   "sections": "8.1",
+   "ask": "The team wants a warning as soon as somebody changes the configuration file of a web server. Which tool does this?",
+   "right": [
+    "File integrity monitoring"
+   ],
+   "wrong": [
+    "DNS filtering",
+    "A web filter",
+    "Network access control"
+   ],
+   "why": "It keeps a hash of each important file and compares it again and again. When the hash is different, the file was changed."
+  },
+  {
+   "id": "q61",
+   "topic": "4.5",
+   "sections": "5.2",
+   "ask": "A hotel wants to block harmful websites on every device in the building, also on televisions where no software can be installed. What is the simplest solution?",
+   "right": [
+    "DNS filtering"
+   ],
+   "wrong": [
+    "A web filter agent on each device",
+    "Endpoint detection and response",
+    "Group Policy"
+   ],
+   "why": "Every device asks a DNS server for the address of a site. If the hotel's server refuses harmful names, nothing has to be installed. The firewall must then block other DNS servers."
+  },
+  {
+   "id": "q62",
+   "topic": "4.6",
+   "sections": "4.2",
+   "ask": "Employees of a university want to use the web application of a partner with their own university account. The partner must never see their passwords. What makes this possible?",
+   "right": [
+    "Federation"
+   ],
+   "wrong": [
+    "A shared account",
+    "A password manager",
+    "Privileged access management"
+   ],
+   "why": "With federation, the partner trusts the sign-in of the university, for example through SAML. Only a signed statement goes to the partner."
+  },
+  {
+   "id": "q63",
+   "topic": "4.6",
+   "sections": "4.2",
+   "ask": "Which of these is multifactor authentication?",
+   "right": [
+    "A smart card and a PIN"
+   ],
+   "wrong": [
+    "A password and a PIN",
+    "A fingerprint and a face scan",
+    "A security key and a code from a phone app"
+   ],
+   "why": "The card is something you have, and the PIN is something you know. In the other three, both parts are of the same factor."
+  },
+  {
+   "id": "q64",
+   "topic": "4.6",
+   "sections": "4.1",
+   "ask": "An administrator asks for extra rights to repair a server. After approval the rights are there for one hour, and then they disappear by themselves. Which method is this?",
+   "right": [
+    "Just-in-time permissions"
+   ],
+   "wrong": [
+    "Password vaulting",
+    "Single sign-on",
+    "Role-based access control"
+   ],
+   "why": "The extra rights end by themselves, so a stolen account is worth less. A vault keeps the passwords of high accounts, but doesn't limit rights in time by itself."
+  },
+  {
+   "id": "q65",
+   "topic": "4.6",
+   "sections": "4.1",
+   "ask": "A system opens a file only if the user is in the right department, works on that project, uses a company laptop, and it is a working day. Which access control model is this?",
+   "right": [
+    "Attribute-based"
+   ],
+   "wrong": [
+    "Role-based",
+    "Mandatory",
+    "Discretionary"
+   ],
+   "why": "It combines properties of the user, the device and the situation. Role-based access gives rights through the role."
+  },
+  {
+   "id": "q66",
+   "topic": "4.7",
+   "sections": "11.3",
+   "ask": "All new accounts are made by one script on one computer. When that computer breaks down, nobody can start work, and nobody remembers how to do it by hand. Which risk of automation is this?",
+   "right": [
+    "A single point of failure"
+   ],
+   "wrong": [
+    "Technical debt",
+    "A workforce multiplier",
+    "A guard rail"
+   ],
+   "why": "One broken part stops everything. Technical debt is the extra work that a quick solution costs later."
+  },
+  {
+   "id": "q67",
+   "topic": "4.8",
+   "sections": "9.3",
+   "ask": "In court, nobody can show where a seized laptop was for two days, or who had it. The judge refuses it as evidence. What went wrong?",
+   "right": [
+    "The chain of custody was broken"
+   ],
+   "wrong": [
+    "The legal hold was lifted",
+    "The root cause was unknown",
+    "The order of volatility was ignored"
+   ],
+   "why": "The chain of custody records each person, moment and place. Any gap raises the question whether somebody changed the evidence."
+  },
+  {
+   "id": "q68",
+   "topic": "4.8",
+   "sections": "9.1",
+   "ask": "An analyst has confirmed that one workstation is sending files to an attacker. What should happen now?",
+   "right": [
+    "Isolate the workstation from the network"
+   ],
+   "wrong": [
+    "Reinstall the workstation",
+    "Restore its files from the backup",
+    "Discuss the lessons learned"
+   ],
+   "why": "Containment comes right after analysis, because files are still leaving. Reinstalling at once would also destroy evidence."
+  },
+  {
+   "id": "q69",
+   "topic": "4.8",
+   "sections": "9.1",
+   "ask": "No tool has given an alert. Still, two analysts search the network for signs of an attacker who may have been inside for months. What are they doing?",
+   "right": [
+    "Threat hunting"
+   ],
+   "wrong": [
+    "A tabletop exercise",
+    "A vulnerability scan",
+    "Root cause analysis"
+   ],
+   "why": "Threat hunters look for an attacker by themselves, also without an alert. A vulnerability scan looks for weak spots, not for an attacker."
+  },
+  {
+   "id": "q70",
+   "topic": "4.9",
+   "sections": "9.3, 9.2",
+   "ask": "What does this part of a firewall log show?",
+   "lines": [
+    "10:02:11  DENY  198.51.100.7 to 10.6.1.20  port 21",
+    "10:02:11  DENY  198.51.100.7 to 10.6.1.20  port 22",
+    "10:02:12  DENY  198.51.100.7 to 10.6.1.20  port 23",
+    "10:02:12  DENY  198.51.100.7 to 10.6.1.20  port 25",
+    "10:02:13  ALLOW 198.51.100.7 to 10.6.1.20  port 443"
+   ],
+   "right": [
+    "A port scan"
+   ],
+   "wrong": [
+    "A DDoS attack",
+    "Password spraying",
+    "DNS poisoning"
+   ],
+   "why": "One address tries many ports of one computer, one after the other, to find an open one. The firewall let only port 443 through."
+  },
+  {
+   "id": "q71",
+   "topic": "5.1",
+   "sections": "11.1",
+   "ask": "A document says: \"On all systems, passwords must have at least 14 characters.\" Everybody must follow it, and it can be measured. What kind of document is this?",
+   "right": [
+    "A standard"
+   ],
+   "wrong": [
+    "A guideline",
+    "A procedure",
+    "A memorandum of understanding"
+   ],
+   "why": "A standard sets exact requirements that must be met. A guideline only recommends, and a procedure describes the steps."
+  },
+  {
+   "id": "q72",
+   "topic": "5.1",
+   "sections": "11.1, 9.1",
+   "ask": "At night, an analyst gets an alert about ransomware. Which document tells exactly what to do for this kind of incident, step by step?",
+   "right": [
+    "The playbook"
+   ],
+   "wrong": [
+    "The information security policy",
+    "The risk register",
+    "The acceptable use policy"
+   ],
+   "why": "A playbook has the steps for one kind of incident. A policy only says in general what the organization wants."
+  },
+  {
+   "id": "q73",
+   "topic": "5.1",
+   "sections": "11.1, 13.1",
+   "ask": "A printing company sends the magazine of a sports club. It gets the addresses of the members, and may use them only as the club says. Which role does the printing company have?",
+   "right": [
+    "Processor"
+   ],
+   "wrong": [
+    "Controller",
+    "Data owner",
+    "Data subject"
+   ],
+   "why": "The processor handles personal data on behalf of somebody else. The club decides why and how, so it is the controller. The members are the data subjects."
+  },
+  {
+   "id": "q74",
+   "topic": "5.1",
+   "sections": "13.2, 4.1",
+   "ask": "An employee resigns, and today is the last day. What is most important for security this afternoon?",
+   "right": [
+    "Turn off the accounts, and take back the equipment"
+   ],
+   "wrong": [
+    "Delete the mailbox and all files at once",
+    "Wait for the next yearly access review",
+    "Ask the employee to sign the acceptable use policy"
+   ],
+   "why": "An account that stays open is a way in. Turn it off and end its sessions, but keep the files: they may still be needed."
+  },
+  {
+   "id": "q75",
+   "topic": "5.2",
+   "sections": "12.1",
+   "ask": "A small theater can't protect itself completely against ransomware. It takes out an insurance that pays for the damage. Which strategy is this?",
+   "right": [
+    "Transfer"
+   ],
+   "wrong": [
+    "Accept",
+    "Avoid",
+    "Mitigate"
+   ],
+   "why": "Insurance moves the financial loss to somebody else. To mitigate means making the attack less likely or its damage smaller."
+  },
+  {
+   "id": "q76",
+   "topic": "5.2",
+   "sections": "12.1",
+   "ask": "A newspaper decides that it may lose at most four hours of work after a failure. So it makes a backup every four hours. Which value did it set?",
+   "right": [
+    "Recovery point objective (RPO)"
+   ],
+   "wrong": [
+    "Recovery time objective (RTO)",
+    "Mean time to repair (MTTR)",
+    "Mean time between failures (MTBF)"
+   ],
+   "why": "The RPO says how much data you may lose, and it determines how often you make backups. The RTO says how soon the service must be back."
+  },
+  {
+   "id": "q77",
+   "topic": "5.2",
+   "sections": "12.1",
+   "ask": "The board of a young company wants to take more risk than its competitors, so that it can grow faster. What is this risk appetite called?",
+   "right": [
+    "Expansionary"
+   ],
+   "wrong": [
+    "Conservative",
+    "Neutral",
+    "Residual"
+   ],
+   "why": "Expansionary means accepting more risk for more growth. Residual is the word for the risk that is left after all measures."
+  },
+  {
+   "id": "q78",
+   "topic": "5.3",
+   "sections": "12.2",
+   "ask": "A company wants to be allowed to inspect the security of its cloud supplier itself. What must be in the contract?",
+   "right": [
+    "A right-to-audit clause"
+   ],
+   "wrong": [
+    "A non-disclosure agreement",
+    "A service-level agreement",
+    "A memorandum of understanding"
+   ],
+   "why": "Without this clause, the supplier can refuse. A service-level agreement is about results, such as 99.9% availability."
+  },
+  {
+   "id": "q79",
+   "topic": "5.3",
+   "sections": "12.2",
+   "ask": "Two companies signed a general contract last year. Now there is a new project, with its own tasks, dates and price. Which document do they need?",
+   "right": [
+    "A statement of work (SOW)"
+   ],
+   "wrong": [
+    "A master service agreement (MSA)",
+    "A memorandum of understanding (MOU)",
+    "A non-disclosure agreement (NDA)"
+   ],
+   "why": "The general contract, the MSA, is already there. A statement of work describes one project under it."
+  },
+  {
+   "id": "q80",
+   "topic": "5.3",
+   "sections": "12.2",
+   "ask": "A city is choosing a supplier of cameras. The official who decides owns shares in one of the suppliers. What is this?",
+   "right": [
+    "A conflict of interest"
+   ],
+   "wrong": [
+    "A lack of due diligence",
+    "A supply chain analysis",
+    "A breach of confidentiality"
+   ],
+   "why": "A private interest could influence the choice. The official should report it, and somebody else should decide."
+  },
+  {
+   "id": "q81",
+   "topic": "5.4",
+   "sections": "13.1, 9.3",
+   "ask": "A former customer has the right to have all their personal data erased, and asks for it. Only a part is under a legal hold, because of a court case. What should the company do?",
+   "right": [
+    "Keep what the hold covers, and erase the rest"
+   ],
+   "wrong": [
+    "Erase everything, because privacy comes first",
+    "Keep everything, and not answer",
+    "Move the data to a country without privacy laws"
+   ],
+   "why": "The right to be forgotten has exceptions, and a legal duty to keep evidence is one. The company must still answer the customer."
+  },
+  {
+   "id": "q82",
+   "topic": "5.4",
+   "sections": "13.1",
+   "ask": "A company found out two years ago that its backups aren't encrypted. It had the tools to solve this, but did nothing. After a theft, which duty did it clearly neglect?",
+   "right": [
+    "Due care"
+   ],
+   "wrong": [
+    "Due diligence",
+    "Attestation",
+    "Data sovereignty"
+   ],
+   "why": "Due diligence is finding and judging the risks, and the company knew this one. Due care is taking reasonable action on what you know."
+  },
+  {
+   "id": "q83",
+   "topic": "5.4",
+   "sections": "13.1",
+   "ask": "Thieves stole the data of job applicants from 12 years ago. According to the company's own policy, such data is deleted after two years. What would have limited the damage most?",
+   "right": [
+    "Following the retention policy"
+   ],
+   "wrong": [
+    "A second copy of the data",
+    "A larger disk for the data",
+    "A new privacy notice on the website"
+   ],
+   "why": "What you no longer have can't be stolen. Many privacy laws also forbid keeping data longer than needed."
+  },
+  {
+   "id": "q84",
+   "topic": "5.5",
+   "sections": "7.4",
+   "ask": "A penetration tester gets a network diagram and a normal user account, but no source code and no administrator password. Which kind of test is this?",
+   "right": [
+    "Partially known environment"
+   ],
+   "wrong": [
+    "Known environment",
+    "Unknown environment",
+    "Physical penetration test"
+   ],
+   "why": "The tester knows something, but not everything. In a known environment, the tester gets all the information."
+  },
+  {
+   "id": "q85",
+   "topic": "5.5",
+   "sections": "7.4, 6.2",
+   "ask": "Before a test, a tester reads the job advertisements and the social media pages of the company. The tester doesn't touch any of its systems. What is this?",
+   "right": [
+    "Passive reconnaissance"
+   ],
+   "wrong": [
+    "Active reconnaissance",
+    "A vulnerability scan",
+    "An offensive exercise"
+   ],
+   "why": "The tester uses public information and doesn't test the systems, so the company will hardly notice it. A port scan, for example, would be active."
+  },
+  {
+   "id": "q86",
+   "topic": "5.6",
+   "sections": "13.2",
+   "ask": "In a test with a false phishing message, 30% of the employees clicked the link and only 4% reported the message. What is the best next step?",
+   "right": [
+    "Give short training, and show how to report"
+   ],
+   "wrong": [
+    "Publish the names of those who clicked",
+    "Stop the tests, because they failed",
+    "Block all email from outside"
+   ],
+   "why": "The goal is that people recognize and report such messages. If they fear shame, they may hide their next mistake."
+  },
+  {
+   "id": "q87",
+   "topic": "5.6",
+   "sections": "13.2",
+   "ask": "An employee sends a list of addresses to the wrong person, because two colleagues have the same first name. Which word describes the intention best?",
+   "right": [
+    "Unintentional"
+   ],
+   "wrong": [
+    "Unexpected",
+    "Risky",
+    "Malicious"
+   ],
+   "why": "It was a mistake, and the employee meant no harm. A second look at the address helps here. Risky behavior is, for example, sharing a password to save time."
+  }
+ ]
+}
